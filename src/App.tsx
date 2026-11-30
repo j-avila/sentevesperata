@@ -27,7 +27,7 @@ import NaoEncontradaPage from '@/features/erros/NaoEncontradaPage'
 
 // Telas pesadas (mapa, rotas, microfone/FFT, admin): baixadas só quando abertas
 const MapaPage = lazyComRecarga(() => import('@/features/mapa/MapaPage'))
-const RotaPage = lazyComRecarga(() => import('@/features/rota/RotaPage'))
+const RotaPage = lazyComRecarga(() => import('@/features/rotas/RotaPage'))
 const SentirPage = lazyComRecarga(() => import('@/features/sentir/SentirPage'))
 const AdminPage = lazyComRecarga(() => import('@/features/admin/AdminPage'))
 // Galeria de componentes (desenvolvimento): pública, fora da navegação do app

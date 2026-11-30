@@ -318,3 +318,243 @@ input[type='range'].deslizante::-moz-range-thumb {
   border: 3px solid var(--cor-superficie);
   box-shadow: 0 0 0 2px var(--cor-primaria);
 }
+
+/* ───────── Mapa (Leaflet) ─────────
+   O Leaflet grava cor como atributo do SVG, onde var() não funciona: as camadas usam estas
+   classes, que leem os tokens do tema (e trocam sozinhas no alto contraste).
+   Marcadores em px: ficam presos a um ponto do mapa e o Leaflet posiciona em px. */
+
+.mapa.leaflet-container {
+  background-color: var(--cor-superficie-afundada);
+  font-family: var(--fonte-base);
+  font-size: var(--texto-rotulo);
+}
+
+.mapa:focus-visible {
+  outline: var(--largura-anel-foco) solid var(--cor-foco);
+  outline-offset: calc(-1 * var(--largura-anel-foco));
+}
+
+/* Botões de zoom de 48 px (".mapa.leaflet-container" vence o leaflet.css, que carrega depois) */
+.mapa.leaflet-container .leaflet-bar {
+  border: var(--espessura-borda-controle) solid var(--cor-borda-controle);
+  border-radius: var(--raio-medio);
+  box-shadow: var(--sombra-elevada);
+}
+
+.mapa.leaflet-container .leaflet-bar a {
+  width: var(--alvo-toque);
+  height: var(--alvo-toque);
+  line-height: var(--alvo-toque);
+  font-size: 1.5rem;
+  background-color: var(--cor-superficie);
+  color: var(--cor-texto);
+  border-bottom-color: var(--cor-borda-controle);
+}
+
+.mapa.leaflet-container .leaflet-bar a:hover {
+  background-color: var(--cor-superficie-afundada);
+}
+
+.mapa.leaflet-container .leaflet-bar a:first-child {
+  border-top-left-radius: var(--raio-medio);
+  border-top-right-radius: var(--raio-medio);
+}
+
+.mapa.leaflet-container .leaflet-bar a:last-child {
+  border-bottom-left-radius: var(--raio-medio);
+  border-bottom-right-radius: var(--raio-medio);
+}
+
+.mapa.leaflet-container .leaflet-control-attribution {
+  background-color: var(--cor-superficie);
+  color: var(--cor-texto);
+  font-size: var(--texto-rotulo);
+  padding: 0.125rem 0.5rem;
+}
+
+.mapa.leaflet-container .leaflet-control-attribution a {
+  color: var(--cor-primaria);
+  text-decoration: underline;
+}
+
+/* Alto contraste: mapa escuro (tiles em cinza invertido) para as camadas aparecerem */
+[data-alto-contraste='true'] .mapa .leaflet-tile-pane {
+  filter: grayscale(1) invert(1) contrast(1.2) brightness(0.85);
+}
+
+/* Marcadores (DivIcon): área de toque de 48 px com o círculo de 40 px no meio */
+.marcador-mapa {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 0;
+}
+
+.marcador-mapa:focus-visible {
+  outline: var(--largura-anel-foco) solid var(--cor-foco);
+  outline-offset: 2px;
+  border-radius: 9999px;
+}
+
+.marcador {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 9999px;
+  border: 3px solid var(--cor-superficie);
+  box-shadow:
+    0 0 0 2px var(--cor-texto),
+    var(--sombra-elevada);
+}
+
+.marcador svg {
+  width: 22px;
+  height: 22px;
+}
+
+.marcador--apresentacao,
+.marcador--destino {
+  background-color: var(--cor-primaria);
+  color: var(--cor-sobre-primaria);
+}
+
+.marcador--zona {
+  background-color: var(--cor-destaque);
+  color: var(--cor-sobre-destaque);
+}
+
+.marcador--descanso {
+  background-color: var(--cor-texto);
+  color: var(--cor-superficie);
+}
+
+.marcador--banheiro {
+  background-color: var(--cor-info);
+  color: var(--cor-superficie);
+}
+
+.marcador--aviso {
+  background-color: var(--cor-aviso-fundo);
+  color: var(--cor-aviso);
+  box-shadow:
+    0 0 0 2px var(--cor-aviso),
+    var(--sombra-elevada);
+}
+
+.marcador--pequeno {
+  width: 28px;
+  height: 28px;
+  border-width: 2px;
+}
+
+.marcador--pequeno svg {
+  width: 16px;
+  height: 16px;
+}
+
+.legenda-marcador {
+  flex-shrink: 0;
+}
+
+.legenda-area {
+  display: block;
+  width: 40px;
+  height: 24px;
+  border: 2px dashed var(--cor-destaque-texto);
+  background-color: color-mix(in srgb, var(--cor-destaque) 45%, transparent);
+}
+
+/* "Você está aqui" e a pessoa andando na navegação */
+.marcador-voce {
+  display: block;
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background-color: var(--cor-primaria);
+  border: 4px solid var(--cor-superficie);
+  box-shadow:
+    0 0 0 2px var(--cor-primaria),
+    0 0 0 9px color-mix(in srgb, var(--cor-primaria) 25%, transparent);
+}
+
+/* Linhas e áreas */
+.mapa-piso {
+  fill: none;
+  stroke: var(--cor-texto-suave);
+  stroke-opacity: 0.8;
+  stroke-linecap: round;
+}
+
+.mapa-piso--asfalto {
+  stroke-width: 4px;
+}
+
+.mapa-piso--pedra {
+  stroke-width: 3px;
+  stroke-dasharray: 3 7;
+}
+
+.mapa-zona {
+  stroke: var(--cor-destaque-texto);
+  stroke-width: 2px;
+  stroke-dasharray: 6 4;
+  fill: var(--cor-destaque);
+  fill-opacity: 0.45;
+}
+
+.mapa-rota-fundo {
+  fill: none;
+  stroke: var(--cor-superficie);
+  stroke-width: 13px;
+  stroke-opacity: 1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.mapa-rota {
+  fill: none;
+  stroke: var(--cor-primaria);
+  stroke-width: 8px;
+  stroke-opacity: 1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.mapa-rota-curta {
+  fill: none;
+  stroke: var(--cor-texto-suave);
+  stroke-width: 5px;
+  stroke-opacity: 0.9;
+  stroke-dasharray: 10 9;
+  stroke-linecap: round;
+}
+
+.mapa-trecho-dificil {
+  fill: none;
+  stroke: var(--cor-aviso);
+  stroke-width: 8px;
+  stroke-opacity: 1;
+  stroke-dasharray: 2 10;
+  stroke-linecap: round;
+}
+
+/* Rótulos escritos no mapa ("Você está aqui", "Mais curta") */
+.mapa.leaflet-container .mapa-rotulo {
+  background-color: var(--cor-superficie);
+  color: var(--cor-texto);
+  border: 2px solid var(--cor-texto);
+  border-radius: var(--raio-pequeno);
+  box-shadow: var(--sombra-elevada);
+  font-size: var(--texto-rotulo);
+  font-weight: var(--peso-forte);
+  padding: 0.125rem 0.5rem;
+  white-space: nowrap;
+}
+
+.mapa.leaflet-container .mapa-rotulo::before {
+  display: none;
+}

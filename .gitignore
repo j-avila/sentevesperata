@@ -21,3 +21,6 @@ npm-debug.log*
 
 # Vercel
 .vercel
+
+# cache da Overpass (scripts/gerar-grafo.mjs)
+scripts/.cache/

@@ -14,6 +14,10 @@ interface AbasProps<T extends string> {
   aoMudar: (valor: T) => void
   /** Conteúdo da aba ativa */
   children: ReactNode
+  /** Classes da caixa externa (padrão: espaço de 24 px entre as abas e o conteúdo) */
+  className?: string
+  /** Classes do painel (ex.: ocupar a altura que sobra, na tela do mapa) */
+  classePainel?: string
 }
 
 /**
@@ -21,7 +25,7 @@ interface AbasProps<T extends string> {
  * setas, Home e End mudam de aba; Tab entra no conteúdo.
  * A aba ativa tem fundo, negrito e ícone de check (não só cor), como o SegmentedControl.
  */
-export function Abas<T extends string>({ rotulo, abas, valor, aoMudar, children }: AbasProps<T>) {
+export function Abas<T extends string>({ rotulo, abas, valor, aoMudar, children, className = 'gap-5', classePainel = '' }: AbasProps<T>) {
   const id = useId()
   const idAba = (v: T) => `${id}-aba-${v}`
 
@@ -41,7 +45,7 @@ export function Abas<T extends string>({ rotulo, abas, valor, aoMudar, children 
   }
 
   return (
-    <div className="flex flex-col gap-5">
+    <div className={`flex flex-col ${className}`}>
       <div
         role="tablist"
         aria-label={rotulo}
@@ -72,7 +76,7 @@ export function Abas<T extends string>({ rotulo, abas, valor, aoMudar, children 
           )
         })}
       </div>
-      <div role="tabpanel" id={`${id}-painel`} aria-labelledby={idAba(valor)}>
+      <div role="tabpanel" id={`${id}-painel`} aria-labelledby={idAba(valor)} className={classePainel}>
         {children}
       </div>
     </div>

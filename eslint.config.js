@@ -29,7 +29,7 @@ export default tseslint.config([
     },
   },
   {
-    files: ['vite.config.ts', 'eslint.config.js', 'scripts/**/*.{js,mjs}'],
+    files: ['vite.config.ts', 'vitest.config.ts', 'eslint.config.js', 'scripts/**/*.{js,mjs}'],
     languageOptions: { globals: globals.node },
   },
 ])

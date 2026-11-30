@@ -201,6 +201,8 @@ de selo (texto `#16300A`); a primária azul **não** é usada dentro do cartão 
 | `Slider` | Valor contínuo (sensibilidade); sempre com valor em texto | Valores exatos importantes |
 | `EmptyState` / `ErrorState` / `ListaEsqueleto` / `Carregando` | Os estados obrigatórios de toda tela com dados | — |
 | `TituloPagina` | O único h1 de cada tela (foco ao navegar) | Títulos de seção |
+| `MapaBase` (`features/mapa`) | Todo mapa: tiles do OSM com atribuição, limites no centro histórico, zoom de 48 px em português. `rotulo` obrigatório dizendo onde está a versão em texto | Mapa sem alternativa em texto (sempre ofereça lista/passo a passo) |
+| Marcadores do mapa (`iconeMarcador`) | Pontos clicáveis (48 px, `role="button"`, nome em `sr-only`); `pequeno` só para marcas não clicáveis (trechos evitados) | Informação só pela cor do marcador (o ícone muda por tipo) |
 | `Header` / `BottomNav` | Já montados no `AppShell`; não use nas telas | — |
 | `Logo` | Cabeçalho da Início, topo de Entrar/Cadastro, cartão noite (`variante="escuro"`) | Fundo de textos |
 
@@ -257,6 +259,12 @@ desenho (script no `index.html`).
    alto contraste redefinem: legível nos três temas.
 11. **Músicas que já tocaram** ficam "discretas" sem perder contraste: fundo `afundada` e número em
    `texto-suave` (7,24:1), nunca opacidade reduzida.
+12. **Mapa (Leaflet)**: o Leaflet grava cor como atributo do SVG, onde `var(--token)` não funciona; linhas,
+   zonas e marcadores usam classes (`.mapa-rota`, `.mapa-piso--pedra`, `.marcador--zona`…) que leem os tokens.
+   Marcadores em **px** (são presos a um ponto do mapa). No alto contraste os tiles ficam em cinza invertido
+   (mapa escuro) para a rota amarela e os marcadores aparecerem. O h1 da tela Mapa é `sr-only`: o cabeçalho já
+   diz "Mapa" e o título grande tiraria espaço do mapa. A aba **Lista** é a versão do mapa para leitor de tela.
+13. **Piso no mapa**: pé-de-moleque é linha **tracejada** e asfalto, **contínua** (forma, não só cor).
 
 ## 10. Checklist para cada tela nova
 

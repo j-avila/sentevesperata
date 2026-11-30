@@ -1,0 +1,12 @@
+{
+  "aviso": "Atributos de demonstração; não representam medição real. Sobrescrevem o piso e a inclinação do OSM pelo nome da rua.",
+  "ruas": {
+    "Rua do Rosário": { "piso": "asfalto", "inclinacao": "plana" },
+    "Rua do Amparo": { "piso": "asfalto", "inclinacao": "plana" },
+    "Rua do Bonfim": { "piso": "asfalto", "inclinacao": "plana" },
+    "Rua do Contrato": { "piso": "asfalto", "inclinacao": "plana" },
+    "Rua do Carmo": { "piso": "asfalto", "inclinacao": "plana" },
+    "Beco da Tecla": { "inclinacao": "ingreme" },
+    "Rua Campos Carvalho": { "inclinacao": "ingreme" }
+  }
+}

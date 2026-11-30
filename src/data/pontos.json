@@ -1,0 +1,163 @@
+{
+  "aviso": "Dados de demonstração: posição simulada, zonas, descansos e banheiro não representam o evento real.",
+  "origem": {
+    "id": "origem",
+    "tipo": "origem",
+    "nome": "Você está aqui",
+    "descricao": "Posição simulada do evento, ao lado do Mercado Velho.",
+    "lat": -18.244086,
+    "lng": -43.596266,
+    "no": 293
+  },
+  "pontos": [
+    {
+      "id": "apresentacao",
+      "tipo": "apresentacao",
+      "nome": "Vesperata: Rua da Quitanda",
+      "descricao": "Local da apresentação. Os músicos tocam das sacadas dos casarões.",
+      "chegada": "à Rua da Quitanda, local da apresentação",
+      "lat": -18.245149,
+      "lng": -43.596793,
+      "no": 303
+    },
+    {
+      "id": "zona-libras",
+      "tipo": "zona",
+      "nome": "Zona Libras: visão do intérprete",
+      "descricao": "De frente para o telão com a intérprete de Libras. Boa visão das sacadas.",
+      "chegada": "à Zona Libras",
+      "lat": -18.24504,
+      "lng": -43.596925,
+      "no": 303,
+      "poligono": [
+        [
+          -18.244932,
+          -43.597115
+        ],
+        [
+          -18.244932,
+          -43.596736
+        ],
+        [
+          -18.245149,
+          -43.596736
+        ],
+        [
+          -18.245149,
+          -43.597115
+        ]
+      ]
+    },
+    {
+      "id": "zona-acessivel",
+      "tipo": "zona",
+      "nome": "Zona acessível: espaço para cadeiras de rodas",
+      "descricao": "Piso mais regular e espaço reservado para cadeiras de rodas e acompanhantes.",
+      "chegada": "à Zona acessível",
+      "lat": -18.245461,
+      "lng": -43.596492,
+      "no": 292,
+      "poligono": [
+        [
+          -18.245352,
+          -43.596681
+        ],
+        [
+          -18.245352,
+          -43.596303
+        ],
+        [
+          -18.245569,
+          -43.596303
+        ],
+        [
+          -18.245569,
+          -43.596681
+        ]
+      ]
+    },
+    {
+      "id": "zona-tranquila",
+      "tipo": "zona",
+      "nome": "Zona tranquila: menos ruído",
+      "descricao": "Mais afastada das caixas de som e da multidão. Boa para quem precisa de calma.",
+      "chegada": "à Zona tranquila",
+      "lat": -18.244801,
+      "lng": -43.597608,
+      "no": 2,
+      "poligono": [
+        [
+          -18.244702,
+          -43.597778
+        ],
+        [
+          -18.244702,
+          -43.597437
+        ],
+        [
+          -18.244901,
+          -43.597437
+        ],
+        [
+          -18.244901,
+          -43.597778
+        ]
+      ]
+    },
+    {
+      "id": "descanso-catedral",
+      "tipo": "descanso",
+      "nome": "Bancos do adro da Catedral",
+      "descricao": "Bancos à sombra, ao lado da Catedral.",
+      "chegada": "aos bancos do adro da Catedral",
+      "lat": -18.244638,
+      "lng": -43.597305,
+      "no": 6
+    },
+    {
+      "id": "descanso-jk",
+      "tipo": "descanso",
+      "nome": "Praça JK",
+      "descricao": "Praça pequena com bancos e pouco movimento.",
+      "chegada": "à Praça JK",
+      "lat": -18.243585,
+      "lng": -43.598376,
+      "no": 74
+    },
+    {
+      "id": "descanso-dom-joaquim",
+      "tipo": "descanso",
+      "nome": "Praça Dom Joaquim",
+      "descricao": "Bancos e espaço amplo para esperar o início.",
+      "chegada": "à Praça Dom Joaquim",
+      "lat": -18.245928,
+      "lng": -43.594743,
+      "no": 504
+    },
+    {
+      "id": "descanso-mercado",
+      "tipo": "descanso",
+      "nome": "Bancos do Mercado Velho",
+      "descricao": "Área coberta com bancos. Boa em caso de chuva.",
+      "chegada": "aos bancos do Mercado Velho",
+      "lat": -18.244062,
+      "lng": -43.596377,
+      "no": 293
+    },
+    {
+      "id": "banheiro-acessivel",
+      "tipo": "banheiro",
+      "nome": "Banheiro acessível",
+      "descricao": "Banheiro com barras de apoio e porta larga, no Mercado Velho.",
+      "chegada": "ao banheiro acessível",
+      "lat": -18.243863,
+      "lng": -43.596311,
+      "no": 381
+    }
+  ],
+  "demonstracao": {
+    "origem": "origem",
+    "destino": "zona-acessivel",
+    "arestaObstaculo": "w327478430-8163274505-3342680303"
+  }
+}
