@@ -27,7 +27,7 @@ export const META_ROTAS: readonly MetaRota[] = [
   { padrao: '/obstaculos', titulo: 'Obstáculos', voltarPara: '/mapa', secao: 'mapa' },
   { padrao: '/obstaculo/:id', titulo: 'Obstáculo', voltarPara: '/obstaculos', secao: 'mapa' },
   { padrao: '/libras', titulo: 'Libras', secao: 'libras' },
-  { padrao: '/sentir', titulo: 'Sentir a música', secao: 'sentir' },
+  { padrao: '/sentir', titulo: 'Sentir Vesperata', secao: 'sentir' },
   { padrao: '/perfil', titulo: 'Perfil', secao: 'perfil' },
   { padrao: '/acessibilidade', titulo: 'Acessibilidade', voltarPara: '/perfil', secao: 'perfil' },
   { padrao: '/admin', titulo: 'Administração', voltarPara: '/perfil', secao: 'perfil' },

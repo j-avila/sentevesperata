@@ -196,7 +196,7 @@ de selo (texto `#16300A`); a primária azul **não** é usada dentro do cartão 
 | `OndasVibracao` | Tela Sentir; `ativo` pulsa. Estado da vibração sempre escrito ao lado | Indicador único de estado |
 | `CampoTexto`, `CampoSenha`, `Select` | Formulários: rótulo visível, `dica`, `erro` | Placeholder como rótulo |
 | `Toggle` | Preferência liga/desliga que vale na hora (`role="switch"`) | Escolhas que só valem ao enviar (use checkbox) |
-| `SegmentedControl` | 2 a 4 opções curtas (tamanho da fonte, intensidade) | Mais de 4 opções (use `Select`) |
+| `SegmentedControl` | 2 a 4 opções curtas (tamanho da fonte, intensidade). Com `descricao` nas opções, elas ficam empilhadas com o mesmo destaque (fonte do som na tela Sentir) | Mais de 4 opções (use `Select`) |
 | `Abas` | 2 ou 3 abas que trocam o conteúdo abaixo ("Criar conta" / "Já tenho conta"). Padrão ARIA: setas, Home e End | Escolha que vale como preferência (use `SegmentedControl`) |
 | `Slider` | Valor contínuo (sensibilidade); sempre com valor em texto | Valores exatos importantes |
 | `EmptyState` / `ErrorState` / `ListaEsqueleto` / `Carregando` | Os estados obrigatórios de toda tela com dados | — |

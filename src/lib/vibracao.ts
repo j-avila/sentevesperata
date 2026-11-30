@@ -3,17 +3,32 @@ import type { IntensidadeVibracao } from '@/contexts/acessibilidade/preferencias
 /**
  * Vibração do celular. Módulo puro (sem React).
  *
- * Android (Chrome): navigator.vibrate aceita padrões em ms; a "intensidade" vira a duração
- * dos pulsos, porque o navegador não controla a força do motor.
- * iPhone (Safari): não tem navigator.vibrate. O toque de vibração do sistema só acontece
- * num toque real da pessoa num <input switch> (biblioteca ios-haptics, ligada no botão).
+ * Android (Chrome): navigator.vibrate aceita durações em ms; a "intensidade" vira a duração
+ * do pulso, porque o navegador não controla a força do motor.
+ * iPhone (Safari): não tem navigator.vibrate. O iOS 18+ dá um toque de vibração quando um
+ * <input type="checkbox" switch> muda. Num toque real da pessoa isso é garantido
+ * (hapticTrigger da ios-haptics, no botão "Testar vibração"); mudado por código (pulsoIOS,
+ * a cada batida) funciona em parte das versões do iOS, por isso a luz sempre acompanha.
  */
 
-/** Três pulsos para a pessoa sentir a diferença entre as intensidades */
+/** Duração de um pulso (uma batida na força máxima), em ms */
+export const DURACAO_PULSO: Record<IntensidadeVibracao, number> = {
+  fraca: 25,
+  media: 50,
+  forte: 90,
+}
+
+/** Três pulsos para a pessoa sentir a intensidade escolhida */
 export const PADRAO_TESTE: Record<IntensidadeVibracao, number[]> = {
-  fraca: [40, 160, 40, 160, 40],
-  media: [110, 120, 110, 120, 110],
-  forte: [250, 100, 250, 100, 250],
+  fraca: [DURACAO_PULSO.fraca, 150, DURACAO_PULSO.fraca, 150, DURACAO_PULSO.fraca],
+  media: [DURACAO_PULSO.media, 150, DURACAO_PULSO.media, 150, DURACAO_PULSO.media],
+  forte: [DURACAO_PULSO.forte, 150, DURACAO_PULSO.forte, 150, DURACAO_PULSO.forte],
+}
+
+/** Duração do pulso de uma batida: intensidade × força da batida (0,6 a 1,0). */
+export function duracaoDaBatida(intensidade: IntensidadeVibracao, forca: number): number {
+  const forcaLimitada = Math.min(1, Math.max(0.6, forca))
+  return Math.round(DURACAO_PULSO[intensidade] * forcaLimitada)
 }
 
 export function ehIOS(): boolean {
@@ -35,7 +50,36 @@ export function vibrar(padrao: number | number[]): boolean {
   }
 }
 
-/** Duração total de um padrão, em ms (para mostrar o aviso visual pelo mesmo tempo). */
-export function duracaoDoPadrao(padrao: number[]): number {
-  return padrao.reduce((total, ms) => total + ms, 0)
+let interruptorIOS: HTMLLabelElement | null = null
+
+/**
+ * Um toque curto de vibração no iPhone, sem toque da pessoa: alterna por código um
+ * <input switch> escondido (a mesma técnica do haptic() das versões 1 e 2 da ios-haptics,
+ * que a versão 3 trocou pelo hapticTrigger). Não faz nada fora do iOS.
+ */
+export function pulsoIOS(): void {
+  if (!ehIOS() || typeof document === 'undefined') return
+  try {
+    if (!interruptorIOS) {
+      const rotulo = document.createElement('label')
+      rotulo.setAttribute('aria-hidden', 'true')
+      rotulo.style.display = 'none'
+      const entrada = document.createElement('input')
+      entrada.type = 'checkbox'
+      entrada.setAttribute('switch', '')
+      entrada.tabIndex = -1
+      rotulo.append(entrada)
+      document.body.append(rotulo)
+      interruptorIOS = rotulo
+    }
+    interruptorIOS.click()
+  } catch {
+    // Sem vibração: a luz continua mostrando o ritmo
+  }
+}
+
+/** Remove o interruptor escondido do pulsoIOS (ao parar). */
+export function liberarPulsoIOS(): void {
+  interruptorIOS?.remove()
+  interruptorIOS = null
 }

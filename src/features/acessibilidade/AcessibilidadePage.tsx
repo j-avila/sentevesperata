@@ -1,6 +1,5 @@
-import { useEffect, useRef, useState } from 'react'
-import { hapticTrigger } from 'ios-haptics'
-import { Music, RotateCcw, Vibrate } from 'lucide-react'
+import { useState } from 'react'
+import { Music, RotateCcw } from 'lucide-react'
 import { useAuth } from '@/contexts/auth/useAuth'
 import { useAcessibilidade } from '@/contexts/acessibilidade/useAcessibilidade'
 import type { EscalaFonte, IntensidadeVibracao, PreferenciasAcessibilidade } from '@/contexts/acessibilidade/preferencias'
@@ -13,7 +12,8 @@ import { SegmentedControl } from '@/components/ui/SegmentedControl'
 import { TituloPagina } from '@/components/ui/TituloPagina'
 import { Toggle } from '@/components/ui/Toggle'
 import { ROTULO_PERFIL } from '@/lib/perfis'
-import { PADRAO_TESTE, ehIOS, vibrar } from '@/lib/vibracao'
+import { OPCOES_INTENSIDADE } from './intensidade'
+import { TestarVibracao } from './TestarVibracao'
 
 type ValorEscala = '1' | '1.25' | '1.5'
 
@@ -21,12 +21,6 @@ const OPCOES_ESCALA: readonly { valor: ValorEscala; rotulo: string }[] = [
   { valor: '1', rotulo: 'Normal' },
   { valor: '1.25', rotulo: 'Grande' },
   { valor: '1.5', rotulo: 'Muito grande' },
-]
-
-const OPCOES_INTENSIDADE: readonly { valor: IntensidadeVibracao; rotulo: string }[] = [
-  { valor: 'fraca', rotulo: 'Fraca' },
-  { valor: 'media', rotulo: 'Média' },
-  { valor: 'forte', rotulo: 'Forte' },
 ]
 
 type Interruptor = 'altoContraste' | 'reduzirAnimacoes' | 'vozAtiva' | 'semFlashes'
@@ -49,14 +43,7 @@ export default function AcessibilidadePage() {
   const { perfilEscolhido } = usePerfilEscolhido()
   const { sessao } = useAuth()
   const [anuncio, setAnuncio] = useState('')
-  const [resultadoTeste, setResultadoTeste] = useState<string | null>(null)
   const [confirmandoRestaurar, setConfirmandoRestaurar] = useState(false)
-  const botaoTesteRef = useRef<HTMLButtonElement>(null)
-
-  // iPhone: a vibração só sai de um toque real num <input switch> (ios-haptics cobre o botão)
-  useEffect(() => {
-    hapticTrigger(botaoTesteRef.current)
-  }, [])
 
   function anunciar(mensagem: string) {
     // Mesmo texto duas vezes seguidas não seria lido de novo: troca um espaço invisível
@@ -76,24 +63,11 @@ export default function AcessibilidadePage() {
   function mudarIntensidade(valor: IntensidadeVibracao) {
     atualizar({ intensidadeVibracao: valor })
     anunciar(`Intensidade da vibração: ${rotuloDe(OPCOES_INTENSIDADE, valor)}`)
-    setResultadoTeste(null)
-  }
-
-  function testarVibracao() {
-    const intensidade = rotuloDe(OPCOES_INTENSIDADE, preferencias.intensidadeVibracao).toLowerCase()
-    if (vibrar(PADRAO_TESTE[preferencias.intensidadeVibracao])) {
-      setResultadoTeste(`O celular vibrou três vezes, na intensidade ${intensidade}.`)
-    } else if (ehIOS()) {
-      setResultadoTeste('No iPhone, o teste é um toque curto de vibração. A intensidade muda só no Android.')
-    } else {
-      setResultadoTeste('Este navegador não consegue vibrar. No celular, use o Chrome (Android) ou o Safari (iPhone).')
-    }
   }
 
   function confirmarRestaurar() {
     restaurarPadroes()
     setConfirmandoRestaurar(false)
-    setResultadoTeste(null)
     anunciar('Padrões restaurados')
   }
 
@@ -175,18 +149,12 @@ export default function AcessibilidadePage() {
         </h2>
         <SegmentedControl<IntensidadeVibracao>
           rotulo="Intensidade da vibração"
-          descricao="Usada na tela Sentir Vesperata."
+          descricao="Duração de cada pulso na tela Sentir Vesperata."
           opcoes={OPCOES_INTENSIDADE}
           valor={preferencias.intensidadeVibracao}
           aoMudar={mudarIntensidade}
         />
-        <Button ref={botaoTesteRef} variante="secundaria" larguraTotal icone={Vibrate} onClick={testarVibracao}>
-          Testar vibração
-        </Button>
-        {/* Equivalente visual da vibração (e resposta quando o aparelho não vibra) */}
-        <p role="status" className={resultadoTeste ? 'rounded-medio bg-afundada p-3' : ''}>
-          {resultadoTeste}
-        </p>
+        <TestarVibracao intensidade={preferencias.intensidadeVibracao} />
       </section>
 
       <section aria-labelledby="titulo-restaurar" className="flex flex-col gap-3 borda-topo border-divisor pt-5">
