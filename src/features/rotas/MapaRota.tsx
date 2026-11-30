@@ -2,10 +2,11 @@ import { useEffect, useMemo } from 'react'
 import L from 'leaflet'
 import { Marker, Polyline, Tooltip, useMap } from 'react-leaflet'
 import { useAcessibilidade } from '@/contexts/acessibilidade/useAcessibilidade'
-import { MarcadorVoce } from '@/features/mapa/camadas'
+import { CamadaObstaculos, MarcadorVoce } from '@/features/mapa/camadas'
 import type { PontoMapa } from '@/features/mapa/dados'
 import { iconeMarcador } from '@/features/mapa/icones'
 import { MapaBase } from '@/features/mapa/MapaBase'
+import type { Obstaculo } from '@/features/obstaculos/textos'
 import { descreverTrecho } from './textos'
 import type { Coordenada, ResultadoRotas } from './tipos'
 
@@ -38,6 +39,9 @@ interface MapaRotaProps {
   destino: PontoMapa
   /** Posição de quem está andando (navegação) */
   caminhante?: Coordenada | null
+  /** Obstáculos reportados (os removidos não aparecem); tocar abre o detalhe */
+  obstaculos?: readonly Obstaculo[]
+  aoEscolherObstaculo?: (obstaculo: Obstaculo) => void
   className?: string
 }
 
@@ -45,7 +49,15 @@ interface MapaRotaProps {
  * Rota no mapa: a do perfil em linha grossa contínua na cor primária; a mais curta em cinza
  * tracejado com o rótulo "Mais curta"; avisos nos trechos evitados. O texto da tela tem tudo isso.
  */
-export function MapaRota({ resultado, origem, destino, caminhante = null, className = '' }: MapaRotaProps) {
+export function MapaRota({
+  resultado,
+  origem,
+  destino,
+  caminhante = null,
+  obstaculos = [],
+  aoEscolherObstaculo,
+  className = '',
+}: MapaRotaProps) {
   const { rota, maisCurta, mesmaRota, trechosEvitados, trechosComDificuldade } = resultado
   const linhas = useMemo(
     () => [rota?.geometria, mesmaRota ? undefined : maisCurta?.geometria].filter((l): l is Coordenada[] => Boolean(l)),
@@ -85,6 +97,7 @@ export function MapaRota({ resultado, origem, destino, caminhante = null, classN
           keyboard={false}
         />
       ))}
+      {aoEscolherObstaculo && <CamadaObstaculos obstaculos={obstaculos} aoEscolher={aoEscolherObstaculo} />}
       <Marker
         position={[destino.lat, destino.lng]}
         icon={iconeMarcador('bandeira', 'destino', `Destino: ${destino.nome}`)}

@@ -11,6 +11,7 @@ import { LayoutPublico } from '@/components/layout/LayoutPublico'
 import { RequerPerfil } from '@/app/RequerPerfil'
 import { RequerAdmin } from '@/app/RequerAdmin'
 import { ContaRapidaProvider } from '@/features/auth/ContaRapidaProvider'
+import { ObstaculosProvider } from '@/features/obstaculos/ObstaculosProvider'
 import { lazyComRecarga } from '@/lib/lazy'
 
 import BoasVindasPage from '@/features/boas-vindas/BoasVindasPage'
@@ -18,9 +19,6 @@ import EntrarPage from '@/features/auth/EntrarPage'
 import InicioPage from '@/features/inicio/InicioPage'
 import LibrasPage from '@/features/libras/LibrasPage'
 import ProgramacaoPage from '@/features/programacao/ProgramacaoPage'
-import ReportarPage from '@/features/obstaculos/ReportarPage'
-import ObstaculosPage from '@/features/obstaculos/ObstaculosPage'
-import ObstaculoPage from '@/features/obstaculos/ObstaculoPage'
 import PerfilPage from '@/features/perfil/PerfilPage'
 import AcessibilidadePage from '@/features/acessibilidade/AcessibilidadePage'
 import NaoEncontradaPage from '@/features/erros/NaoEncontradaPage'
@@ -30,6 +28,10 @@ const MapaPage = lazyComRecarga(() => import('@/features/mapa/MapaPage'))
 const RotaPage = lazyComRecarga(() => import('@/features/rotas/RotaPage'))
 const SentirPage = lazyComRecarga(() => import('@/features/sentir/SentirPage'))
 const AdminPage = lazyComRecarga(() => import('@/features/admin/AdminPage'))
+// Obstáculos: usam o grafo de ruas (nome da rua, aresta mais próxima), que é pesado
+const ReportarPage = lazyComRecarga(() => import('@/features/obstaculos/ReportarPage'))
+const ObstaculosPage = lazyComRecarga(() => import('@/features/obstaculos/ObstaculosPage'))
+const ObstaculoPage = lazyComRecarga(() => import('@/features/obstaculos/ObstaculoPage'))
 // Galeria de componentes (desenvolvimento): pública, fora da navegação do app
 const UiPage = lazyComRecarga(() => import('@/features/dev/UiPage'))
 
@@ -61,11 +63,13 @@ export function App() {
                   />
 
                   <Route element={<RequerPerfil />}>
-                    {/* Estado da Vesperata (intérprete, músicas) em tempo real para todas as telas do app */}
+                    {/* Estado da Vesperata (intérprete, músicas) e obstáculos em tempo real para todas as telas */}
                     <Route
                       element={
                         <EventoProvider>
-                          <AppShell />
+                          <ObstaculosProvider>
+                            <AppShell />
+                          </ObstaculosProvider>
                         </EventoProvider>
                       }
                     >

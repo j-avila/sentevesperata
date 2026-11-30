@@ -29,6 +29,7 @@ import { BottomNav } from '@/components/ui/BottomNav'
 import { BottomSheet } from '@/components/ui/BottomSheet'
 import { Button, LinkBotao } from '@/components/ui/Button'
 import { CampoSenha } from '@/components/ui/CampoSenha'
+import { CampoAreaTexto } from '@/components/ui/CampoAreaTexto'
 import { CampoTexto } from '@/components/ui/CampoTexto'
 import { Card } from '@/components/ui/Card'
 import { CardAcao } from '@/components/ui/CardAcao'
@@ -168,6 +169,7 @@ export default function UiPage() {
   const [intensidade, setIntensidade] = useState<'fraca' | 'media' | 'forte'>('media')
   const [volume, setVolume] = useState(60)
   const [categoria, setCategoria] = useState('')
+  const [descricao, setDescricao] = useState('')
   const [modalAberto, setModalAberto] = useState(false)
   const [alertaAberto, setAlertaAberto] = useState(false)
   const [painelAberto, setPainelAberto] = useState(false)
@@ -481,6 +483,13 @@ export default function UiPage() {
           </Abas>
           <CampoTexto rotulo="Nome" autoComplete="off" defaultValue="Maria" />
           <CampoTexto rotulo="Descrição" dica="Conte em poucas palavras o que você viu." autoComplete="off" />
+          <CampoAreaTexto
+            rotulo="Descrição longa (opcional)"
+            dica="Várias linhas, com contador."
+            value={descricao}
+            onChange={(e) => setDescricao(e.target.value)}
+            maxLength={200}
+          />
           <CampoTexto rotulo="E-mail" type="email" autoComplete="off" defaultValue="maria@" erro="Digite um e-mail válido, como nome@exemplo.com." />
           <CampoSenha rotulo="Senha" autoComplete="off" />
           <Select

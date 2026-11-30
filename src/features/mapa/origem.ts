@@ -1,11 +1,11 @@
 import { useSyncExternalStore } from 'react'
-import { noMaisProximo } from '@/features/rotas/grafo'
+import pontosJson from '@/data/pontos.json'
 import type { Coordenada } from '@/features/rotas/tipos'
-import { GRAFO, ORIGEM_SIMULADA } from './dados'
 
 /**
  * De onde a pessoa sai: a posição simulada do evento ("Você está aqui", perto do Mercado Velho)
- * ou o GPS, quando ela está dentro do centro histórico. Vale para o Mapa e a Rota nesta sessão.
+ * ou o GPS, quando ela está dentro do centro histórico. Vale para o Mapa, a Rota e os obstáculos
+ * nesta sessão. Não importa o grafo (pesado): a Início também usa a posição.
  */
 export interface Origem {
   tipo: 'simulada' | 'gps'
@@ -13,6 +13,8 @@ export interface Origem {
   /** Nó do grafo de onde a rota parte */
   no: number
 }
+
+const { origem: ORIGEM_SIMULADA } = pontosJson
 
 const SIMULADA: Origem = {
   tipo: 'simulada',
@@ -27,8 +29,9 @@ function avisarOuvintes() {
   for (const ouvinte of ouvintes) ouvinte()
 }
 
-export function usarPosicaoDoGps(posicao: Coordenada): void {
-  atual = { tipo: 'gps', posicao, no: noMaisProximo(GRAFO, posicao) }
+/** `no`: o cruzamento do grafo mais perto da posição (noMaisProximo) */
+export function usarPosicaoDoGps(posicao: Coordenada, no: number): void {
+  atual = { tipo: 'gps', posicao, no }
   avisarOuvintes()
 }
 

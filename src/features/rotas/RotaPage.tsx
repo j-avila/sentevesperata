@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router'
 import { Flag, MapPinOff, Navigation } from 'lucide-react'
 import { useAcessibilidade } from '@/contexts/acessibilidade/useAcessibilidade'
@@ -12,6 +12,9 @@ import { SegmentedControl } from '@/components/ui/SegmentedControl'
 import { TituloPagina } from '@/components/ui/TituloPagina'
 import { GRAFO, pontoPorId, type PontoMapa } from '@/features/mapa/dados'
 import { useOrigem } from '@/features/mapa/origem'
+import { ruaDoObstaculo } from '@/features/obstaculos/local'
+import { naRua } from '@/features/obstaculos/textos'
+import { useObstaculos } from '@/features/obstaculos/useObstaculos'
 import { ICONE_PERFIL } from '@/features/perfil/iconesPerfil'
 import type { PerfilUsuario } from '@/lib/database.types'
 import { PERFIS, ROTULO_PERFIL } from '@/lib/perfis'
@@ -63,17 +66,24 @@ function ChipPerfilRota({ perfil, aoTrocar }: { perfil: PerfilUsuario; aoTrocar:
   )
 }
 
+const MENSAGEM_DESVIO = 'Rota recalculada para evitar um obstáculo confirmado.'
+
 /** Rota até um destino: comparação, mapa e navegação (UC04) */
-function RotaAte({ destino }: { destino: PontoMapa }) {
+function RotaAte({ destino, perfilInicial }: { destino: PontoMapa; perfilInicial: PerfilUsuario | null }) {
   const navigate = useNavigate()
   const { perfilEscolhido } = usePerfilEscolhido()
   const { preferencias } = useAcessibilidade()
   const origem = useOrigem()
 
-  const [perfil, setPerfil] = useState<PerfilUsuario>(perfilEscolhido ?? 'turista')
+  const [perfil, setPerfil] = useState<PerfilUsuario>(perfilInicial ?? perfilEscolhido ?? 'turista')
   const [escolhendoPerfil, setEscolhendoPerfil] = useState(false)
-  // Obstáculos: o Prompt 7 liga os dados reais (aqui começa vazio)
-  const [obstaculos, setObstaculos] = useState<readonly ObstaculoRota[]>([])
+  // Obstáculos reais (Realtime): só os que estão sobre uma aresta do grafo contam nas rotas
+  const { obstaculos: todosObstaculos } = useObstaculos()
+  const obstaculos = useMemo<readonly ObstaculoRota[]>(
+    () =>
+      todosObstaculos.flatMap((o) => (o.aresta_id && o.status !== 'removido' ? [{ aresta_id: o.aresta_id, status: o.status }] : [])),
+    [todosObstaculos],
+  )
   const { resultado, recalcularRota: recalcularCalculo, voltarAOrigem } = useCalculoRota({
     origemNo: origem.no,
     destino,
@@ -119,24 +129,27 @@ function RotaAte({ destino }: { destino: PontoMapa }) {
   }, [navegando])
 
   /**
-   * Recalcula a rota (o Prompt 7 chama quando um obstáculo é confirmado no caminho).
+   * Recalcula a rota (ex.: um obstáculo foi confirmado no caminho que está na tela).
    * Na navegação, a rota nova parte do próximo cruzamento à frente e a caminhada segue dali.
+   * `confirmado`: a aresta do obstáculo que motivou o recálculo (muda a mensagem anunciada).
    */
   const recalcularRota = useCallback(
-    (novosObstaculos?: readonly ObstaculoRota[]) => {
-      const lista = novosObstaculos ?? obstaculosRef.current
-      if (novosObstaculos) setObstaculos(novosObstaculos)
+    (confirmado?: { arestaId: string; rua: string }) => {
+      const lista = obstaculosRef.current
       const andando = navegando && rotaNav && !estado.concluida
       const partida = andando ? (proximoNo(rotaNav, caminhada.distanciaAtual()) ?? origem.no) : origem.no
       recalcularCalculo(partida)
-      if (!andando) {
-        setAviso('Rota recalculada.')
-        return
-      }
       const novo = calcularRotas({ grafo: GRAFO, origem: partida, destino: destino.no, perfil, obstaculos: lista, chegada: destino.chegada })
-      const texto = novo.aviso ? `Rota recalculada. ${novo.aviso}` : 'Rota recalculada.'
+      let texto = 'Rota recalculada.'
+      if (confirmado) {
+        const desviou = novo.rota !== null && !novo.rota.passos.some((p) => p.aresta.id === confirmado.arestaId)
+        texto = desviou
+          ? MENSAGEM_DESVIO
+          : `Um obstáculo foi confirmado no caminho, ${naRua(confirmado.rua)}. Para este perfil, a rota continua por ali.`
+      }
+      if (novo.aviso) texto = `${texto} ${novo.aviso}`
       setAviso(texto)
-      if (novo.rota) {
+      if (andando && novo.rota) {
         setRotaNav(novo.rota)
         caminhada.iniciar()
         if (vozRef.current) falar(`${texto} ${novo.rota.instrucoes[0].texto}.`)
@@ -145,11 +158,47 @@ function RotaAte({ destino }: { destino: PontoMapa }) {
     [navegando, rotaNav, estado.concluida, caminhada, origem.no, recalcularCalculo, destino, perfil],
   )
 
-  // Só no desenvolvimento: simular obstáculos e o recálculo pelo console (testes)
+  // RN1 em tempo real: um obstáculo virou "confirmado" numa aresta da rota que está na tela
+  const statusAnterioresRef = useRef<Map<number, string> | null>(null)
+  const arestasNaTelaRef = useRef<Set<string>>(new Set())
+  useEffect(() => {
+    const anteriores = statusAnterioresRef.current
+    statusAnterioresRef.current = new Map(todosObstaculos.map((o) => [o.id, o.status]))
+    if (!anteriores) return
+    const novo = todosObstaculos.find(
+      (o) => o.status === 'confirmado' && anteriores.get(o.id) !== 'confirmado' && o.aresta_id && arestasNaTelaRef.current.has(o.aresta_id),
+    )
+    if (novo?.aresta_id) recalcularRota({ arestaId: novo.aresta_id, rua: ruaDoObstaculo(novo) })
+  }, [todosObstaculos, recalcularRota])
+
+  // Arestas da rota que a pessoa está vendo (lida no efeito acima, na próxima mudança)
+  const rotaNaTela = navegando ? rotaNav : resultado.rota
+  useEffect(() => {
+    arestasNaTelaRef.current = new Set((rotaNaTela?.passos ?? []).map((p) => p.aresta.id))
+  }, [rotaNaTela])
+
+  // Obstáculos confirmados de que esta rota desvia: os que a rota usaria se eles não existissem
+  const desviados = useMemo(() => {
+    const confirmados = todosObstaculos.filter((o) => o.status === 'confirmado' && o.aresta_id)
+    if (confirmados.length === 0 || !resultado.rota) return []
+    const idsConfirmados = new Set(confirmados.map((o) => o.aresta_id))
+    const sem = calcularRotas({
+      grafo: GRAFO,
+      origem: resultado.rota.passos[0]?.invertida ? resultado.rota.passos[0].aresta.para : (resultado.rota.passos[0]?.aresta.de ?? origem.no),
+      destino: destino.no,
+      perfil,
+      obstaculos: obstaculos.filter((o) => !idsConfirmados.has(o.aresta_id)),
+    })
+    const usaria = new Set((sem.rota?.passos ?? []).map((p) => p.aresta.id))
+    const naRota = new Set(resultado.rota.passos.map((p) => p.aresta.id))
+    return confirmados.filter((o) => o.aresta_id && usaria.has(o.aresta_id) && !naRota.has(o.aresta_id))
+  }, [todosObstaculos, obstaculos, resultado.rota, destino.no, perfil, origem.no])
+
+  // Só no desenvolvimento: chamar o recálculo pelo console (testes)
   useEffect(() => {
     if (!import.meta.env.DEV) return
     const janela = window as unknown as { __rotaDev?: unknown }
-    janela.__rotaDev = { recalcularRota, definirObstaculos: setObstaculos, resultado, rotaNav }
+    janela.__rotaDev = { recalcularRota, resultado, rotaNav }
     return () => {
       delete janela.__rotaDev
     }
@@ -262,11 +311,10 @@ function RotaAte({ destino }: { destino: PontoMapa }) {
         </LinkBotao>
       </div>
 
-      {aviso && (
-        <Alerta tipo="info" papel="status">
-          {aviso}
-        </Alerta>
-      )}
+      {/* Região viva sempre presente: o leitor de tela anuncia o aviso quando ele aparece */}
+      <div role="status" aria-live="polite">
+        {aviso && <Alerta tipo="info">{aviso}</Alerta>}
+      </div>
       {resultado.aviso && (
         <Alerta tipo="aviso" titulo={resultado.semCaminhoAcessivel ? 'Atenção' : 'Sem rota'} papel="status">
           <p>{resultado.aviso}</p>
@@ -280,7 +328,22 @@ function RotaAte({ destino }: { destino: PontoMapa }) {
         </Alerta>
       )}
 
-      <MapaRota resultado={resultado} origem={origemPosicao} destino={destino} className={CLASSES_MAPA} />
+      {desviados.length > 0 && (
+        <Alerta tipo="sucesso" titulo="Desvia de obstáculo confirmado">
+          {desviados.length === 1
+            ? `Esta rota evita o obstáculo confirmado ${naRua(ruaDoObstaculo(desviados[0]))}.`
+            : `Esta rota evita ${desviados.length} obstáculos confirmados: ${desviados.map((o) => ruaDoObstaculo(o) || 'viela').join(', ')}.`}
+        </Alerta>
+      )}
+
+      <MapaRota
+        resultado={resultado}
+        origem={origemPosicao}
+        destino={destino}
+        obstaculos={todosObstaculos}
+        aoEscolherObstaculo={(o) => navigate(`/obstaculo/${o.id}`)}
+        className={CLASSES_MAPA}
+      />
 
       <ComparacaoRotas resultado={resultado} perfil={perfil} />
 
@@ -329,13 +392,16 @@ export default function RotaPage() {
   const [params] = useSearchParams()
   const idDestino = params.get('destino')
   const destino = pontoPorId(idDestino)
+  // ?perfil=cadeirante_idoso: "Ver rota atualizada" abre a rota do perfil que desvia do obstáculo
+  const perfilParam = params.get('perfil')
+  const perfilInicial = PERFIS.find((p) => p === perfilParam) ?? null
 
   return (
     <div className="flex flex-col gap-5 px-4 pt-5 pb-8 text-corpo">
       <Divisor variante="ornamento" />
       <TituloPagina>Rota acessível</TituloPagina>
       {destino ? (
-        <RotaAte key={destino.id} destino={destino} />
+        <RotaAte key={`${destino.id}-${perfilInicial ?? ''}`} destino={destino} perfilInicial={perfilInicial} />
       ) : idDestino ? (
         <EmptyState
           icone={MapPinOff}

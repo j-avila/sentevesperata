@@ -1,7 +1,8 @@
 import { useCallback, useState } from 'react'
 import { useToast } from '@/components/ui/toast/useToast'
 import { dentroDaCaixa } from '@/features/rotas/geo'
-import { CAIXA } from './dados'
+import { noMaisProximo } from '@/features/rotas/grafo'
+import { CAIXA, GRAFO } from './dados'
 import { usarPosicaoDoGps, usarPosicaoSimulada } from './origem'
 
 const FORA_DA_CAIXA = 'Você está fora de Diamantina; usando a posição simulada do evento'
@@ -26,7 +27,7 @@ export function useLocalizacao() {
         setBuscando(false)
         const posicao: [number, number] = [coords.latitude, coords.longitude]
         if (dentroDaCaixa(posicao, CAIXA)) {
-          usarPosicaoDoGps(posicao)
+          usarPosicaoDoGps(posicao, noMaisProximo(GRAFO, posicao))
           avisar({ tipo: 'sucesso', mensagem: 'Usando a sua localização.' })
         } else {
           usarPosicaoSimulada()

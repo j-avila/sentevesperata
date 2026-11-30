@@ -18,6 +18,8 @@ interface AbasProps<T extends string> {
   className?: string
   /** Classes do painel (ex.: ocupar a altura que sobra, na tela do mapa) */
   classePainel?: string
+  /** Rótulos longos: com pouca largura (fonte grande), as abas ficam uma embaixo da outra */
+  empilharSeEstreito?: boolean
 }
 
 /**
@@ -25,7 +27,16 @@ interface AbasProps<T extends string> {
  * setas, Home e End mudam de aba; Tab entra no conteúdo.
  * A aba ativa tem fundo, negrito e ícone de check (não só cor), como o SegmentedControl.
  */
-export function Abas<T extends string>({ rotulo, abas, valor, aoMudar, children, className = 'gap-5', classePainel = '' }: AbasProps<T>) {
+export function Abas<T extends string>({
+  rotulo,
+  abas,
+  valor,
+  aoMudar,
+  children,
+  className = 'gap-5',
+  classePainel = '',
+  empilharSeEstreito = false,
+}: AbasProps<T>) {
   const id = useId()
   const idAba = (v: T) => `${id}-aba-${v}`
 
@@ -45,11 +56,13 @@ export function Abas<T extends string>({ rotulo, abas, valor, aoMudar, children,
   }
 
   return (
-    <div className={`flex flex-col ${className}`}>
+    <div className={`flex flex-col ${empilharSeEstreito ? '@container' : ''} ${className}`}>
       <div
         role="tablist"
         aria-label={rotulo}
-        className="flex gap-1 rounded-medio borda-controle border-borda-controle bg-superficie p-1"
+        className={`flex gap-1 rounded-medio borda-controle border-borda-controle bg-superficie p-1 ${
+          empilharSeEstreito ? '@max-[22rem]:flex-col' : ''
+        }`}
       >
         {abas.map((aba, indice) => {
           const ativa = aba.valor === valor
@@ -71,7 +84,8 @@ export function Abas<T extends string>({ rotulo, abas, valor, aoMudar, children,
               }`}
             >
               {ativa && <Check aria-hidden="true" className="size-4 shrink-0" strokeWidth={3} />}
-              <span>{aba.rotulo}</span>
+              {/* Rede de segurança com fonte grande: só quebra a palavra que não cabe (com hífen em pt-BR) */}
+              <span className="min-w-0 break-words hyphens-auto">{aba.rotulo}</span>
             </button>
           )
         })}

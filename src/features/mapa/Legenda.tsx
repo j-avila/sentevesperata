@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { Accessibility, Armchair, Ear, Hand, Music, Toilet, TriangleAlert, Users } from 'lucide-react'
+import { Accessibility, Armchair, Ear, Hand, Hole, Music, Toilet, Users } from 'lucide-react'
 import { BottomSheet } from '@/components/ui/BottomSheet'
 
 /** Amostra de marcador igual à do mapa (mesmas classes do index.css) */
@@ -7,6 +7,16 @@ function AmostraMarcador({ estilo, children }: { estilo: string; children: React
   return (
     <span aria-hidden="true" className={`marcador marcador--${estilo} legenda-marcador`}>
       {children}
+    </span>
+  )
+}
+
+/** Obstáculo como no mapa: o desenho muda com a categoria; a forma e o selo, com o status */
+function AmostraObstaculo({ status }: { status: 'pendente' | 'confirmado' }) {
+  return (
+    <span aria-hidden="true" className={`marcador marcador--obstaculo marcador--obstaculo-${status} legenda-marcador`}>
+      <Hole />
+      <span className="marcador-selo">{status === 'confirmado' ? '!' : '?'}</span>
     </span>
   )
 }
@@ -43,7 +53,12 @@ export function Legenda({ aberto, aoFechar }: { aberto: boolean; aoFechar: () =>
         <Item amostra={<span aria-hidden="true" className="legenda-area" />}>Área da zona de conforto</Item>
         <Item amostra={<AmostraMarcador estilo="descanso"><Armchair /></AmostraMarcador>}>Ponto de descanso (bancos)</Item>
         <Item amostra={<AmostraMarcador estilo="banheiro"><Toilet /></AmostraMarcador>}>Banheiro acessível</Item>
-        <Item amostra={<AmostraMarcador estilo="aviso"><TriangleAlert /></AmostraMarcador>}>Obstáculo reportado</Item>
+        <Item amostra={<AmostraObstaculo status="pendente" />}>
+          Obstáculo a confirmar: só o contorno, com “?”
+        </Item>
+        <Item amostra={<AmostraObstaculo status="confirmado" />}>
+          Obstáculo confirmado: preenchido, com “!”. As rotas de cadeirantes e pessoas cegas desviam
+        </Item>
         <Item amostra={<AmostraLinha classe="mapa-piso mapa-piso--asfalto" />}>Linha contínua: rua com asfalto (piso liso)</Item>
         <Item amostra={<AmostraLinha classe="mapa-piso mapa-piso--pedra" />}>
           Linha tracejada: pé-de-moleque (pedras irregulares)

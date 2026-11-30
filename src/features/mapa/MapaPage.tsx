@@ -1,11 +1,17 @@
 import { useState, type ReactNode } from 'react'
-import { Armchair, Check, Info, LocateFixed, Spline, Toilet, TriangleAlert, Users, type LucideIcon } from 'lucide-react'
+import { useNavigate, useSearchParams } from 'react-router'
+import { Armchair, Check, Info, LocateFixed, MapPinPlus, Spline, Toilet, TriangleAlert, Users, type LucideIcon } from 'lucide-react'
 import { usePerfilEscolhido } from '@/contexts/perfil/usePerfilEscolhido'
 import { Abas } from '@/components/ui/Abas'
 import { Button } from '@/components/ui/Button'
+import { CardAcao } from '@/components/ui/CardAcao'
 import { TituloPagina } from '@/components/ui/TituloPagina'
+import { useContaRapida } from '@/features/auth/useContaRapida'
+import { ResumoObstaculo } from '@/features/obstaculos/ResumoObstaculo'
+import type { Obstaculo } from '@/features/obstaculos/textos'
+import { useObstaculos } from '@/features/obstaculos/useObstaculos'
 import type { Coordenada } from '@/features/rotas/tipos'
-import { CamadaObstaculos, CamadaPiso, CamadaPontos, CentralizarEm, MarcadorVoce, type ObstaculoNoMapa } from './camadas'
+import { CamadaObstaculos, CamadaPiso, CamadaPontos, CentralizarEm, MarcadorVoce } from './camadas'
 import { PONTOS, type PontoMapa } from './dados'
 import { DetalhePonto } from './DetalhePonto'
 import { Legenda } from './Legenda'
@@ -25,9 +31,6 @@ const FILTROS: readonly { valor: Filtro; rotulo: string; icone: LucideIcon }[] =
   { valor: 'piso', rotulo: 'Tipo de piso', icone: Spline },
 ]
 
-/** Obstáculos no mapa: o Prompt 7 troca esta lista vazia pelos dados reais */
-const OBSTACULOS: readonly ObstaculoNoMapa[] = []
-
 /** Chip de camada: liga/desliga, com check e texto (nunca só cor) */
 function ChipFiltro({ ativo, icone: Icone, aoMudar, children }: { ativo: boolean; icone: LucideIcon; aoMudar: () => void; children: ReactNode }) {
   return (
@@ -46,8 +49,10 @@ function ChipFiltro({ ativo, icone: Icone, aoMudar, children }: { ativo: boolean
 }
 
 /**
- * Mapa do centro histórico (US03, US14): zonas de conforto, descanso, banheiro e tipo de piso.
- * A aba Lista traz a mesma informação em texto, por distância (a versão para leitor de tela).
+ * Mapa do centro histórico (US03, US14): zonas de conforto, descanso, banheiro, tipo de piso e
+ * obstáculos reportados (em tempo real). A aba Lista traz a mesma informação em texto, por
+ * distância (a versão para leitor de tela); os obstáculos têm a lista própria em /obstaculos.
+ * `?obstaculo=12` abre o mapa já no obstáculo (ex.: "Ver no mapa" depois de reportar).
  */
 export default function MapaPage() {
   const [vista, setVista] = useState<Vista>('mapa')
@@ -66,6 +71,37 @@ export default function MapaPage() {
   const { buscando, usarMinhaLocalizacao } = useLocalizacao()
   // Distância a pé pelo caminho do perfil (o mesmo número da tela Rota)
   const { origem, distanciaAte, minutosAte } = useDistancias(perfilEscolhido ?? 'turista')
+  const { obstaculos } = useObstaculos()
+  const { exigirConta } = useContaRapida()
+  const navigate = useNavigate()
+  const [params] = useSearchParams()
+  const [obstaculoAberto, setObstaculoAberto] = useState<Obstaculo | null>(null)
+  const [resumoAberto, setResumoAberto] = useState(false)
+  const visiveisObstaculos = obstaculos.filter((o) => o.status !== 'removido')
+  // O painel mostra a versão mais nova do obstáculo (o Realtime muda o status e os contadores)
+  const obstaculoAtual = obstaculoAberto ? (obstaculos.find((o) => o.id === obstaculoAberto.id) ?? obstaculoAberto) : null
+
+  // ?obstaculo=ID: centraliza e abre o resumo assim que a lista chegar (uma vez por ID)
+  const idPedido = Number(params.get('obstaculo'))
+  const pedido = idPedido ? obstaculos.find((o) => o.id === idPedido) : undefined
+  const [pedidoAtendido, setPedidoAtendido] = useState<number | null>(null)
+  if (pedido && pedidoAtendido !== pedido.id) {
+    setPedidoAtendido(pedido.id)
+    setVista('mapa')
+    setFoco([pedido.lat, pedido.lng])
+    setFiltros((f) => ({ ...f, obstaculos: true }))
+    setObstaculoAberto(pedido)
+    setResumoAberto(true)
+  }
+
+  function abrirObstaculo(o: Obstaculo) {
+    setObstaculoAberto(o)
+    setResumoAberto(true)
+  }
+
+  function reportar() {
+    exigirConta(() => navigate('/reportar'))
+  }
 
   const visiveis = PONTOS.filter(
     (p) =>
@@ -132,14 +168,29 @@ export default function MapaPage() {
               >
                 {filtros.piso && <CamadaPiso />}
                 <CamadaPontos pontos={visiveis} aoEscolher={abrir} />
-                {filtros.obstaculos && <CamadaObstaculos obstaculos={OBSTACULOS} />}
+                {filtros.obstaculos && <CamadaObstaculos obstaculos={visiveisObstaculos} aoEscolher={abrirObstaculo} />}
                 <MarcadorVoce posicao={origem.posicao} rotulo={origem.tipo === 'gps' ? 'Você está aqui' : 'Você está aqui (simulado)'} />
                 <CentralizarEm alvo={foco} />
               </MapaBase>
+              {/* Fica sobre o mapa, no canto de baixo à esquerda (os botões de zoom estão em cima à direita) */}
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[1000] flex justify-start p-3 pb-8">
+                {/* Texto curto: com fonte grande o mapa fica pequeno e o botão não pode cobri-lo */}
+                <Button icone={MapPinPlus} onClick={reportar} className="pointer-events-auto px-4 shadow-flutuante">
+                  Reportar<span className="sr-only"> obstáculo</span>
+                </Button>
+              </div>
             </div>
           </>
         ) : (
-          <div className="min-h-0 flex-1 overflow-y-auto px-4 pt-2 pb-8">
+          <div className="flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto px-4 pt-2 pb-8">
+            <CardAcao
+              para="/obstaculos"
+              icone={TriangleAlert}
+              titulo={`Obstáculos reportados (${visiveisObstaculos.length})`}
+              descricao="Lista por distância, para confirmar ou ver detalhes."
+              tamanho="compacto"
+              nivelTitulo="h2"
+            />
             <ListaPontos
               distanciaAte={distanciaAte}
               minutosAte={minutosAte}
@@ -157,6 +208,7 @@ export default function MapaPage() {
         distancia={selecionado ? distanciaAte(selecionado) : 0}
         minutos={selecionado ? minutosAte(selecionado) : 0}
       />
+      <ResumoObstaculo obstaculo={obstaculoAtual} aberto={resumoAberto} aoFechar={() => setResumoAberto(false)} />
       <Legenda aberto={legendaAberta} aoFechar={() => setLegendaAberta(false)} />
     </div>
   )

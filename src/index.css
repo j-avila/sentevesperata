@@ -233,6 +233,25 @@ body:has(.barra-inferior) {
   }
 }
 
+/* Reporte enviado: o ícone "salta" uma vez (sem piscar; parado com "reduzir animações") */
+.comemorar {
+  animation: comemorar 700ms var(--curva-entrada) both;
+}
+
+@keyframes comemorar {
+  0% {
+    opacity: 0;
+    transform: scale(0.6) rotate(-8deg);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.08) rotate(3deg);
+  }
+  100% {
+    transform: none;
+  }
+}
+
 /* Diálogos nativos (Modal e BottomSheet) */
 dialog.dialogo::backdrop {
   background-color: var(--cor-sobreposicao);
@@ -443,6 +462,65 @@ input[type='range'].deslizante::-moz-range-thumb {
   box-shadow:
     0 0 0 2px var(--cor-aviso),
     var(--sombra-elevada);
+}
+
+/* Obstáculos: forma + selo dizem o status (pendente: contorno tracejado e "?"; confirmado: cheio e "!") */
+.marcador--obstaculo {
+  position: relative;
+}
+
+.marcador--obstaculo-pendente {
+  background-color: var(--cor-superficie);
+  color: var(--cor-aviso);
+  border: 3px dashed var(--cor-aviso);
+  box-shadow: var(--sombra-elevada);
+}
+
+.marcador--obstaculo-confirmado {
+  background-color: var(--cor-perigo);
+  color: var(--cor-superficie);
+  box-shadow:
+    0 0 0 2px var(--cor-perigo),
+    var(--sombra-elevada);
+}
+
+.marcador-selo {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background-color: var(--cor-texto);
+  color: var(--cor-superficie);
+  border: 2px solid var(--cor-superficie);
+  font-size: 13px;
+  font-weight: var(--peso-forte);
+  line-height: 1;
+}
+
+/* Mini mapa do reporte: pino fixo no centro (a ponta do pino marca o local) */
+.mapa-pino-central {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 500;
+  width: 44px;
+  height: 44px;
+  transform: translate(-50%, -100%);
+  pointer-events: none;
+  color: var(--cor-perigo);
+  filter: drop-shadow(0 2px 2px rgb(0 0 0 / 0.35));
+}
+
+.mapa-pino-central svg {
+  width: 100%;
+  height: 100%;
+  fill: var(--cor-superficie);
+  stroke-width: 2.25;
 }
 
 .marcador--pequeno {

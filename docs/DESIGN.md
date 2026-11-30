@@ -195,14 +195,16 @@ de selo (texto `#16300A`); a primária azul **não** é usada dentro do cartão 
 | `Etapa` | Passos numerados ("01", "02") do reporte de obstáculo | Listas comuns |
 | `OndasVibracao` | Tela Sentir; `ativo` pulsa. Estado da vibração sempre escrito ao lado | Indicador único de estado |
 | `CampoTexto`, `CampoSenha`, `Select` | Formulários: rótulo visível, `dica`, `erro` | Placeholder como rótulo |
+| `CampoAreaTexto` | Texto de várias linhas com contador ("12 de 200 caracteres"), ex.: descrição do obstáculo | Textos de uma linha |
 | `Toggle` | Preferência liga/desliga que vale na hora (`role="switch"`) | Escolhas que só valem ao enviar (use checkbox) |
 | `SegmentedControl` | 2 a 4 opções curtas (tamanho da fonte, intensidade). Com `descricao` nas opções, elas ficam empilhadas com o mesmo destaque (fonte do som na tela Sentir) | Mais de 4 opções (use `Select`) |
-| `Abas` | 2 ou 3 abas que trocam o conteúdo abaixo ("Criar conta" / "Já tenho conta"). Padrão ARIA: setas, Home e End | Escolha que vale como preferência (use `SegmentedControl`) |
+| `Abas` | 2 ou 3 abas que trocam o conteúdo abaixo ("Criar conta" / "Já tenho conta"). Padrão ARIA: setas, Home e End. Rótulos longos: `empilharSeEstreito` (uma embaixo da outra com fonte grande) | Escolha que vale como preferência (use `SegmentedControl`) |
 | `Slider` | Valor contínuo (sensibilidade); sempre com valor em texto | Valores exatos importantes |
 | `EmptyState` / `ErrorState` / `ListaEsqueleto` / `Carregando` | Os estados obrigatórios de toda tela com dados | — |
 | `TituloPagina` | O único h1 de cada tela (foco ao navegar) | Títulos de seção |
 | `MapaBase` (`features/mapa`) | Todo mapa: tiles do OSM com atribuição, limites no centro histórico, zoom de 48 px em português. `rotulo` obrigatório dizendo onde está a versão em texto | Mapa sem alternativa em texto (sempre ofereça lista/passo a passo) |
 | Marcadores do mapa (`iconeMarcador`) | Pontos clicáveis (48 px, `role="button"`, nome em `sr-only`); `pequeno` só para marcas não clicáveis (trechos evitados) | Informação só pela cor do marcador (o ícone muda por tipo) |
+| Obstáculos no mapa (`iconeObstaculo`) | Ícone da categoria + status pela forma: pendente = só contorno tracejado e selo "?"; confirmado = preenchido e selo "!"; removido não aparece | Status só pela cor |
 | `Header` / `BottomNav` | Já montados no `AppShell`; não use nas telas | — |
 | `Logo` | Cabeçalho da Início, topo de Entrar/Cadastro, cartão noite (`variante="escuro"`) | Fundo de textos |
 
@@ -265,6 +267,14 @@ desenho (script no `index.html`).
    (mapa escuro) para a rota amarela e os marcadores aparecerem. O h1 da tela Mapa é `sr-only`: o cabeçalho já
    diz "Mapa" e o título grande tiraria espaço do mapa. A aba **Lista** é a versão do mapa para leitor de tela.
 13. **Piso no mapa**: pé-de-moleque é linha **tracejada** e asfalto, **contínua** (forma, não só cor).
+14. **Obstáculos no mapa**: o status vem da forma e de um selo escrito ("?" pendente, contorno tracejado;
+   "!" confirmado, círculo cheio), não só da cor. A legenda explica os dois.
+15. **Botão "Reportar" sobre o mapa**: texto visível curto ("Reportar"; o nome acessível é "Reportar
+   obstáculo"). Com fonte a 150% o mapa fica baixo e um botão largo o cobriria.
+16. **Abas da lista de obstáculos**: "Precisam de confirmação" não cabia em meia largura a 150%; com
+   `empilharSeEstreito` as abas ficam uma embaixo da outra abaixo de 22 rem (sem partir palavras).
+17. **Passo a passo do reporte**: "Passo X de 4" visível (com barra de progresso decorativa); o foco vai
+   para o título de cada passo, que o leitor de tela lê como "Passo 2 de 4: O que é?".
 
 ## 10. Checklist para cada tela nova
 

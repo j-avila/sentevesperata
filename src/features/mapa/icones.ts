@@ -1,4 +1,5 @@
 import L from 'leaflet'
+import type { CategoriaObstaculo } from '@/lib/database.types'
 
 /**
  * Ícones dos marcadores do mapa (DivIcon do Leaflet). O desenho é o mesmo dos ícones
@@ -34,13 +35,17 @@ function escaparHtml(texto: string): string {
   return texto.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`)
 }
 
-function svg(desenho: DesenhoIcone): string {
+function svgDe(tracos: string): string {
   return (
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
     'stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' +
-    TRACOS[desenho] +
+    tracos +
     '</svg>'
   )
+}
+
+function svg(desenho: DesenhoIcone): string {
+  return svgDe(TRACOS[desenho])
 }
 
 const cache = new Map<string, L.DivIcon>()
@@ -83,3 +88,41 @@ export function desenhoDoPonto(id: string, tipo: string): DesenhoIcone {
   if (tipo === 'banheiro') return 'banheiro'
   return 'banco'
 }
+
+/** Desenho de cada categoria de obstáculo (os mesmos ícones lucide das telas de obstáculo) */
+const TRACOS_CATEGORIA: Record<CategoriaObstaculo, string> = {
+  mesa_calcada:
+    '<path d="m16 2-2.3 2.3a3 3 0 0 0 0 4.2l1.8 1.8a3 3 0 0 0 4.2 0L22 8"/><path d="M15 15 3.3 3.3a4.2 4.2 0 0 0 0 6l7.3 7.3c.7.7 2 .7 2.8 0L15 15Zm0 0 7 7"/><path d="m2.1 21.8 6.4-6.3"/><path d="m19 5-7 7"/>',
+  buraco: '<path d="M2.57 14a10 6 0 0 1 18.86 0"/><ellipse cx="12" cy="12" rx="10" ry="6"/>',
+  degrau:
+    '<path d="M2 21h4a1 1 0 0 0 1-1v-3a1 1 0 0 1 1-1h3a1 1 0 0 0 1-1v-3a1 1 0 0 1 1-1h3a1 1 0 0 0 1-1V7a1 1 0 0 1 1-1h4"/><path d="M5 3h4v4"/><path d="M9 3 3 9"/>',
+  sem_rampa: TRACOS.acessibilidade,
+  rua_lotada: TRACOS.grupo,
+  outro: TRACOS.aviso,
+}
+
+/**
+ * Obstáculo no mapa. O status não depende da cor: pendente = círculo só com contorno
+ * tracejado e selo "?"; confirmado = círculo preenchido e selo "!". Removidos não aparecem.
+ */
+export function iconeObstaculo(categoria: CategoriaObstaculo, status: 'pendente' | 'confirmado', nome: string): L.DivIcon {
+  const chave = `obstaculo|${categoria}|${status}|${nome}`
+  let icone = cache.get(chave)
+  if (!icone) {
+    icone = L.divIcon({
+      className: 'marcador-mapa',
+      html:
+        `<span class="marcador marcador--obstaculo marcador--obstaculo-${status}">${svgDe(TRACOS_CATEGORIA[categoria] ?? TRACOS.aviso)}` +
+        `<span class="marcador-selo" aria-hidden="true">${status === 'confirmado' ? '!' : '?'}</span></span>` +
+        `<span class="sr-only">${escaparHtml(nome)}</span>`,
+      iconSize: [48, 48],
+      iconAnchor: [24, 24],
+    })
+    cache.set(chave, icone)
+  }
+  return icone
+}
+
+/** Pino fixo no centro do mini mapa do reporte ("Arraste o mapa até o local") */
+export const SVG_PINO =
+  '<path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>'

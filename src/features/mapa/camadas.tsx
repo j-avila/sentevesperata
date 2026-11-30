@@ -2,7 +2,10 @@ import { Fragment, useEffect } from 'react'
 import { Marker, Polygon, Polyline, Tooltip, useMap } from 'react-leaflet'
 import type { Coordenada } from '@/features/rotas/tipos'
 import { GRAFO, type PontoMapa, type TipoPonto } from './dados'
-import { desenhoDoPonto, iconeMarcador, ICONE_VOCE, type EstiloMarcador } from './icones'
+import { rotuloCategoria } from '@/features/obstaculos/categorias'
+import { ruaDoObstaculo } from '@/features/obstaculos/local'
+import { naRua, type Obstaculo } from '@/features/obstaculos/textos'
+import { desenhoDoPonto, iconeMarcador, iconeObstaculo, ICONE_VOCE, type EstiloMarcador } from './icones'
 
 // As cores das linhas vêm de classes CSS (index.css): o Leaflet grava cor como atributo
 // do SVG, onde var(--token) não funciona.
@@ -63,22 +66,33 @@ export function CamadaPontos({ pontos, aoEscolher }: CamadaPontosProps) {
   )
 }
 
-/** Obstáculo para desenhar no mapa (o Prompt 7 liga os dados reais) */
-export interface ObstaculoNoMapa {
-  id: number
-  lat: number
-  lng: number
-  /** Ex.: "Degrau (confirmado)" */
-  rotulo: string
+interface CamadaObstaculosProps {
+  /** Só pendentes e confirmados (removidos não aparecem) */
+  obstaculos: readonly Obstaculo[]
+  aoEscolher: (obstaculo: Obstaculo) => void
 }
 
-/** Camada de obstáculos: por enquanto recebe uma lista vazia (gancho para o Prompt 7) */
-export function CamadaObstaculos({ obstaculos }: { obstaculos: readonly ObstaculoNoMapa[] }) {
+/** Obstáculos reportados: ícone da categoria + forma do status (pendente "?" / confirmado "!") */
+export function CamadaObstaculos({ obstaculos, aoEscolher }: CamadaObstaculosProps) {
   return (
     <>
-      {obstaculos.map((o) => (
-        <Marker key={o.id} position={[o.lat, o.lng]} icon={iconeMarcador('aviso', 'aviso', o.rotulo)} keyboard />
-      ))}
+      {obstaculos.map((o) =>
+        o.status === 'removido' ? null : (
+          <Marker
+            key={o.id}
+            position={[o.lat, o.lng]}
+            icon={iconeObstaculo(
+              o.categoria,
+              o.status,
+              `Obstáculo: ${rotuloCategoria(o.categoria)} ${naRua(ruaDoObstaculo(o))}, ${o.status === 'confirmado' ? 'confirmado' : 'precisa de confirmação'}`,
+            )}
+            keyboard
+            riseOnHover
+            zIndexOffset={o.status === 'confirmado' ? 600 : 500}
+            eventHandlers={{ click: () => aoEscolher(o) }}
+          />
+        ),
+      )}
     </>
   )
 }

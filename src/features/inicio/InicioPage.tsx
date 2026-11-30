@@ -1,5 +1,6 @@
 import { useState, type MouseEvent } from 'react'
 import { useNavigate } from 'react-router'
+import { TriangleAlert } from 'lucide-react'
 import { useAuth } from '@/contexts/auth/useAuth'
 import { usePerfilEscolhido } from '@/contexts/perfil/usePerfilEscolhido'
 import { CardAcao } from '@/components/ui/CardAcao'
@@ -7,7 +8,11 @@ import { CardIngresso } from '@/components/ui/CardIngresso'
 import { Divisor } from '@/components/ui/Divisor'
 import { TituloPagina } from '@/components/ui/TituloPagina'
 import { useContaRapida } from '@/features/auth/useContaRapida'
+import { useOrigem } from '@/features/mapa/origem'
+import { RAIO_PERTO_M, situacaoDoUsuario } from '@/features/obstaculos/textos'
+import { useObstaculos } from '@/features/obstaculos/useObstaculos'
 import { ICONE_PERFIL } from '@/features/perfil/iconesPerfil'
+import { haversine } from '@/features/rotas/geo'
 import { CartaoTocandoAgora } from '@/features/programacao/TocandoAgora'
 import { TrocarPerfil } from '@/features/perfil/TrocarPerfil'
 import type { PerfilUsuario } from '@/lib/database.types'
@@ -34,6 +39,38 @@ function ChipPerfil({ perfil, aoTrocar }: { perfil: PerfilUsuario; aoTrocar: () 
         </span>
       </span>
     </button>
+  )
+}
+
+/** "3 obstáculos precisam de confirmação perto de você" (só os que a pessoa ainda pode validar) */
+function CartaoObstaculosPerto() {
+  const { status, obstaculos, minhasValidacoes } = useObstaculos()
+  const { usuario } = useAuth()
+  const origem = useOrigem()
+  if (status !== 'pronto') return null
+
+  const uid = usuario?.id ?? null
+  const perto = obstaculos.filter(
+    (o) =>
+      o.status === 'pendente' &&
+      situacaoDoUsuario(o, uid, minhasValidacoes) === null &&
+      haversine(origem.posicao, [o.lat, o.lng]) <= RAIO_PERTO_M,
+  ).length
+  if (perto === 0) return null
+
+  return (
+    <CardAcao
+      para="/obstaculos"
+      icone={TriangleAlert}
+      titulo={
+        perto === 1
+          ? '1 obstáculo precisa de confirmação perto de você'
+          : `${perto} obstáculos precisam de confirmação perto de você`
+      }
+      descricao="Confirme se ainda estão lá e ganhe 5 pontos."
+      acao="Ver obstáculos"
+      nivelTitulo="h2"
+    />
   )
 }
 
@@ -85,7 +122,8 @@ export default function InicioPage() {
       {/* Música atual e próxima (estado_evento em tempo real): leva à Programação */}
       <CartaoTocandoAgora />
 
-      {/* Prompt 7: aviso de obstáculos confirmados que bloqueiam trechos */}
+      {/* Obstáculos a confirmar perto da pessoa (tempo real): leva à lista */}
+      <CartaoObstaculosPerto />
 
       <section aria-labelledby="titulo-acoes" className="flex flex-col gap-3">
         <h2 id="titulo-acoes" className="text-secao font-bold">
