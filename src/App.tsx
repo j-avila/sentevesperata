@@ -3,6 +3,7 @@ import { BrowserRouter, Route, Routes } from 'react-router'
 import { Carregando } from '@/components/ui/Carregando'
 import { AuthProvider } from '@/contexts/auth/AuthProvider'
 import { PreferenciasProvider } from '@/contexts/preferencias/PreferenciasProvider'
+import { EventoProvider } from '@/contexts/evento/EventoProvider'
 import { ToastProvider } from '@/components/ui/toast/ToastProvider'
 import { ErrorBoundary } from '@/components/ui/ErrorBoundary'
 import { AppShell } from '@/components/layout/AppShell'
@@ -60,7 +61,14 @@ export function App() {
                   />
 
                   <Route element={<RequerPerfil />}>
-                    <Route element={<AppShell />}>
+                    {/* Estado da Vesperata (intérprete, músicas) em tempo real para todas as telas do app */}
+                    <Route
+                      element={
+                        <EventoProvider>
+                          <AppShell />
+                        </EventoProvider>
+                      }
+                    >
                       <Route index element={<InicioPage />} />
                       <Route path="/sentir" element={<SentirPage />} />
                       <Route path="/libras" element={<LibrasPage />} />

@@ -10,6 +10,7 @@ import { SegmentedControl } from '@/components/ui/SegmentedControl'
 import { TituloPagina } from '@/components/ui/TituloPagina'
 import { OPCOES_INTENSIDADE } from '@/features/acessibilidade/intensidade'
 import { TestarVibracao } from '@/features/acessibilidade/TestarVibracao'
+import { FaixaTocandoAgora } from '@/features/programacao/TocandoAgora'
 import { ehIOS, suportaVibracao } from '@/lib/vibracao'
 import {
   ErroMotor,
@@ -248,6 +249,7 @@ export default function SentirPage() {
     <div className="flex flex-col gap-5 px-4 pt-5 pb-8">
       <Divisor variante="ornamento" />
       <TituloPagina>Sentir Vesperata</TituloPagina>
+      <FaixaTocandoAgora />
       <p>Transforma os graves da música em vibração e luz no seu celular.</p>
       {!vibraNativo && (
         <p className="flex items-start gap-2 text-texto-suave">

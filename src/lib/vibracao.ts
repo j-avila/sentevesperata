@@ -31,6 +31,9 @@ export function duracaoDaBatida(intensidade: IntensidadeVibracao, forca: number)
   return Math.round(DURACAO_PULSO[intensidade] * forcaLimitada)
 }
 
+/** Vibração curta do revezamento de intérprete de Libras */
+export const PADRAO_REVEZAMENTO = [80, 60, 80]
+
 export function ehIOS(): boolean {
   if (typeof navigator === 'undefined') return false
   return /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)

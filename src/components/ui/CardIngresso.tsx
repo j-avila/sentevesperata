@@ -20,6 +20,13 @@ interface CardIngressoProps {
   como?: ElementType
   /** Texto lido antes do título pelo leitor de tela. Padrão: "Música {n}" */
   rotuloNumero?: string
+  /**
+   * "atual": borda grossa na cor primária (ex.: a música tocando agora; junte um selo com texto).
+   * "discreto": fundo rebaixado e sem sombra (ex.: música que já tocou).
+   */
+  tom?: 'normal' | 'atual' | 'discreto'
+  /** Ação no fim do cartão (ex.: botão "Sentir esta música") */
+  rodape?: ReactNode
 }
 
 /**
@@ -38,24 +45,33 @@ export function CardIngresso({
   nivelTitulo: Titulo = 'h3',
   como: Elemento = 'article',
   rotuloNumero,
+  tom = 'normal',
+  rodape,
 }: CardIngressoProps) {
   const numeroFormatado = String(numero).padStart(2, '0')
+  const discreto = tom === 'discreto'
 
   // A borda é desenhada com sombra interna para os furos poderem "morder" o cartão
   const estilo: CSSProperties = {
-    boxShadow: 'inset 0 0 0 var(--espessura-borda) var(--cor-borda), var(--sombra-cartao)',
+    boxShadow:
+      tom === 'atual'
+        ? 'inset 0 0 0 3px var(--cor-primaria), var(--sombra-elevada)'
+        : `inset 0 0 0 var(--espessura-borda) var(--cor-borda)${discreto ? '' : ', var(--sombra-cartao)'}`,
   }
 
   return (
     <Elemento
       style={estilo}
       className={`relative flex flex-col overflow-hidden rounded-grande ${
-        variante === 'noite' ? 'tema-noite' : 'bg-superficie text-texto'
+        variante === 'noite' ? 'tema-noite' : discreto ? 'bg-afundada text-texto' : 'bg-superficie text-texto'
       }`}
     >
       <div className="flex flex-col gap-2 px-4 pt-4 pb-4">
         <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-1">
-          <span aria-hidden="true" className="font-classica text-numero font-normal text-texto [font-synthesis:none]">
+          <span
+            aria-hidden="true"
+            className={`font-classica text-numero font-normal [font-synthesis:none] ${discreto ? 'text-texto-suave' : 'text-texto'}`}
+          >
             {numeroFormatado}
           </span>
           <p className="flex items-center gap-1.5 pt-1 text-subtitulo font-bold">
@@ -84,6 +100,8 @@ export function CardIngresso({
           </div>
         </>
       )}
+
+      {rodape && <div className="px-4 pb-4">{rodape}</div>}
     </Elemento>
   )
 }

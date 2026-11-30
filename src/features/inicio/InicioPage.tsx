@@ -8,6 +8,7 @@ import { Divisor } from '@/components/ui/Divisor'
 import { TituloPagina } from '@/components/ui/TituloPagina'
 import { useContaRapida } from '@/features/auth/useContaRapida'
 import { ICONE_PERFIL } from '@/features/perfil/iconesPerfil'
+import { CartaoTocandoAgora } from '@/features/programacao/TocandoAgora'
 import { TrocarPerfil } from '@/features/perfil/TrocarPerfil'
 import type { PerfilUsuario } from '@/lib/database.types'
 import { ROTULO_PERFIL } from '@/lib/perfis'
@@ -79,8 +80,10 @@ export default function InicioPage() {
         titulo="Vesperata hoje · Rua da Quitanda"
         subtitulo="Centro histórico de Diamantina"
         canhoto={`${hoje.porExtenso} · dados de demonstração`}
-        // Prompt 5: selo "Tocando agora" com a música atual (estado_evento, em tempo real)
       />
+
+      {/* Música atual e próxima (estado_evento em tempo real): leva à Programação */}
+      <CartaoTocandoAgora />
 
       {/* Prompt 7: aviso de obstáculos confirmados que bloqueiam trechos */}
 

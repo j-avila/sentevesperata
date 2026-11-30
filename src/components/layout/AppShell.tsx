@@ -9,6 +9,7 @@ import { Carregando } from '@/components/ui/Carregando'
 import { ErrorBoundary } from '@/components/ui/ErrorBoundary'
 import { Header } from '@/components/ui/Header'
 import { IconLink } from '@/components/ui/IconButton'
+import { AvisoRevezamentoGlobal } from '@/features/libras/AvisoRevezamentoGlobal'
 import { indiceNoHistorico } from '@/lib/historico'
 
 const ITENS_NAVEGACAO: readonly (ItemBottomNav & { secao: SecaoNavegacao })[] = [
@@ -101,6 +102,9 @@ export function AppShell() {
       </main>
 
       <BottomNav itens={ITENS_NAVEGACAO} ativo={itemAtivo} exato={itemAtivo === pathname} />
+
+      {/* Perfil surdo: aviso de revezamento de Libras em qualquer tela */}
+      <AvisoRevezamentoGlobal />
     </div>
   )
 }

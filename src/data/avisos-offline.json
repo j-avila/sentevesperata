@@ -1,0 +1,40 @@
+{
+  "observacao": "Dados de demonstração. Estes avisos vêm dentro do app e aparecem mesmo sem internet.",
+  "avisos": [
+    {
+      "id": "horario",
+      "titulo": "Horário",
+      "texto": "A Vesperata começa às 20h e termina por volta de 21h30, na Rua da Quitanda, no Centro Histórico de Diamantina. Chegue uns 30 minutos antes para escolher um bom lugar."
+    },
+    {
+      "id": "zonas",
+      "titulo": "Onde ficam as zonas de conforto",
+      "texto": "Lugares com mais calma, mais espaço e acesso sem degraus:",
+      "itens": [
+        "Zona 1: início da Rua da Quitanda, na calçada mais larga e plana.",
+        "Zona 2: largo da Catedral, com bancos e menos gente.",
+        "Zona 3: Mercado Velho, área coberta com banheiros por perto."
+      ]
+    },
+    {
+      "id": "chuva",
+      "titulo": "O que fazer em caso de chuva",
+      "texto": "Com chuva, a apresentação pode pausar ou terminar mais cedo.",
+      "itens": [
+        "Procure abrigo na área coberta do Mercado Velho ou sob as marquises da Rua da Quitanda.",
+        "As pedras das ruas ficam escorregadias: ande devagar e evite as ladeiras.",
+        "Quando a internet voltar, os avisos da organização aparecem no app."
+      ]
+    }
+  ],
+  "programacao": [
+    { "horario": "20:00", "titulo": "Peixe Vivo", "autor": "Tradicional mineira", "banda": "Banda da Sacada 1" },
+    { "horario": "20:12", "titulo": "Carinhoso", "autor": "Pixinguinha", "banda": "Banda da Sacada 2" },
+    { "horario": "20:24", "titulo": "Tico-Tico no Fubá", "autor": "Zequinha de Abreu", "banda": "Banda da Sacada 1" },
+    { "horario": "20:36", "titulo": "Aquarela do Brasil", "autor": "Ary Barroso", "banda": "Banda da Sacada 2" },
+    { "horario": "20:48", "titulo": "Asa Branca", "autor": "Luiz Gonzaga e Humberto Teixeira", "banda": "Banda da Sacada 1" },
+    { "horario": "21:00", "titulo": "Trem das Onze", "autor": "Adoniran Barbosa", "banda": "Banda da Sacada 2" },
+    { "horario": "21:12", "titulo": "Oh! Minas Gerais", "autor": "Tradicional mineira", "banda": "Banda da Sacada 1" },
+    { "horario": "21:24", "titulo": "Cidade Maravilhosa", "autor": "André Filho", "banda": "Bandas reunidas" }
+  ]
+}

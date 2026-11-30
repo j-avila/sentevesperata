@@ -182,7 +182,7 @@ de selo (texto `#16300A`); a primária azul **não** é usada dentro do cartão 
 | `Card` | Agrupar informação (`claro`); área secundária (`afundado`); destaque escuro (`noite`, **máx. 1 por tela**) | Itens clicáveis |
 | `CardRodape` | Linha final de cartão com ação e seta ("Começar →") | — |
 | `CardAcao` | Cartão clicável da Início: ícone no arco, título, 1 linha de descrição. `tamanho`: `destaque` (as 2 ações principais, borda azul), `normal` (rodapé com seta), `compacto` (uma linha, seta à direita). `aoClicar` permite pedir conta antes de navegar | Listas densas |
-| `CardIngresso` | Cada música da Programação (`claro`) e o "Vesperata hoje" da Início (`noite`). Use `como="li"` em listas. | Conteúdo sem horário/ordem |
+| `CardIngresso` | Cada música da Programação (`claro`) e o "Vesperata hoje" da Início (`noite`). Use `como="li"` em listas. `tom="atual"` = borda azul de 3 px (música tocando agora, **sempre** junto do selo "Tocando agora"); `tom="discreto"` = fundo rebaixado sem sombra (já tocou, com selo "Já tocou"); `rodape` = ação no fim do cartão ("Sentir esta música") | Conteúdo sem horário/ordem |
 | `Pilula` | Categoria/etiqueta contornada ("Degrau", "Banda da Sacada 1") | Status (use `Badge`) |
 | `Badge` | Status com ícone (`sucesso`, `aviso`, `perigo`, `info`) e destaque verde ("Tocando agora", pontos) | Botões |
 | `Alerta` | Mensagem dentro da página (erro de formulário: `papel="alert"`) | Avisos passageiros (use toast) |
@@ -251,6 +251,12 @@ desenho (script no `index.html`).
    decorativo do arco sai ou vai para cima do título, para o texto ganhar a largura toda.
 9. **Ícones do PWA** gerados pelo Chrome headless (`scripts/gerar-icones.sh`): o ImageMagick ignorava a
    transparência das ondas do ícone.
+10. **Aviso dentro do cartão noite** (banner "Revezamento" na tela cheia do player de Libras): os tokens de
+   status (`info-fundo`, `aviso-fundo`…) **não** são redefinidos no `tema-noite`, então o fundo ficava claro
+   com texto claro. O banner usa `bg-primaria-suave` + `border-primaria` + `text-texto`, que o noite e o
+   alto contraste redefinem: legível nos três temas.
+11. **Músicas que já tocaram** ficam "discretas" sem perder contraste: fundo `afundada` e número em
+   `texto-suave` (7,24:1), nunca opacidade reduzida.
 
 ## 10. Checklist para cada tela nova
 
