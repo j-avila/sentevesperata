@@ -92,8 +92,14 @@ export function DialogoBase({
       }
     }
     const aoFecharDialogo = () => {
-      origemDoFoco.current?.focus()
+      const origem = origemDoFoco.current
       origemDoFoco.current = null
+      // Se outra parte do app já levou o foco para fora (ex.: seção que apareceu), respeita
+      const ativo = document.activeElement
+      if (ativo && ativo !== document.body && !dialogo.contains(ativo)) return
+      if (origem && origem.isConnected && origem !== document.body) origem.focus()
+      // Quem abriu não existe mais (a tela mudou): o foco vai para o título da tela
+      else document.querySelector<HTMLElement>('#conteudo h1')?.focus({ preventScroll: true })
     }
 
     dialogo.addEventListener('cancel', aoCancelar)

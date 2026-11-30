@@ -22,6 +22,7 @@ import {
 } from 'lucide-react'
 import { useAcessibilidade } from '@/contexts/acessibilidade/useAcessibilidade'
 import { aplicarNoDocumento, type EscalaFonte } from '@/contexts/acessibilidade/preferencias'
+import { Abas } from '@/components/ui/Abas'
 import { Alerta } from '@/components/ui/Alerta'
 import { Badge } from '@/components/ui/Badge'
 import { BottomNav } from '@/components/ui/BottomNav'
@@ -170,6 +171,7 @@ export default function UiPage() {
   const [modalAberto, setModalAberto] = useState(false)
   const [alertaAberto, setAlertaAberto] = useState(false)
   const [painelAberto, setPainelAberto] = useState(false)
+  const [aba, setAba] = useState<'criar' | 'entrar'>('criar')
 
   return (
     <div className="min-altura-tela bg-fundo">
@@ -330,7 +332,7 @@ export default function UiPage() {
           </div>
         </Secao>
 
-        <Secao id="cartoes" titulo="Cartões" descricao="Cartão claro agrupa; CardAcao é clicável inteiro; noite é o destaque (máx. 1 por tela no app).">
+        <Secao id="cartoes" titulo="Cartões" descricao="Cartão claro agrupa; CardAcao é clicável inteiro (destaque, normal ou compacto); noite é o destaque (máx. 1 por tela no app).">
           <Card className="flex flex-col gap-2">
             <h3 className="text-subtitulo font-bold">Cartão claro</h3>
             <p className="text-texto-suave">Cor de papel com borda fina. Para agrupar informações.</p>
@@ -354,6 +356,7 @@ export default function UiPage() {
                 descricao="Músicas e horários da noite."
                 acao="Ver programação"
                 nivelTitulo="h3"
+                tamanho="destaque"
               />
             </li>
             <li>
@@ -364,6 +367,16 @@ export default function UiPage() {
                 descricao="Avise sobre algo no caminho."
                 acao="Começar"
                 nivelTitulo="h3"
+              />
+            </li>
+            <li>
+              <CardAcao
+                para="/dev/ui#cartoes"
+                icone={Route}
+                titulo="Rota acessível"
+                descricao="Caminho sem degraus nem obstáculos."
+                nivelTitulo="h3"
+                tamanho="compacto"
               />
             </li>
           </ul>
@@ -453,6 +466,19 @@ export default function UiPage() {
         </Secao>
 
         <Secao id="formulario" titulo="Formulário" descricao="Rótulo sempre visível, dica acima do campo e erro com ícone e texto.">
+          <Abas
+            rotulo="Exemplo de abas"
+            abas={[
+              { valor: 'criar', rotulo: 'Criar conta' },
+              { valor: 'entrar', rotulo: 'Já tenho conta' },
+            ]}
+            valor={aba}
+            aoMudar={setAba}
+          >
+            <p className="text-texto-suave">
+              {aba === 'criar' ? 'Conteúdo da aba “Criar conta”.' : 'Conteúdo da aba “Já tenho conta”.'}
+            </p>
+          </Abas>
           <CampoTexto rotulo="Nome" autoComplete="off" defaultValue="Maria" />
           <CampoTexto rotulo="Descrição" dica="Conte em poucas palavras o que você viu." autoComplete="off" />
           <CampoTexto rotulo="E-mail" type="email" autoComplete="off" defaultValue="maria@" erro="Digite um e-mail válido, como nome@exemplo.com." />

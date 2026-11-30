@@ -1,104 +1,59 @@
-import { useRef, useState, type FormEvent } from 'react'
-import { Navigate, useLocation } from 'react-router'
+import { Navigate, useLocation, useNavigate } from 'react-router'
+import { ArrowLeft } from 'lucide-react'
 import { useAuth } from '@/contexts/auth/useAuth'
-import { LogIn, UserPlus } from 'lucide-react'
-import { Alerta } from '@/components/ui/Alerta'
-import { Button, LinkBotao } from '@/components/ui/Button'
+import { Button } from '@/components/ui/Button'
 import { Card } from '@/components/ui/Card'
-import { CampoSenha } from '@/components/ui/CampoSenha'
-import { CampoTexto } from '@/components/ui/CampoTexto'
 import { Carregando } from '@/components/ui/Carregando'
 import { TituloPagina } from '@/components/ui/TituloPagina'
-import { MENSAGENS } from '@/lib/erros'
-import { REGEX_EMAIL, destinoAposLogin } from './destino'
+import { useToast } from '@/components/ui/toast/useToast'
+import { indiceNoHistorico } from '@/lib/historico'
+import { FormularioConta } from './FormularioConta'
+import { destinoDeVolta } from './destino'
 
-interface Erros {
-  email?: string
-  senha?: string
-}
-
-// Formulário mínimo e funcional; o visual definitivo vem na tarefa de identidade visual.
+/**
+ * /entrar: a mesma tela "Já tenho conta" da conta rápida, para a organização (admin) e
+ * para quem já tem conta. Depois do login, o admin vai para /admin; os demais voltam para
+ * onde estavam (ou para o Início).
+ */
 export default function EntrarPage() {
-  const { sessao, carregando, signIn } = useAuth()
+  const { sessao, carregando, isAdmin } = useAuth()
   const location = useLocation()
-  const [email, setEmail] = useState('')
-  const [senha, setSenha] = useState('')
-  const [erros, setErros] = useState<Erros>({})
-  const [erroGeral, setErroGeral] = useState<string | null>(null)
-  const [enviando, setEnviando] = useState(false)
-  const emailRef = useRef<HTMLInputElement>(null)
-  const senhaRef = useRef<HTMLInputElement>(null)
+  const navigate = useNavigate()
+  const { avisar } = useToast()
 
-  // Já logado (ou acabou de entrar): segue para a tela pedida
-  if (sessao) return <Navigate to={destinoAposLogin(location.state)} replace />
+  // Já tem conta aberta (ou acabou de entrar e o perfil carregou): segue adiante
+  if (sessao && !carregando) {
+    return <Navigate to={isAdmin ? '/admin' : destinoDeVolta(location.state)} replace />
+  }
   if (carregando) return <Carregando texto="Verificando sua conta…" />
 
-  async function enviar(evento: FormEvent<HTMLFormElement>) {
-    evento.preventDefault()
-    if (enviando) return
-
-    const novosErros: Erros = {}
-    if (!REGEX_EMAIL.test(email.trim())) novosErros.email = MENSAGENS.emailInvalido
-    if (!senha) novosErros.senha = 'Digite sua senha.'
-    setErros(novosErros)
-    setErroGeral(null)
-    if (novosErros.email) return emailRef.current?.focus()
-    if (novosErros.senha) return senhaRef.current?.focus()
-
-    setEnviando(true)
-    const { erro } = await signIn(email, senha)
-    setEnviando(false)
-    if (erro) setErroGeral(erro)
+  function continuarSemConta() {
+    if (indiceNoHistorico() > 0) navigate(-1)
+    else navigate('/', { replace: true })
   }
 
   return (
     <div className="flex flex-col gap-6">
       <div className="flex flex-col gap-2 text-center">
         <TituloPagina centralizado>Entrar</TituloPagina>
-        <p className="text-texto-suave">Use o e-mail e a senha da sua conta.</p>
+        <p className="text-texto-suave">Para a organização do evento e para quem já tem conta.</p>
       </div>
 
       <Card>
-        <form noValidate onSubmit={enviar} className="flex flex-col gap-5">
-          <CampoTexto
-            ref={emailRef}
-            rotulo="E-mail"
-            type="email"
-            inputMode="email"
-            autoComplete="email"
-            autoCapitalize="none"
-            spellCheck={false}
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            erro={erros.email}
-          />
-          <CampoSenha
-            ref={senhaRef}
-            rotulo="Senha"
-            autoComplete="current-password"
-            value={senha}
-            onChange={(e) => setSenha(e.target.value)}
-            erro={erros.senha}
-          />
-
-          {erroGeral && (
-            <Alerta tipo="perigo" papel="alert">
-              {erroGeral}
-            </Alerta>
-          )}
-
-          <Button type="submit" tamanho="grande" larguraTotal icone={LogIn} carregando={enviando}>
-            {enviando ? 'Entrando…' : 'Entrar'}
-          </Button>
-        </form>
+        <FormularioConta
+          abaInicial="entrar"
+          aoConcluir={(aba) =>
+            avisar({
+              tipo: 'sucesso',
+              mensagem: aba === 'criar' ? 'Conta criada. Boas-vindas!' : 'Você entrou na sua conta.',
+            })
+          }
+        />
       </Card>
 
-      <div className="flex flex-col items-center gap-3 text-center">
-        <p className="text-texto-suave">Primeira vez no SenteVesperata?</p>
-        <LinkBotao to="/cadastro" state={location.state} variante="secundaria" larguraTotal icone={UserPlus}>
-          Criar conta
-        </LinkBotao>
-      </div>
+      <Button variante="fantasma" larguraTotal icone={ArrowLeft} onClick={continuarSemConta}>
+        Continuar sem conta
+      </Button>
     </div>
   )
 }

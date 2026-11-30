@@ -1,4 +1,4 @@
-import type { Json } from '@/lib/database.types'
+import type { Json, PerfilUsuario } from '@/lib/database.types'
 
 /**
  * Preferências de acessibilidade: tipos, valores padrão, validação, armazenamento
@@ -102,6 +102,29 @@ export function extrairDoPerfil(preferenciasPerfil: Json): PreferenciasSalvas | 
 export function mesclarNoPerfil(preferenciasPerfil: Json, salvas: PreferenciasSalvas): Json {
   const base = ehObjeto(preferenciasPerfil) ? (preferenciasPerfil as { [chave: string]: Json }) : {}
   return { ...base, [CHAVE_PERFIL]: serializar(salvas) }
+}
+
+/**
+ * Ajustes recomendados para um perfil, comparados com as preferências atuais.
+ * Só AUMENTA a acessibilidade (liga a voz, aumenta a fonte): nunca desfaz algo que a
+ * pessoa escolheu. Devolve só o que precisa mudar ({} = nada a ajustar).
+ *   cego → voz ligada e texto Grande (1.25) · cadeirante_idoso → texto Grande · demais → nada
+ */
+export function ajustesDoPerfil(
+  perfil: PerfilUsuario,
+  atuais: PreferenciasAcessibilidade,
+): Partial<PreferenciasAcessibilidade> {
+  const ajustes: Partial<PreferenciasAcessibilidade> = {}
+  if (perfil === 'cego' && !atuais.vozAtiva) ajustes.vozAtiva = true
+  if ((perfil === 'cego' || perfil === 'cadeirante_idoso') && atuais.escalaFonte < 1.25) {
+    ajustes.escalaFonte = 1.25
+  }
+  return ajustes
+}
+
+/** Padrões de um perfil (usados no "Restaurar padrões"). */
+export function padroesDoPerfil(perfil: PerfilUsuario): PreferenciasAcessibilidade {
+  return { ...PREFERENCIAS_PADRAO, ...ajustesDoPerfil(perfil, PREFERENCIAS_PADRAO) }
 }
 
 export function iguais(a: PreferenciasAcessibilidade, b: PreferenciasAcessibilidade): boolean {

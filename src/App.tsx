@@ -2,17 +2,18 @@ import { Suspense } from 'react'
 import { BrowserRouter, Route, Routes } from 'react-router'
 import { Carregando } from '@/components/ui/Carregando'
 import { AuthProvider } from '@/contexts/auth/AuthProvider'
-import { AcessibilidadeProvider } from '@/contexts/acessibilidade/AcessibilidadeProvider'
+import { PreferenciasProvider } from '@/contexts/preferencias/PreferenciasProvider'
 import { ToastProvider } from '@/components/ui/toast/ToastProvider'
 import { ErrorBoundary } from '@/components/ui/ErrorBoundary'
 import { AppShell } from '@/components/layout/AppShell'
 import { LayoutPublico } from '@/components/layout/LayoutPublico'
-import { RequerLogin } from '@/app/RequerLogin'
+import { RequerPerfil } from '@/app/RequerPerfil'
 import { RequerAdmin } from '@/app/RequerAdmin'
+import { ContaRapidaProvider } from '@/features/auth/ContaRapidaProvider'
 import { lazyComRecarga } from '@/lib/lazy'
 
+import BoasVindasPage from '@/features/boas-vindas/BoasVindasPage'
 import EntrarPage from '@/features/auth/EntrarPage'
-import CadastroPage from '@/features/auth/CadastroPage'
 import InicioPage from '@/features/inicio/InicioPage'
 import LibrasPage from '@/features/libras/LibrasPage'
 import ProgramacaoPage from '@/features/programacao/ProgramacaoPage'
@@ -31,54 +32,60 @@ const AdminPage = lazyComRecarga(() => import('@/features/admin/AdminPage'))
 // Galeria de componentes (desenvolvimento): pública, fora da navegação do app
 const UiPage = lazyComRecarga(() => import('@/features/dev/UiPage'))
 
+/**
+ * O app não exige login: a primeira abertura pede só o perfil (/boas-vindas).
+ * Conta só para reportar/validar obstáculos (guarda de conta) e para o /admin.
+ */
 export function App() {
   return (
     <ErrorBoundary>
       <BrowserRouter>
         <ToastProvider>
           <AuthProvider>
-            <AcessibilidadeProvider>
-              <Routes>
-                <Route element={<LayoutPublico />}>
-                  <Route path="/entrar" element={<EntrarPage />} />
-                  <Route path="/cadastro" element={<CadastroPage />} />
-                </Route>
-
-                <Route
-                  path="/dev/ui"
-                  element={
-                    <Suspense fallback={<Carregando telaCheia texto="Abrindo a galeria…" />}>
-                      <UiPage />
-                    </Suspense>
-                  }
-                />
-
-                <Route element={<RequerLogin />}>
-                  <Route element={<AppShell />}>
-                    <Route index element={<InicioPage />} />
-                    <Route path="/sentir" element={<SentirPage />} />
-                    <Route path="/libras" element={<LibrasPage />} />
-                    <Route path="/programacao" element={<ProgramacaoPage />} />
-                    <Route path="/mapa" element={<MapaPage />} />
-                    <Route path="/rota" element={<RotaPage />} />
-                    <Route path="/reportar" element={<ReportarPage />} />
-                    <Route path="/obstaculos" element={<ObstaculosPage />} />
-                    <Route path="/obstaculo/:id" element={<ObstaculoPage />} />
-                    <Route path="/perfil" element={<PerfilPage />} />
-                    <Route path="/acessibilidade" element={<AcessibilidadePage />} />
-                    <Route
-                      path="/admin"
-                      element={
-                        <RequerAdmin>
-                          <AdminPage />
-                        </RequerAdmin>
-                      }
-                    />
-                    <Route path="*" element={<NaoEncontradaPage />} />
+            <PreferenciasProvider>
+              <ContaRapidaProvider>
+                <Routes>
+                  <Route element={<LayoutPublico />}>
+                    <Route path="/boas-vindas" element={<BoasVindasPage />} />
+                    <Route path="/entrar" element={<EntrarPage />} />
                   </Route>
-                </Route>
-              </Routes>
-            </AcessibilidadeProvider>
+
+                  <Route
+                    path="/dev/ui"
+                    element={
+                      <Suspense fallback={<Carregando telaCheia texto="Abrindo a galeria…" />}>
+                        <UiPage />
+                      </Suspense>
+                    }
+                  />
+
+                  <Route element={<RequerPerfil />}>
+                    <Route element={<AppShell />}>
+                      <Route index element={<InicioPage />} />
+                      <Route path="/sentir" element={<SentirPage />} />
+                      <Route path="/libras" element={<LibrasPage />} />
+                      <Route path="/programacao" element={<ProgramacaoPage />} />
+                      <Route path="/mapa" element={<MapaPage />} />
+                      <Route path="/rota" element={<RotaPage />} />
+                      <Route path="/reportar" element={<ReportarPage />} />
+                      <Route path="/obstaculos" element={<ObstaculosPage />} />
+                      <Route path="/obstaculo/:id" element={<ObstaculoPage />} />
+                      <Route path="/perfil" element={<PerfilPage />} />
+                      <Route path="/acessibilidade" element={<AcessibilidadePage />} />
+                      <Route
+                        path="/admin"
+                        element={
+                          <RequerAdmin>
+                            <AdminPage />
+                          </RequerAdmin>
+                        }
+                      />
+                      <Route path="*" element={<NaoEncontradaPage />} />
+                    </Route>
+                  </Route>
+                </Routes>
+              </ContaRapidaProvider>
+            </PreferenciasProvider>
           </AuthProvider>
         </ToastProvider>
       </BrowserRouter>

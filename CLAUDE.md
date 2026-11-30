@@ -20,7 +20,16 @@ Prioridade máxima: tudo funcionar de ponta a ponta, sem erros, e ser fácil de 
 - Todas as funcionalidades ficam acessíveis a qualquer perfil. O perfil muda a ordem da tela
   Início, os padrões de acessibilidade e o custo das rotas.
 
-## Banco (já criado; fonte da verdade: supabase/schema.sql e supabase/seed.sql)
+## Acesso (decisão do grupo: acessibilidade sem barreira)
+- O app NÃO exige login para ser usado. A primeira tela (/boas-vindas) pergunta só o perfil e entra
+  direto. Perfil e preferências ficam no localStorage (e em perfis quando a pessoa tiver conta).
+- Conta (e-mail e senha) só é exigida para: reportar e validar obstáculos (a RN1 precisa de
+  usuários distintos; pontos) e para o /admin. Pedir a conta no momento da ação e depois voltar
+  exatamente para onde a pessoa estava.
+- Visitante (role anon) LÊ: interpretes, musicas, estado_evento, alertas, obstaculos, ranking() e
+  as fotos. Não lê perfis nem validacoes. Toda escrita exige login (RLS).
+
+## Banco (já criado; fonte da verdade: supabase/schema.sql, supabase/seed.sql e supabase/migracoes/)
 - Tabelas: perfis, interpretes, musicas, estado_evento (linha única id=1), alertas, obstaculos, validacoes.
 - Funções RPC: ranking(limite), revezar_interprete(), resetar_demo(), is_admin().
 - Triggers fazem: criar perfil no cadastro (options.data = { nome, perfil }), +10 pontos por reporte,

@@ -15,7 +15,7 @@ export interface ResultadoCadastro extends ResultadoAcao {
 export interface AuthContextValor {
   sessao: Session | null
   usuario: User | null
-  /** Linha de `perfis` do usuário logado (null enquanto carrega ou sem login). */
+  /** Linha de `perfis` da conta (null sem conta, enquanto carrega ou se falhou). */
   perfil: Perfil | null
   isAdmin: boolean
   /** true enquanto a sessão inicial ou o perfil estão sendo carregados. */
@@ -39,14 +39,3 @@ export function useAuth(): AuthContextValor {
   return valor
 }
 
-/**
- * Para telas protegidas pelo <RequerLogin>: devolve usuário e perfil já garantidos.
- * O guarda só renderiza as telas depois que o perfil carregou.
- */
-export function usePerfilLogado(): { usuario: User; perfil: Perfil } & AuthContextValor {
-  const auth = useAuth()
-  if (!auth.usuario || !auth.perfil) {
-    throw new Error('usePerfilLogado só pode ser usado em telas protegidas por <RequerLogin>.')
-  }
-  return { ...auth, usuario: auth.usuario, perfil: auth.perfil }
-}

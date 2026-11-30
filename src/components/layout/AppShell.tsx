@@ -1,12 +1,15 @@
 import { Suspense, useEffect, useRef, type MouseEvent } from 'react'
 import { Outlet, useLocation, useNavigate } from 'react-router'
-import { Accessibility, AudioWaveform, Hand, House, Map as IconeMapa, UserRound } from 'lucide-react'
+import { Accessibility, AudioWaveform, Hand, House, Map as IconeMapa, Star, UserRound } from 'lucide-react'
 import { metaDaRota, type SecaoNavegacao } from '@/app/rotas'
+import { useAuth } from '@/contexts/auth/useAuth'
+import { Badge } from '@/components/ui/Badge'
 import { BottomNav, type ItemBottomNav } from '@/components/ui/BottomNav'
 import { Carregando } from '@/components/ui/Carregando'
 import { ErrorBoundary } from '@/components/ui/ErrorBoundary'
 import { Header } from '@/components/ui/Header'
 import { IconLink } from '@/components/ui/IconButton'
+import { indiceNoHistorico } from '@/lib/historico'
 
 const ITENS_NAVEGACAO: readonly (ItemBottomNav & { secao: SecaoNavegacao })[] = [
   { para: '/', rotulo: 'Início', icone: House, secao: 'inicio' },
@@ -16,18 +19,18 @@ const ITENS_NAVEGACAO: readonly (ItemBottomNav & { secao: SecaoNavegacao })[] = 
   { para: '/perfil', rotulo: 'Perfil', icone: UserRound, secao: 'perfil' },
 ]
 
-/** Índice da entrada atual no histórico do React Router (0 = primeira tela aberta). */
-function indiceNoHistorico(): number {
-  const estado: unknown = window.history.state
-  if (typeof estado === 'object' && estado !== null && 'idx' in estado) {
-    const idx = (estado as { idx: unknown }).idx
-    return typeof idx === 'number' ? idx : 0
-  }
-  return 0
+/** "25 pts" na tela; o leitor de tela ouve "25 pontos". */
+function SeloPontos({ pontos }: { pontos: number }) {
+  return (
+    <Badge variante="destaque" icone={Star} className="shrink-0 whitespace-nowrap">
+      <span aria-hidden="true">{pontos} pts</span>
+      <span className="sr-only">{pontos === 1 ? '1 ponto' : `${pontos} pontos`}</span>
+    </Badge>
+  )
 }
 
 /**
- * Moldura das telas logadas: cabeçalho fixo, conteúdo rolável e barra inferior fixa.
+ * Moldura das telas do app (com ou sem conta): cabeçalho fixo, conteúdo rolável e barra inferior fixa.
  * No desktop vira uma coluna central (até 480 px com a fonte padrão).
  */
 export function AppShell() {
@@ -35,6 +38,7 @@ export function AppShell() {
   const navigate = useNavigate()
   const meta = metaDaRota(pathname)
   const mainRef = useRef<HTMLElement>(null)
+  const { perfil: conta } = useAuth()
 
   useEffect(() => {
     document.title = `${meta.titulo} · SenteVesperata`
@@ -70,12 +74,16 @@ export function AppShell() {
         mostrarLogo={meta.logo}
         aoVoltar={meta.voltarPara !== undefined ? voltar : undefined}
         acoes={
-          <IconLink
-            to="/acessibilidade"
-            icone={Accessibility}
-            rotulo="Opções de acessibilidade"
-            aria-current={pathname === '/acessibilidade' ? 'page' : undefined}
-          />
+          <>
+            {/* Pontos só para quem tem conta, no cabeçalho do Início (com o logo) */}
+            {meta.logo && conta && <SeloPontos pontos={conta.pontos} />}
+            <IconLink
+              to="/acessibilidade"
+              icone={Accessibility}
+              rotulo="Opções de acessibilidade"
+              aria-current={pathname === '/acessibilidade' ? 'page' : undefined}
+            />
+          </>
         }
       />
 

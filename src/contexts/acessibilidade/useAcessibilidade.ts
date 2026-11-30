@@ -3,8 +3,9 @@ import type { PreferenciasAcessibilidade } from './preferencias'
 
 export interface AcessibilidadeContextValor {
   preferencias: PreferenciasAcessibilidade
-  /** Altera uma ou mais preferências; salva no aparelho e, com login, na conta. */
+  /** Altera uma ou mais preferências; salva no aparelho e, com conta, em perfis. */
   atualizar: (alteracao: Partial<PreferenciasAcessibilidade>) => void
+  /** Volta aos padrões do perfil escolhido (ex.: cego = voz ligada e texto Grande). */
   restaurarPadroes: () => void
   /**
    * true se animações devem ser evitadas: preferência do app OU do sistema
@@ -17,6 +18,6 @@ export const AcessibilidadeContext = createContext<AcessibilidadeContextValor | 
 
 export function useAcessibilidade(): AcessibilidadeContextValor {
   const valor = use(AcessibilidadeContext)
-  if (!valor) throw new Error('useAcessibilidade precisa ser usado dentro de <AcessibilidadeProvider>.')
+  if (!valor) throw new Error('useAcessibilidade precisa ser usado dentro de <PreferenciasProvider>.')
   return valor
 }

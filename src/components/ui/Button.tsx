@@ -1,4 +1,4 @@
-import type { ButtonHTMLAttributes, MouseEvent, ReactNode } from 'react'
+import type { ButtonHTMLAttributes, MouseEvent, ReactNode, Ref } from 'react'
 import { Link, type LinkProps } from 'react-router'
 import { LoaderCircle, type LucideIcon } from 'lucide-react'
 import { classesBotao, type TamanhoBotao, type VarianteBotao } from './estilos'
@@ -19,6 +19,7 @@ interface ButtonProps extends PropsVisuais, ButtonHTMLAttributes<HTMLButtonEleme
    * (por isso usa aria-disabled em vez de disabled).
    */
   carregando?: boolean
+  ref?: Ref<HTMLButtonElement>
 }
 
 function Conteudo({

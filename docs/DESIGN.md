@@ -181,7 +181,7 @@ de selo (texto `#16300A`); a primária azul **não** é usada dentro do cartão 
 | `IconButton` / `IconLink` | Ações universais só com ícone (voltar, fechar, acessibilidade). `rotulo` obrigatório. | Ações que precisam de texto |
 | `Card` | Agrupar informação (`claro`); área secundária (`afundado`); destaque escuro (`noite`, **máx. 1 por tela**) | Itens clicáveis |
 | `CardRodape` | Linha final de cartão com ação e seta ("Começar →") | — |
-| `CardAcao` | Cartão grande clicável da Início: ícone no arco, título, 1 linha de descrição, rodapé com seta | Listas densas |
+| `CardAcao` | Cartão clicável da Início: ícone no arco, título, 1 linha de descrição. `tamanho`: `destaque` (as 2 ações principais, borda azul), `normal` (rodapé com seta), `compacto` (uma linha, seta à direita). `aoClicar` permite pedir conta antes de navegar | Listas densas |
 | `CardIngresso` | Cada música da Programação (`claro`) e o "Vesperata hoje" da Início (`noite`). Use `como="li"` em listas. | Conteúdo sem horário/ordem |
 | `Pilula` | Categoria/etiqueta contornada ("Degrau", "Banda da Sacada 1") | Status (use `Badge`) |
 | `Badge` | Status com ícone (`sucesso`, `aviso`, `perigo`, `info`) e destaque verde ("Tocando agora", pontos) | Botões |
@@ -197,6 +197,7 @@ de selo (texto `#16300A`); a primária azul **não** é usada dentro do cartão 
 | `CampoTexto`, `CampoSenha`, `Select` | Formulários: rótulo visível, `dica`, `erro` | Placeholder como rótulo |
 | `Toggle` | Preferência liga/desliga que vale na hora (`role="switch"`) | Escolhas que só valem ao enviar (use checkbox) |
 | `SegmentedControl` | 2 a 4 opções curtas (tamanho da fonte, intensidade) | Mais de 4 opções (use `Select`) |
+| `Abas` | 2 ou 3 abas que trocam o conteúdo abaixo ("Criar conta" / "Já tenho conta"). Padrão ARIA: setas, Home e End | Escolha que vale como preferência (use `SegmentedControl`) |
 | `Slider` | Valor contínuo (sensibilidade); sempre com valor em texto | Valores exatos importantes |
 | `EmptyState` / `ErrorState` / `ListaEsqueleto` / `Carregando` | Os estados obrigatórios de toda tela com dados | — |
 | `TituloPagina` | O único h1 de cada tela (foco ao navegar) | Títulos de seção |
@@ -219,8 +220,8 @@ de selo (texto `#16300A`); a primária azul **não** é usada dentro do cartão 
 Fundo preto, texto branco, primária amarela `#FFD60A` com texto preto, foco ciano, todas as bordas brancas
 de 2 px. **Sem** sombras, ornamentos, florões, cantos de moldura, furos de ingresso (o picote vira linha
 contínua) e sem o cartão escuro (vira preto com borda branca). O logo troca sozinho para a versão de
-letras claras. Liga pela preferência `altoContraste` do `AcessibilidadeContext` (a tela Acessibilidade
-vem numa próxima tarefa; hoje dá para testar em `/dev/ui?tema=alto`) e é aplicado antes do primeiro
+letras claras. Liga pela preferência `altoContraste` do `AcessibilidadeContext` (tela `/acessibilidade`; na galeria,
+`/dev/ui?tema=alto`) e é aplicado antes do primeiro
 desenho (script no `index.html`).
 
 ## 8. Referências: o que aproveitamos e o que descartamos
@@ -245,7 +246,10 @@ desenho (script no `index.html`).
 6. **Toggle**: o texto "Ligado/Desligado" fica sob o rótulo, para não espremer o rótulo a 150%.
 7. **Alto contraste**: sombras viram "sombra nula" válida (não `none`), porque a borda do ingresso é
    uma sombra interna combinada com a sombra do cartão.
-8. **Ícones do PWA** gerados pelo Chrome headless (`scripts/gerar-icones.sh`): o ImageMagick ignorava a
+8. **Fonte grande sem palavras partidas**: `CardAcao` e os cartões de perfil são `@container` e medem a
+   própria largura em rem (que cresce com a fonte). Abaixo de 16–17 rem (fonte a 150% num celular), o ícone
+   decorativo do arco sai ou vai para cima do título, para o texto ganhar a largura toda.
+9. **Ícones do PWA** gerados pelo Chrome headless (`scripts/gerar-icones.sh`): o ImageMagick ignorava a
    transparência das ondas do ícone.
 
 ## 10. Checklist para cada tela nova
