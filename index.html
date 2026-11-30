@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>SenteVesperata</title>
+    <meta name="description" content="Acessibilidade para viver a Vesperata de Diamantina." />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="color-scheme" content="light" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="SenteVesperata" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon-180x180.png" sizes="180x180" />
+    <script>
+      // Aplica as preferências de acessibilidade salvas ANTES do primeiro desenho,
+      // para quem usa alto contraste ou fonte grande não ver a tela "piscar".
+      // A chave e os valores precisam bater com src/contexts/acessibilidade/preferencias.ts.
+      try {
+        var p = JSON.parse(localStorage.getItem('sv:acessibilidade') || '{}');
+        var h = document.documentElement;
+        if (p.altoContraste === true) h.setAttribute('data-alto-contraste', 'true');
+        if (p.reduzirAnimacoes === true) h.setAttribute('data-reduzir-animacoes', 'true');
+        if (p.escalaFonte === 1.25 || p.escalaFonte === 1.5) h.style.setProperty('--escala-fonte', String(p.escalaFonte));
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <noscript>O SenteVesperata precisa do JavaScript ativado para funcionar.</noscript>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

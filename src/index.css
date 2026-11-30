@@ -1,0 +1,118 @@
+@import 'tailwindcss';
+@import './styles/theme.css';
+
+@layer base {
+  html {
+    /* Escala de fonte do usuário (100%, 125% ou 150% do tamanho do navegador) */
+    font-size: calc(var(--escala-fonte) * 100%);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    background-color: var(--cor-fundo);
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+    font-family: var(--fonte-base);
+    font-size: 1rem;
+    line-height: 1.5;
+    -webkit-tap-highlight-color: transparent;
+    overflow-wrap: anywhere;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--fonte-titulo);
+    line-height: 1.25;
+  }
+
+  /* Foco sempre visível no teclado, afastado do componente para contrastar com o fundo */
+  :focus-visible {
+    outline: 3px solid var(--cor-foco);
+    outline-offset: 2px;
+  }
+
+  /* Títulos e <main> recebem foco por código ao trocar de tela (para o leitor de tela
+     anunciar). Não são controles, então não desenham o anel de foco. */
+  [tabindex='-1']:focus {
+    outline: none;
+  }
+
+  a {
+    color: inherit;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+    color: inherit;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+}
+
+/* Reduzir animações: pela preferência do sistema OU pela opção do app */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+[data-reduzir-animacoes='true'] *,
+[data-reduzir-animacoes='true'] ::before,
+[data-reduzir-animacoes='true'] ::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* A barra inferior define a altura reservada para os avisos (toasts) não a cobrirem.
+   A área segura do iPhone (env(safe-area-inset-bottom)) é somada por quem usa a variável. */
+body:has(.barra-inferior) {
+  --altura-barra-inferior: 4.5rem;
+}
+
+@layer components {
+  /* Altura da tela que acompanha a barra de endereço do celular */
+  .altura-tela {
+    height: 100vh;
+    height: 100dvh;
+  }
+
+  .min-altura-tela {
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+
+  /* Link "Pular para o conteúdo": invisível até receber foco pelo teclado */
+  .pular-conteudo {
+    position: absolute;
+    left: var(--espaco-2);
+    top: var(--espaco-2);
+    z-index: 100;
+    transform: translateY(-200%);
+    padding: var(--espaco-3) var(--espaco-4);
+    min-height: var(--alvo-toque);
+    border-radius: var(--raio-medio);
+    background: var(--cor-primaria);
+    color: var(--cor-sobre-primaria);
+    font-weight: 700;
+    text-decoration: underline;
+  }
+
+  .pular-conteudo:focus {
+    transform: none;
+  }
+}

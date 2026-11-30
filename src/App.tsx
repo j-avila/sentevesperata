@@ -1,0 +1,74 @@
+import { BrowserRouter, Route, Routes } from 'react-router'
+import { AuthProvider } from '@/contexts/auth/AuthProvider'
+import { AcessibilidadeProvider } from '@/contexts/acessibilidade/AcessibilidadeProvider'
+import { ToastProvider } from '@/components/ui/toast/ToastProvider'
+import { ErrorBoundary } from '@/components/ui/ErrorBoundary'
+import { AppShell } from '@/components/layout/AppShell'
+import { LayoutPublico } from '@/components/layout/LayoutPublico'
+import { RequerLogin } from '@/app/RequerLogin'
+import { RequerAdmin } from '@/app/RequerAdmin'
+import { lazyComRecarga } from '@/lib/lazy'
+
+import EntrarPage from '@/features/auth/EntrarPage'
+import CadastroPage from '@/features/auth/CadastroPage'
+import InicioPage from '@/features/inicio/InicioPage'
+import LibrasPage from '@/features/libras/LibrasPage'
+import ProgramacaoPage from '@/features/programacao/ProgramacaoPage'
+import ReportarPage from '@/features/obstaculos/ReportarPage'
+import ObstaculosPage from '@/features/obstaculos/ObstaculosPage'
+import ObstaculoPage from '@/features/obstaculos/ObstaculoPage'
+import PerfilPage from '@/features/perfil/PerfilPage'
+import AcessibilidadePage from '@/features/acessibilidade/AcessibilidadePage'
+import NaoEncontradaPage from '@/features/erros/NaoEncontradaPage'
+
+// Telas pesadas (mapa, rotas, microfone/FFT, admin): baixadas só quando abertas
+const MapaPage = lazyComRecarga(() => import('@/features/mapa/MapaPage'))
+const RotaPage = lazyComRecarga(() => import('@/features/rota/RotaPage'))
+const SentirPage = lazyComRecarga(() => import('@/features/sentir/SentirPage'))
+const AdminPage = lazyComRecarga(() => import('@/features/admin/AdminPage'))
+
+export function App() {
+  return (
+    <ErrorBoundary>
+      <BrowserRouter>
+        <ToastProvider>
+          <AuthProvider>
+            <AcessibilidadeProvider>
+              <Routes>
+                <Route element={<LayoutPublico />}>
+                  <Route path="/entrar" element={<EntrarPage />} />
+                  <Route path="/cadastro" element={<CadastroPage />} />
+                </Route>
+
+                <Route element={<RequerLogin />}>
+                  <Route element={<AppShell />}>
+                    <Route index element={<InicioPage />} />
+                    <Route path="/sentir" element={<SentirPage />} />
+                    <Route path="/libras" element={<LibrasPage />} />
+                    <Route path="/programacao" element={<ProgramacaoPage />} />
+                    <Route path="/mapa" element={<MapaPage />} />
+                    <Route path="/rota" element={<RotaPage />} />
+                    <Route path="/reportar" element={<ReportarPage />} />
+                    <Route path="/obstaculos" element={<ObstaculosPage />} />
+                    <Route path="/obstaculo/:id" element={<ObstaculoPage />} />
+                    <Route path="/perfil" element={<PerfilPage />} />
+                    <Route path="/acessibilidade" element={<AcessibilidadePage />} />
+                    <Route
+                      path="/admin"
+                      element={
+                        <RequerAdmin>
+                          <AdminPage />
+                        </RequerAdmin>
+                      }
+                    />
+                    <Route path="*" element={<NaoEncontradaPage />} />
+                  </Route>
+                </Route>
+              </Routes>
+            </AcessibilidadeProvider>
+          </AuthProvider>
+        </ToastProvider>
+      </BrowserRouter>
+    </ErrorBoundary>
+  )
+}
