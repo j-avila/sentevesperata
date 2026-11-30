@@ -1,21 +1,34 @@
 import type { ReactNode } from 'react'
 import { Construction } from 'lucide-react'
+import { Divisor } from './Divisor'
 import { TituloPagina } from './TituloPagina'
+
+/** Aviso de tela ainda não implementada. */
+export function AvisoEmConstrucao() {
+  return (
+    <p className="flex items-center gap-3 rounded-grande borda border-borda bg-afundada p-4">
+      <Construction aria-hidden="true" className="size-6 shrink-0 text-texto-suave" />
+      <span>
+        <strong>Em construção.</strong> Esta tela chega nas próximas versões.
+      </span>
+    </p>
+  )
+}
 
 interface EmConstrucaoProps {
   titulo: string
   children?: ReactNode
+  /** Corpo em 18 px (Programação e Rota) */
+  corpoGrande?: boolean
 }
 
-/** Página provisória: título da tela + aviso "Em construção". */
-export function EmConstrucao({ titulo, children }: EmConstrucaoProps) {
+/** Página provisória: ornamento, título da tela e aviso "Em construção". */
+export function EmConstrucao({ titulo, children, corpoGrande = false }: EmConstrucaoProps) {
   return (
-    <div className="flex flex-col gap-4 p-4">
+    <div className={`flex flex-col gap-5 px-4 pt-5 pb-8 ${corpoGrande ? 'text-corpo' : ''}`}>
+      <Divisor variante="ornamento" />
       <TituloPagina>{titulo}</TituloPagina>
-      <p className="flex items-center gap-2 rounded-medio border-2 border-dashed border-borda bg-superficie p-4 font-medium text-texto-suave">
-        <Construction aria-hidden="true" className="size-6 shrink-0" />
-        Em construção.
-      </p>
+      <AvisoEmConstrucao />
       {children}
     </div>
   )

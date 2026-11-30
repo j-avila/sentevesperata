@@ -1,5 +1,5 @@
 import { EmConstrucao } from '@/components/ui/EmConstrucao'
 
 export default function ProgramacaoPage() {
-  return <EmConstrucao titulo="Programação" />
+  return <EmConstrucao titulo="Programação" corpoGrande />
 }

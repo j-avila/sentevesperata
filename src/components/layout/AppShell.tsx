@@ -1,10 +1,30 @@
 import { Suspense, useEffect, useRef, type MouseEvent } from 'react'
-import { Outlet, useLocation } from 'react-router'
-import { metaDaRota } from '@/app/rotas'
+import { Outlet, useLocation, useNavigate } from 'react-router'
+import { Accessibility, AudioWaveform, Hand, House, Map as IconeMapa, UserRound } from 'lucide-react'
+import { metaDaRota, type SecaoNavegacao } from '@/app/rotas'
+import { BottomNav, type ItemBottomNav } from '@/components/ui/BottomNav'
 import { Carregando } from '@/components/ui/Carregando'
 import { ErrorBoundary } from '@/components/ui/ErrorBoundary'
-import { BarraInferior } from './BarraInferior'
-import { Cabecalho } from './Cabecalho'
+import { Header } from '@/components/ui/Header'
+import { IconLink } from '@/components/ui/IconButton'
+
+const ITENS_NAVEGACAO: readonly (ItemBottomNav & { secao: SecaoNavegacao })[] = [
+  { para: '/', rotulo: 'Início', icone: House, secao: 'inicio' },
+  { para: '/mapa', rotulo: 'Mapa', icone: IconeMapa, secao: 'mapa' },
+  { para: '/libras', rotulo: 'Libras', icone: Hand, secao: 'libras' },
+  { para: '/sentir', rotulo: 'Sentir', icone: AudioWaveform, secao: 'sentir' },
+  { para: '/perfil', rotulo: 'Perfil', icone: UserRound, secao: 'perfil' },
+]
+
+/** Índice da entrada atual no histórico do React Router (0 = primeira tela aberta). */
+function indiceNoHistorico(): number {
+  const estado: unknown = window.history.state
+  if (typeof estado === 'object' && estado !== null && 'idx' in estado) {
+    const idx = (estado as { idx: unknown }).idx
+    return typeof idx === 'number' ? idx : 0
+  }
+  return 0
+}
 
 /**
  * Moldura das telas logadas: cabeçalho fixo, conteúdo rolável e barra inferior fixa.
@@ -12,6 +32,7 @@ import { Cabecalho } from './Cabecalho'
  */
 export function AppShell() {
   const { pathname } = useLocation()
+  const navigate = useNavigate()
   const meta = metaDaRota(pathname)
   const mainRef = useRef<HTMLElement>(null)
 
@@ -24,19 +45,39 @@ export function AppShell() {
     mainRef.current?.scrollTo({ top: 0 })
   }, [pathname])
 
+  function voltar() {
+    // Volta no histórico só se a tela anterior for do próprio app; senão vai para a tela "pai"
+    if (indiceNoHistorico() > 0) navigate(-1)
+    else navigate(meta.voltarPara ?? '/', { replace: true })
+  }
+
   function pularParaConteudo(evento: MouseEvent<HTMLAnchorElement>) {
     // Sem mudar a URL (o "#conteudo" atrapalharia o botão Voltar)
     evento.preventDefault()
     mainRef.current?.focus()
   }
 
+  const itemAtivo = ITENS_NAVEGACAO.find((i) => i.secao === meta.secao)?.para ?? null
+
   return (
-    <div className="altura-tela mx-auto flex w-full max-w-coluna flex-col bg-fundo sm:border-x sm:border-divisor">
+    <div className="altura-tela mx-auto flex w-full max-w-coluna flex-col bg-fundo sm:border-x sm:border-borda">
       <a href="#conteudo" onClick={pularParaConteudo} className="pular-conteudo">
         Pular para o conteúdo
       </a>
 
-      <Cabecalho titulo={meta.titulo} voltarPara={meta.voltarPara} />
+      <Header
+        titulo={meta.titulo}
+        mostrarLogo={meta.logo}
+        aoVoltar={meta.voltarPara !== undefined ? voltar : undefined}
+        acoes={
+          <IconLink
+            to="/acessibilidade"
+            icone={Accessibility}
+            rotulo="Opções de acessibilidade"
+            aria-current={pathname === '/acessibilidade' ? 'page' : undefined}
+          />
+        }
+      />
 
       <main
         id="conteudo"
@@ -51,7 +92,7 @@ export function AppShell() {
         </ErrorBoundary>
       </main>
 
-      <BarraInferior />
+      <BottomNav itens={ITENS_NAVEGACAO} ativo={itemAtivo} exato={itemAtivo === pathname} />
     </div>
   )
 }

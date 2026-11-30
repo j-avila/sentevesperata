@@ -1,12 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
-  <!-- Ícone provisório do SenteVesperata: nota musical com ondas de vibração -->
-  <rect width="512" height="512" rx="112" fill="#2b4c7e"/>
-  <g transform="translate(-30 -34)">
-    <ellipse cx="200" cy="372" rx="64" ry="48" transform="rotate(-22 200 372)" fill="#ffffff"/>
-    <rect x="238" y="112" width="28" height="262" rx="8" fill="#ffffff"/>
-    <g fill="none" stroke="#ffffff" stroke-width="26" stroke-linecap="round">
-      <path d="M 332 286 A 100 100 0 0 1 368 420"/>
-      <path d="M 364 232 A 160 160 0 0 1 420 452"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="SenteVesperata">
+  <title>SenteVesperata</title>
+  <rect width="512" height="512" rx="112" fill="#0065A2"/>
+    <g fill="none" stroke="#A3D869" stroke-width="16" stroke-linecap="round">
+      <path d="M 173.1 210.1 A 100 100 0 0 0 173.1 321.9"/>
+      <path d="M 338.9 210.1 A 100 100 0 0 1 338.9 321.9"/>
+      <path d="M 143.3 190 A 136 136 0 0 0 143.3 342" opacity="0.65"/>
+      <path d="M 368.7 190 A 136 136 0 0 1 368.7 342" opacity="0.65"/>
+      <path d="M 113.4 169.8 A 172 172 0 0 0 113.4 362.2" opacity="0.35"/>
+      <path d="M 398.6 169.8 A 172 172 0 0 1 398.6 362.2" opacity="0.35"/>
     </g>
-  </g>
+    <path d="M 214 332 V 226 A 42 42 0 0 1 298 226 V 332 Z" fill="#A3D869" fill-opacity="0.22" stroke="none"/>
+    <path d="M 214 332 V 226 A 42 42 0 0 1 298 226 V 332" fill="none" stroke="#FFFFFF" stroke-width="14" stroke-linejoin="round"/>
+    <g stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="0.9">
+      <line x1="256" y1="192" x2="256" y2="286"/>
+      <line x1="222" y1="226" x2="290" y2="226"/>
+    </g>
+    <g fill="#FFFFFF">
+      <rect x="190" y="286" width="132" height="12" rx="6"/>
+      <rect x="190" y="332" width="132" height="14" rx="7"/>
+      <rect x="207" y="298" width="6" height="34" rx="3"/>
+      <rect x="230" y="298" width="6" height="34" rx="3"/>
+      <rect x="253" y="298" width="6" height="34" rx="3"/>
+      <rect x="276" y="298" width="6" height="34" rx="3"/>
+      <rect x="299" y="298" width="6" height="34" rx="3"/>
+    </g>
+    <path d="M 392 108 Q 395 125 412 128 Q 395 131 392 148 Q 389 131 372 128 Q 389 125 392 108 Z" fill="#A3D869"/>
+    <circle cx="124" cy="132" r="5" fill="#FFFFFF" opacity="0.8"/>
+    <circle cx="420" cy="176" r="3.5" fill="#FFFFFF" opacity="0.6"/>
 </svg>

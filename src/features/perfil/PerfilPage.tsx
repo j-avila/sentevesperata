@@ -1,10 +1,10 @@
 import { useState } from 'react'
-import { Link } from 'react-router'
-import { LogOut } from 'lucide-react'
+import { LogOut, ShieldCheck } from 'lucide-react'
 import { usePerfilLogado } from '@/contexts/auth/useAuth'
-import { Botao } from '@/components/ui/Botao'
+import { Button, LinkBotao } from '@/components/ui/Button'
+import { Card } from '@/components/ui/Card'
 import { EmConstrucao } from '@/components/ui/EmConstrucao'
-import { classesBotao } from '@/components/ui/estilos'
+import { Pilula } from '@/components/ui/Pilula'
 import { ROTULO_PERFIL } from '@/lib/perfis'
 
 export default function PerfilPage() {
@@ -19,31 +19,34 @@ export default function PerfilPage() {
 
   return (
     <EmConstrucao titulo="Perfil">
-      <dl className="flex flex-col gap-3 rounded-medio border-2 border-borda bg-superficie p-4">
-        <div>
-          <dt className="text-texto-suave">Nome</dt>
-          <dd className="font-semibold">{perfil.nome}</dd>
-        </div>
-        <div>
-          <dt className="text-texto-suave">E-mail</dt>
-          <dd className="font-semibold break-all">{usuario.email}</dd>
-        </div>
-        <div>
-          <dt className="text-texto-suave">Perfil</dt>
-          <dd className="font-semibold">{ROTULO_PERFIL[perfil.perfil]}</dd>
-        </div>
-      </dl>
+      <Card>
+        <dl className="flex flex-col gap-4">
+          <div className="flex flex-col gap-0.5">
+            <dt className="text-texto-suave">Nome</dt>
+            <dd className="text-subtitulo font-bold">{perfil.nome}</dd>
+          </div>
+          <div className="flex flex-col gap-0.5 borda-topo border-borda pt-4">
+            <dt className="text-texto-suave">E-mail</dt>
+            <dd className="font-bold break-all">{usuario.email}</dd>
+          </div>
+          <div className="flex flex-col items-start gap-1.5 borda-topo border-borda pt-4">
+            <dt className="text-texto-suave">Perfil</dt>
+            <dd>
+              <Pilula tom="primaria">{ROTULO_PERFIL[perfil.perfil]}</Pilula>
+            </dd>
+          </div>
+        </dl>
+      </Card>
 
       {isAdmin && (
-        <Link to="/admin" className={classesBotao('secundaria', true)}>
+        <LinkBotao to="/admin" variante="secundaria" larguraTotal icone={ShieldCheck}>
           Abrir administração
-        </Link>
+        </LinkBotao>
       )}
 
-      <Botao variante="perigo" larguraTotal onClick={sair} carregando={saindo}>
-        <LogOut aria-hidden="true" className="size-5" />
+      <Button variante="perigo" larguraTotal icone={LogOut} onClick={sair} carregando={saindo}>
         Sair da conta
-      </Botao>
+      </Button>
     </EmConstrucao>
   )
 }

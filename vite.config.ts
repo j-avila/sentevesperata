@@ -4,11 +4,10 @@ import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { VitePWA } from 'vite-plugin-pwa'
 
-// Cores provisórias do manifest (a identidade visual definitiva vem depois).
-// theme_color = cor do cabeçalho (--cor-superficie); o app ajusta a meta theme-color no alto contraste.
-// Mantenha em sincronia com src/styles/theme.css.
-const COR_TEMA = '#ffffff'
-const COR_FUNDO = '#f6f7f9'
+// Cores do manifest = "papel" da identidade (--marca-papel em src/styles/theme.css).
+// O app ajusta a meta theme-color sozinho no alto contraste.
+const COR_TEMA = '#F5EFE3'
+const COR_FUNDO = '#F5EFE3'
 
 export default defineConfig({
   resolve: {
@@ -42,6 +41,8 @@ export default defineConfig({
       workbox: {
         // Pré-cache apenas dos arquivos do próprio app.
         globPatterns: ['**/*.{js,css,html,svg,png,webmanifest,woff2}'],
+        // Logo azul é só para os slides: não precisa ir para o cache do celular
+        globIgnores: ['**/imagens/logo-horizontal-azul.svg'],
         navigateFallback: '/index.html',
         cleanupOutdatedCaches: true,
         // Sem runtimeCaching de propósito: chamadas ao Supabase (REST, Auth, Storage,

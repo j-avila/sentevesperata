@@ -1,12 +1,14 @@
 import { useRef, useState, type FormEvent } from 'react'
-import { Link, Navigate, useLocation } from 'react-router'
+import { Navigate, useLocation } from 'react-router'
 import { useAuth } from '@/contexts/auth/useAuth'
-import { Botao } from '@/components/ui/Botao'
+import { LogIn, UserPlus } from 'lucide-react'
+import { Alerta } from '@/components/ui/Alerta'
+import { Button, LinkBotao } from '@/components/ui/Button'
+import { Card } from '@/components/ui/Card'
 import { CampoSenha } from '@/components/ui/CampoSenha'
 import { CampoTexto } from '@/components/ui/CampoTexto'
 import { Carregando } from '@/components/ui/Carregando'
 import { TituloPagina } from '@/components/ui/TituloPagina'
-import { classesBotao } from '@/components/ui/estilos'
 import { MENSAGENS } from '@/lib/erros'
 import { REGEX_EMAIL, destinoAposLogin } from './destino'
 
@@ -51,49 +53,51 @@ export default function EntrarPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="flex flex-col gap-2">
-        <TituloPagina>Entrar</TituloPagina>
+      <div className="flex flex-col gap-2 text-center">
+        <TituloPagina centralizado>Entrar</TituloPagina>
         <p className="text-texto-suave">Use o e-mail e a senha da sua conta.</p>
       </div>
 
-      <form noValidate onSubmit={enviar} className="flex flex-col gap-5">
-        <CampoTexto
-          ref={emailRef}
-          rotulo="E-mail"
-          type="email"
-          inputMode="email"
-          autoComplete="email"
-          autoCapitalize="none"
-          spellCheck={false}
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          erro={erros.email}
-        />
-        <CampoSenha
-          ref={senhaRef}
-          rotulo="Senha"
-          autoComplete="current-password"
-          value={senha}
-          onChange={(e) => setSenha(e.target.value)}
-          erro={erros.senha}
-        />
+      <Card>
+        <form noValidate onSubmit={enviar} className="flex flex-col gap-5">
+          <CampoTexto
+            ref={emailRef}
+            rotulo="E-mail"
+            type="email"
+            inputMode="email"
+            autoComplete="email"
+            autoCapitalize="none"
+            spellCheck={false}
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            erro={erros.email}
+          />
+          <CampoSenha
+            ref={senhaRef}
+            rotulo="Senha"
+            autoComplete="current-password"
+            value={senha}
+            onChange={(e) => setSenha(e.target.value)}
+            erro={erros.senha}
+          />
 
-        {erroGeral && (
-          <p role="alert" className="rounded-medio border-2 border-perigo bg-superficie p-3 font-semibold text-perigo">
-            {erroGeral}
-          </p>
-        )}
+          {erroGeral && (
+            <Alerta tipo="perigo" papel="alert">
+              {erroGeral}
+            </Alerta>
+          )}
 
-        <Botao type="submit" larguraTotal carregando={enviando}>
-          {enviando ? 'Entrando…' : 'Entrar'}
-        </Botao>
-      </form>
+          <Button type="submit" tamanho="grande" larguraTotal icone={LogIn} carregando={enviando}>
+            {enviando ? 'Entrando…' : 'Entrar'}
+          </Button>
+        </form>
+      </Card>
 
-      <div className="flex flex-col gap-2 border-t border-divisor pt-6">
+      <div className="flex flex-col items-center gap-3 text-center">
         <p className="text-texto-suave">Primeira vez no SenteVesperata?</p>
-        <Link to="/cadastro" state={location.state} className={classesBotao('secundaria', true)}>
+        <LinkBotao to="/cadastro" state={location.state} variante="secundaria" larguraTotal icone={UserPlus}>
           Criar conta
-        </Link>
+        </LinkBotao>
       </div>
     </div>
   )

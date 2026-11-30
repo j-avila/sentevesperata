@@ -1,7 +1,7 @@
 import { Component, useEffect, useRef, type ErrorInfo, type ReactNode } from 'react'
-import { TriangleAlert } from 'lucide-react'
-import { Botao } from './Botao'
-import { classesBotao } from './estilos'
+import { House, RefreshCw, TriangleAlert } from 'lucide-react'
+import { Button } from './Button'
+import { CLASSES_TITULO_TELA, classesBotao } from './estilos'
 
 interface ErrorBoundaryProps {
   children: ReactNode
@@ -74,26 +74,27 @@ function FalhaInesperada({
       }`}
     >
       <TriangleAlert aria-hidden="true" className="size-12 text-aviso" />
-      <h1 ref={tituloRef} tabIndex={-1} className="text-2xl font-bold">
+      <h1 ref={tituloRef} tabIndex={-1} className={CLASSES_TITULO_TELA}>
         {versaoNova ? 'O app foi atualizado' : 'Algo deu errado'}
       </h1>
-      <p className="max-w-prose">
+      <p className="max-w-[36ch]">
         {versaoNova
           ? 'Há uma versão nova do SenteVesperata. Recarregue a página para continuar.'
           : 'Esta tela teve um problema. Tente de novo; se continuar, recarregue a página.'}
       </p>
-      <div className="flex w-full max-w-xs flex-col gap-3">
+      <div className="flex w-full max-w-80 flex-col gap-3">
         {versaoNova ? (
-          <Botao larguraTotal onClick={() => window.location.reload()}>
+          <Button larguraTotal icone={RefreshCw} onClick={() => window.location.reload()}>
             Recarregar página
-          </Botao>
+          </Button>
         ) : (
           <>
-            <Botao larguraTotal onClick={aoTentarDeNovo}>
+            <Button larguraTotal icone={RefreshCw} onClick={aoTentarDeNovo}>
               Tentar de novo
-            </Botao>
+            </Button>
             {/* Link comum (não do roteador): funciona mesmo se o erro foi no próprio roteador */}
-            <a href="/" className={classesBotao('secundaria', true)}>
+            <a href="/" className={classesBotao({ variante: 'secundaria', larguraTotal: true })}>
+              <House aria-hidden="true" className="size-5" />
               Ir para o início
             </a>
           </>

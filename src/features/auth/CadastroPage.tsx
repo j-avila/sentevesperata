@@ -1,19 +1,27 @@
 import { useRef, useState, type FormEvent } from 'react'
-import { Link, Navigate, useLocation } from 'react-router'
-import { MailCheck } from 'lucide-react'
+import { Navigate, useLocation } from 'react-router'
+import { Accessibility, Check, Ear, Eye, LogIn, MailCheck, MapPin, UserPlus, type LucideIcon } from 'lucide-react'
 import { useAuth } from '@/contexts/auth/useAuth'
-import { Botao } from '@/components/ui/Botao'
+import { Alerta } from '@/components/ui/Alerta'
+import { Button, LinkBotao } from '@/components/ui/Button'
+import { Card } from '@/components/ui/Card'
 import { CampoSenha } from '@/components/ui/CampoSenha'
 import { CampoTexto } from '@/components/ui/CampoTexto'
 import { Carregando } from '@/components/ui/Carregando'
 import { TituloPagina } from '@/components/ui/TituloPagina'
-import { classesBotao } from '@/components/ui/estilos'
 import { MENSAGENS, senhaCurta } from '@/lib/erros'
 import { DESCRICAO_PERFIL, PERFIS, ROTULO_PERFIL } from '@/lib/perfis'
 import type { PerfilUsuario } from '@/lib/database.types'
 import { REGEX_EMAIL, destinoAposLogin } from './destino'
 
 const SENHA_MINIMA = 6
+
+const ICONE_PERFIL: Record<PerfilUsuario, LucideIcon> = {
+  surdo: Ear,
+  cego: Eye,
+  cadeirante_idoso: Accessibility,
+  turista: MapPin,
+}
 
 interface Erros {
   nome?: string
@@ -22,7 +30,7 @@ interface Erros {
   perfil?: string
 }
 
-// Formulário mínimo e funcional; o visual definitivo vem na tarefa de identidade visual.
+// Formulário funcional mínimo; a lógica completa do cadastro vem numa tarefa própria.
 export default function CadastroPage() {
   const { sessao, carregando, signUp } = useAuth()
   const location = useLocation()
@@ -44,16 +52,16 @@ export default function CadastroPage() {
 
   if (confirmarEmail) {
     return (
-      <div className="flex flex-col items-start gap-4">
+      <div className="flex flex-col items-center gap-4 text-center">
         <MailCheck aria-hidden="true" className="size-10 text-sucesso" />
-        <TituloPagina>Confirme seu e-mail</TituloPagina>
-        <p role="status">
+        <TituloPagina centralizado>Confirme seu e-mail</TituloPagina>
+        <Alerta tipo="sucesso" papel="status" className="text-left">
           Enviamos um link para <strong className="break-all">{email.trim()}</strong>. Abra o e-mail e toque no link
           para ativar a conta. Depois é só entrar.
-        </p>
-        <Link to="/entrar" state={location.state} className={classesBotao('primaria', true)}>
+        </Alerta>
+        <LinkBotao to="/entrar" state={location.state} larguraTotal tamanho="grande" icone={LogIn}>
           Ir para Entrar
-        </Link>
+        </LinkBotao>
       </div>
     )
   }
@@ -86,95 +94,109 @@ export default function CadastroPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="flex flex-col gap-2">
-        <TituloPagina>Criar conta</TituloPagina>
+      <div className="flex flex-col gap-2 text-center">
+        <TituloPagina centralizado>Criar conta</TituloPagina>
         <p className="text-texto-suave">Leva menos de um minuto.</p>
       </div>
 
-      <form noValidate onSubmit={enviar} className="flex flex-col gap-5">
-        <CampoTexto
-          ref={nomeRef}
-          rotulo="Nome"
-          autoComplete="name"
-          autoCapitalize="words"
-          value={nome}
-          onChange={(e) => setNome(e.target.value)}
-          erro={erros.nome}
-        />
-        <CampoTexto
-          ref={emailRef}
-          rotulo="E-mail"
-          type="email"
-          inputMode="email"
-          autoComplete="email"
-          autoCapitalize="none"
-          spellCheck={false}
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          erro={erros.email}
-        />
-        <CampoSenha
-          ref={senhaRef}
-          rotulo="Senha"
-          dica={`Pelo menos ${SENHA_MINIMA} caracteres.`}
-          autoComplete="new-password"
-          value={senha}
-          onChange={(e) => setSenha(e.target.value)}
-          erro={erros.senha}
-        />
+      <Card>
+        <form noValidate onSubmit={enviar} className="flex flex-col gap-5">
+          <CampoTexto
+            ref={nomeRef}
+            rotulo="Nome"
+            autoComplete="name"
+            autoCapitalize="words"
+            value={nome}
+            onChange={(e) => setNome(e.target.value)}
+            erro={erros.nome}
+          />
+          <CampoTexto
+            ref={emailRef}
+            rotulo="E-mail"
+            type="email"
+            inputMode="email"
+            autoComplete="email"
+            autoCapitalize="none"
+            spellCheck={false}
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            erro={erros.email}
+          />
+          <CampoSenha
+            ref={senhaRef}
+            rotulo="Senha"
+            dica={`Pelo menos ${SENHA_MINIMA} caracteres.`}
+            autoComplete="new-password"
+            value={senha}
+            onChange={(e) => setSenha(e.target.value)}
+            erro={erros.senha}
+          />
 
-        <fieldset ref={perfilRef} className="flex flex-col gap-2">
-          <legend className="mb-1 font-semibold">Como você quer usar o app?</legend>
-          {PERFIS.map((opcao) => {
-            const marcado = perfil === opcao
-            return (
-              <label
-                key={opcao}
-                className={`flex min-h-alvo cursor-pointer items-start gap-3 rounded-medio border-2 bg-superficie p-3 ${
-                  marcado ? 'border-primaria' : 'border-borda'
-                }`}
-              >
-                <input
-                  type="radio"
-                  name="perfil"
-                  value={opcao}
-                  checked={marcado}
-                  onChange={() => setPerfil(opcao)}
-                  aria-describedby={erros.perfil ? 'erro-perfil' : undefined}
-                  className="mt-1 size-5 shrink-0 accent-primaria"
-                />
-                <span className="flex flex-col">
-                  <span className={marcado ? 'font-bold' : 'font-semibold'}>{ROTULO_PERFIL[opcao]}</span>
-                  <span className="text-texto-suave">{DESCRICAO_PERFIL[opcao]}</span>
-                </span>
-              </label>
-            )
-          })}
-          {erros.perfil && (
-            <p id="erro-perfil" className="flex items-start gap-1 font-semibold text-perigo">
-              <span aria-hidden="true">⚠</span>
-              <span>{erros.perfil}</span>
-            </p>
+          <fieldset ref={perfilRef} className="m-0 flex min-w-0 flex-col gap-2 border-0 p-0">
+            <legend className="mb-1.5 p-0 font-bold">Como você quer usar o app?</legend>
+            {PERFIS.map((opcao) => {
+              const marcado = perfil === opcao
+              const Icone = ICONE_PERFIL[opcao]
+              return (
+                <label
+                  key={opcao}
+                  className={`transicao flex min-h-alvo cursor-pointer items-start gap-3 rounded-medio borda-controle p-3 has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-foco ${
+                    marcado ? 'border-primaria bg-primaria-suave' : 'border-borda-controle bg-superficie hover:bg-afundada'
+                  }`}
+                >
+                  <input
+                    type="radio"
+                    name="perfil"
+                    value={opcao}
+                    checked={marcado}
+                    onChange={() => setPerfil(opcao)}
+                    aria-describedby={erros.perfil ? 'erro-perfil' : undefined}
+                    className="sr-only"
+                  />
+                  {/* Marcador visual do rádio: círculo vazio ou preenchido com check (não só cor) */}
+                  <span
+                    aria-hidden="true"
+                    className={`mt-0.5 inline-flex size-6 shrink-0 items-center justify-center rounded-full borda-controle ${
+                      marcado ? 'border-primaria bg-primaria text-sobre-primaria' : 'border-borda-controle bg-superficie'
+                    }`}
+                  >
+                    {marcado && <Check className="size-4" strokeWidth={3} />}
+                  </span>
+                  <span className="flex min-w-0 flex-1 flex-col">
+                    <span className="flex items-center gap-2 font-bold">
+                      <Icone aria-hidden="true" className="size-5 shrink-0 text-primaria" />
+                      {ROTULO_PERFIL[opcao]}
+                    </span>
+                    <span className="text-texto-suave">{DESCRICAO_PERFIL[opcao]}</span>
+                  </span>
+                </label>
+              )
+            })}
+            {erros.perfil && (
+              <Alerta tipo="perigo">
+                <span id="erro-perfil">{erros.perfil}</span>
+              </Alerta>
+            )}
+            <p className="text-texto-suave">Você pode mudar isso depois no Perfil.</p>
+          </fieldset>
+
+          {erroGeral && (
+            <Alerta tipo="perigo" papel="alert">
+              {erroGeral}
+            </Alerta>
           )}
-          <p className="text-texto-suave">Você pode mudar isso depois no Perfil.</p>
-        </fieldset>
 
-        {erroGeral && (
-          <p role="alert" className="rounded-medio border-2 border-perigo bg-superficie p-3 font-semibold text-perigo">
-            {erroGeral}
-          </p>
-        )}
+          <Button type="submit" tamanho="grande" larguraTotal icone={UserPlus} carregando={enviando}>
+            {enviando ? 'Criando conta…' : 'Criar conta'}
+          </Button>
+        </form>
+      </Card>
 
-        <Botao type="submit" larguraTotal carregando={enviando}>
-          {enviando ? 'Criando conta…' : 'Criar conta'}
-        </Botao>
-      </form>
-
-      <div className="flex flex-col gap-2 border-t border-divisor pt-6">
+      <div className="flex flex-col items-center gap-3 text-center">
         <p className="text-texto-suave">Já tem conta?</p>
-        <Link to="/entrar" state={location.state} className={classesBotao('secundaria', true)}>
+        <LinkBotao to="/entrar" state={location.state} variante="secundaria" larguraTotal icone={LogIn}>
           Entrar
-        </Link>
+        </LinkBotao>
       </div>
     </div>
   )

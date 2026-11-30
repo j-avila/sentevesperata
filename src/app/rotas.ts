@@ -14,10 +14,12 @@ export interface MetaRota {
   /** Para onde o Voltar leva se não houver histórico dentro do app. Sem valor = tela principal (sem Voltar). */
   voltarPara?: string
   secao?: SecaoNavegacao
+  /** Mostra o logo no cabeçalho em vez do título */
+  logo?: boolean
 }
 
 export const META_ROTAS: readonly MetaRota[] = [
-  { padrao: '/', titulo: 'Início', secao: 'inicio' },
+  { padrao: '/', titulo: 'Início', secao: 'inicio', logo: true },
   { padrao: '/programacao', titulo: 'Programação', voltarPara: '/', secao: 'inicio' },
   { padrao: '/mapa', titulo: 'Mapa', secao: 'mapa' },
   { padrao: '/rota', titulo: 'Rota acessível', voltarPara: '/mapa', secao: 'mapa' },

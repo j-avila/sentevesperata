@@ -1,8 +1,9 @@
 import { useState } from 'react'
 import { Navigate, Outlet, useLocation } from 'react-router'
-import { CircleAlert } from 'lucide-react'
+import { CircleAlert, LogOut, RefreshCw } from 'lucide-react'
 import { useAuth } from '@/contexts/auth/useAuth'
-import { Botao } from '@/components/ui/Botao'
+import { Button } from '@/components/ui/Button'
+import { CLASSES_TITULO_TELA } from '@/components/ui/estilos'
 import { Carregando } from '@/components/ui/Carregando'
 
 /**
@@ -45,15 +46,15 @@ function FalhaPerfil() {
   return (
     <main className="min-altura-tela mx-auto flex max-w-coluna flex-col items-center justify-center gap-4 bg-fundo p-6 text-center">
       <CircleAlert aria-hidden="true" className="size-12 text-perigo" />
-      <h1 className="text-2xl font-bold">Não foi possível abrir sua conta</h1>
+      <h1 className={CLASSES_TITULO_TELA}>Não foi possível abrir sua conta</h1>
       <p role="alert">{erroPerfil ?? 'Tente de novo em instantes.'}</p>
-      <div className="flex w-full max-w-xs flex-col gap-3">
-        <Botao larguraTotal onClick={tentarDeNovo} carregando={tentando}>
+      <div className="flex w-full max-w-80 flex-col gap-3">
+        <Button larguraTotal icone={RefreshCw} onClick={tentarDeNovo} carregando={tentando}>
           Tentar de novo
-        </Botao>
-        <Botao larguraTotal variante="secundaria" onClick={sair} carregando={saindo}>
+        </Button>
+        <Button larguraTotal variante="secundaria" icone={LogOut} onClick={sair} carregando={saindo}>
           Sair da conta
-        </Botao>
+        </Button>
       </div>
     </main>
   )

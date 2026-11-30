@@ -1,50 +1,90 @@
 /*
- * Tokens de design do SenteVesperata (PROVISÓRIOS).
- * A identidade visual definitiva vem na próxima tarefa: troque os valores aqui,
- * nunca escreva cores fixas nos componentes. Use as classes do Tailwind ligadas
- * a estes tokens (bg-superficie, text-texto, border-borda, ring-foco...).
+ * SenteVesperata — tokens de design (identidade visual).
+ * Regras de uso em docs/DESIGN.md. Nos componentes use SEMPRE os tokens semânticos
+ * (via classes do Tailwind: bg-superficie, text-texto, border-borda-controle...),
+ * nunca cores fixas. A paleta da marca (--marca-*) só é lida por este arquivo.
  *
- * Contrastes conferidos (WCAG AA): texto >= 4,5:1; bordas de controles e foco >= 3:1.
- * O anel de foco usa outline-offset para ficar sobre o fundo, não sobre o botão.
+ * Contrastes verificados (WCAG AA) estão listados no DESIGN.md.
  */
 
 :root {
   color-scheme: light;
 
-  /* Cores */
-  --cor-fundo: #f6f7f9;
-  --cor-superficie: #ffffff;
-  --cor-texto: #16181d;
-  --cor-texto-suave: #4b5363;
-  --cor-primaria: #2b4c7e;
-  --cor-primaria-hover: #213c65;
+  /* ───────── Paleta da marca (não use direto nos componentes) ───────── */
+  --marca-papel: #f5efe3;
+  --marca-papel-cartao: #fbf8f1;
+  --marca-papel-afundado: #ece4d4;
+  --marca-linha-papel: #d9cfbc;
+  --marca-tinta: #1f1b14;
+  --marca-tinta-suave: #4f473a;
+  --marca-noite: #1f1e1a;
+  --marca-texto-noite: #f3ede0;
+  --marca-azul: #0065a2; /* azul UFVJM */
+  --marca-azul-noite: #6cb4e6;
+  --marca-sobre-azul-noite: #0b1f2e;
+  --marca-verde: #a3d869; /* verde UFVJM: só fundo de selos e ondas */
+  --marca-sobre-verde: #16300a;
+  --marca-verde-escuro: #39731c; /* ajustado de #3D7A1E para passar 4,5:1 na superfície afundada */
+  --marca-dourado: #b8955a; /* só decorativo: molduras, linhas, ornamentos */
+
+  /* ───────── Cores semânticas ───────── */
+  --cor-fundo: var(--marca-papel);
+  --cor-superficie: var(--marca-papel-cartao); /* cartões */
+  --cor-superficie-afundada: var(--marca-papel-afundado);
+  --cor-texto: var(--marca-tinta);
+  --cor-texto-suave: var(--marca-tinta-suave); /* nunca mais claro que isto */
+  --cor-borda: var(--marca-linha-papel); /* borda fina decorativa de cartões */
+  --cor-borda-controle: #857861; /* campos, interruptores, opções: >= 3:1 */
+  --cor-divisor: var(--marca-linha-papel);
+  --cor-ornamento: var(--marca-dourado);
+
+  --cor-primaria: var(--marca-azul);
+  --cor-primaria-hover: #00578c;
+  --cor-primaria-pressionada: #004670;
+  --cor-primaria-suave: #dceaf3; /* fundo de hover em botões claros */
   --cor-sobre-primaria: #ffffff;
-  --cor-destaque: #9a4a00;
-  --cor-sobre-destaque: #ffffff;
-  --cor-sucesso: #1e6b3c;
-  --cor-aviso: #8a5800;
-  --cor-perigo: #b42318;
-  --cor-borda: #6b7280; /* bordas de controles (>= 3:1) */
-  --cor-divisor: #dfe3e8; /* linhas decorativas, sem exigência de contraste */
-  --cor-foco: #0b57d0;
-  --cor-sobreposicao: rgb(0 0 0 / 0.55);
 
-  /* Raios */
-  --raio-pequeno: 0.375rem;
-  --raio-medio: 0.75rem;
-  --raio-grande: 1.25rem;
-  --raio-total: 9999px;
+  --cor-destaque: var(--marca-verde); /* fundo de selos ("Tocando agora", pontos) */
+  --cor-sobre-destaque: var(--marca-sobre-verde);
+  --cor-destaque-texto: var(--marca-verde-escuro); /* verde em texto/ícone sobre claro */
 
-  /* Sombras */
-  --sombra-cartao: 0 1px 2px rgb(16 24 40 / 0.06), 0 1px 3px rgb(16 24 40 / 0.1);
-  --sombra-flutuante: 0 8px 24px rgb(16 24 40 / 0.18);
+  --cor-sucesso: #2e6b22;
+  --cor-sucesso-fundo: #e1edd3;
+  --cor-aviso: #8a5200;
+  --cor-aviso-fundo: #f7e6c4;
+  --cor-perigo: #a3301c;
+  --cor-perigo-fundo: #f6dcd3;
+  --cor-info: #005a8f;
+  --cor-info-fundo: #dceaf3;
 
-  /* Fontes (do sistema: nada para baixar) */
-  --fonte-base: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', Ubuntu, Cantarell,
-    'Helvetica Neue', Arial, sans-serif;
-  --fonte-titulo: var(--fonte-base);
+  --cor-foco: var(--marca-azul);
+  --cor-desabilitado: #e4dccb;
+  --cor-sobre-desabilitado: #6e6556;
+  --cor-sobreposicao: rgb(31 27 20 / 0.55);
+  --cor-esqueleto: #e4dccb;
+  --cor-esqueleto-brilho: #f1ebdf;
+  --cor-barra-navegador: var(--marca-papel); /* meta theme-color */
 
-  /* Espaçamentos (em rem: crescem junto com a fonte) */
+  /* ───────── Tipografia ───────── */
+  --fonte-classica: 'Luxurious Roman', Georgia, 'Times New Roman', serif; /* SÓ h1 >= 32 px e números decorativos */
+  --fonte-base: 'Atkinson Hyperlegible', system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;
+
+  --texto-rotulo: 0.875rem; /* 14 px: só rótulos curtos em negrito (pílulas, barra inferior) */
+  --texto-base: 1rem; /* 16 px */
+  --texto-corpo-grande: 1.125rem; /* 18 px: corpo da Programação e da Rota */
+  --texto-subtitulo: 1.25rem; /* h3 */
+  --texto-secao: 1.5rem; /* h2 */
+  /* h1 em Luxurious Roman: 36 px; com fonte grande cresce até caber na largura do
+     celular (12vw), mas nunca abaixo de 2rem (>= 32 px). "Administração" cabe a 150%. */
+  --texto-titulo-tela: min(2.25rem, max(2rem, 12vw));
+  --texto-numero: 3.5rem; /* números decorativos "01" */
+
+  --entrelinha-texto: 1.5;
+  --entrelinha-titulo: 1.2;
+  --peso-normal: 400;
+  --peso-forte: 700;
+
+  /* ───────── Espaçamentos (rem: crescem com a fonte) ───────── */
   --espaco-1: 0.25rem;
   --espaco-2: 0.5rem;
   --espaco-3: 0.75rem;
@@ -54,75 +94,213 @@
   --espaco-7: 2.5rem;
   --espaco-8: 3rem;
 
-  /* Medidas de layout */
-  --alvo-toque: 3rem; /* 48 px com a fonte padrão */
-  --largura-coluna: 30rem; /* 480 px com a fonte padrão */
-  --altura-barra-inferior: 0px; /* vira a altura real quando a barra existe (ver index.css) */
+  --alvo-toque: 3rem; /* 48 px */
+  --alvo-toque-grande: 3.5rem; /* 56 px */
+  --largura-coluna: 30rem; /* 480 px */
+  --altura-barra-inferior: 0px; /* definida quando a barra existe (index.css) */
 
-  /* Escala de fonte (1 | 1.25 | 1.5), aplicada pelo AcessibilidadeContext */
+  /* ───────── Bordas, raios e sombras ───────── */
+  --espessura-borda: 1px; /* cartões, divisores (2 px no alto contraste) */
+  --espessura-borda-controle: 2px;
+  --raio-pequeno: 0.375rem;
+  --raio-medio: 0.75rem; /* botões, campos */
+  --raio-grande: 1rem; /* cartões, ingressos */
+  --raio-total: 9999px;
+
+  --sombra-cartao: 0 1px 2px rgb(31 27 20 / 0.06);
+  --sombra-elevada: 0 2px 8px rgb(31 27 20 / 0.08);
+  --sombra-flutuante: 0 12px 32px rgb(31 27 20 / 0.16);
+
+  /* ───────── Movimento (zerado quando a pessoa pede menos animação) ───────── */
+  --duracao-rapida: 120ms;
+  --duracao-media: 200ms;
+  --duracao-lenta: 320ms;
+  --curva-padrao: cubic-bezier(0.2, 0, 0, 1);
+  --curva-entrada: cubic-bezier(0, 0, 0, 1);
+
+  /* ───────── Estados ───────── */
+  --largura-anel-foco: 3px;
+  --afastamento-anel-foco: 2px;
+  --opacidade-ornamento: 1;
+
+  /* Escala de fonte do usuário (1 | 1.25 | 1.5), aplicada pelo AcessibilidadeContext */
   --escala-fonte: 1;
 }
 
-/* Tema de alto contraste: fundo preto, texto branco, ações em amarelo e foco em ciano */
-[data-alto-contraste='true'] {
+/*
+ * Cartão de destaque escuro "noite" (no máximo 1 por tela).
+ * Redefine os tokens localmente: qualquer componente dentro dele se adapta sozinho.
+ * A primária vira o azul claro (#6CB4E6), porque o azul UFVJM tem só 2,69:1 sobre a noite.
+ */
+.tema-noite {
   color-scheme: dark;
+  --cor-fundo: var(--marca-noite);
+  --cor-superficie: var(--marca-noite);
+  --cor-superficie-afundada: #2b2924;
+  --cor-texto: var(--marca-texto-noite);
+  --cor-texto-suave: #cfc6b4;
+  --cor-borda: #3a372f;
+  --cor-borda-controle: #8a8373;
+  --cor-divisor: #3a372f;
+  --cor-primaria: var(--marca-azul-noite);
+  --cor-primaria-hover: #8cc5ec;
+  --cor-primaria-pressionada: #a9d3f0;
+  --cor-primaria-suave: #2b2924;
+  --cor-sobre-primaria: var(--marca-sobre-azul-noite);
+  --cor-destaque-texto: var(--marca-verde);
+  --cor-foco: var(--marca-azul-noite);
+  --cor-esqueleto: #2b2924;
+  --cor-esqueleto-brilho: #36332c;
+  background-color: var(--cor-superficie);
+  color: var(--cor-texto);
+}
 
+/*
+ * Alto contraste: fundo preto, texto branco, primária amarela, bordas brancas de 2 px,
+ * sem ornamentos, molduras nem picotes. Também vale dentro do cartão "noite".
+ */
+[data-alto-contraste='true'],
+[data-alto-contraste='true'] .tema-noite {
+  color-scheme: dark;
   --cor-fundo: #000000;
   --cor-superficie: #000000;
+  --cor-superficie-afundada: #000000;
   --cor-texto: #ffffff;
-  --cor-texto-suave: #f0f0f0;
-  --cor-primaria: #ffd60a;
-  --cor-primaria-hover: #ffe55c;
-  --cor-sobre-primaria: #000000;
-  --cor-destaque: #5ce1ff;
-  --cor-sobre-destaque: #000000;
-  --cor-sucesso: #5cff8f;
-  --cor-aviso: #ffb020;
-  --cor-perigo: #ff6b6b;
+  --cor-texto-suave: #ffffff;
   --cor-borda: #ffffff;
+  --cor-borda-controle: #ffffff;
   --cor-divisor: #ffffff;
-  --cor-foco: #5ce1ff;
-  --cor-sobreposicao: rgb(0 0 0 / 0.85);
+  --cor-ornamento: #ffffff;
 
-  --sombra-cartao: none;
-  --sombra-flutuante: none;
+  --cor-primaria: #ffd60a;
+  --cor-primaria-hover: #ffe45c;
+  --cor-primaria-pressionada: #ffeb85;
+  --cor-primaria-suave: #262200;
+  --cor-sobre-primaria: #000000;
+
+  --cor-destaque: #b8f27a;
+  --cor-sobre-destaque: #000000;
+  --cor-destaque-texto: #b8f27a;
+
+  --cor-sucesso: #5cff8f;
+  --cor-sucesso-fundo: #000000;
+  --cor-aviso: #ffb020;
+  --cor-aviso-fundo: #000000;
+  --cor-perigo: #ff7a7a;
+  --cor-perigo-fundo: #000000;
+  --cor-info: #7cc8ff;
+  --cor-info-fundo: #000000;
+
+  --cor-foco: #5ce1ff;
+  --cor-desabilitado: #000000;
+  --cor-sobre-desabilitado: #bfbfbf;
+  --cor-sobreposicao: rgb(0 0 0 / 0.85);
+  --cor-esqueleto: #333333;
+  --cor-esqueleto-brilho: #4d4d4d;
+  --cor-barra-navegador: #000000;
+
+  --espessura-borda: 2px;
+  --espessura-borda-controle: 2px;
+  /* Sombra nula válida (não "none"): estes tokens também entram em listas de box-shadow */
+  --sombra-cartao: 0 0 #0000;
+  --sombra-elevada: 0 0 #0000;
+  --sombra-flutuante: 0 0 #0000;
+  --opacidade-ornamento: 0;
 }
 
-/* Remove a paleta padrão do Tailwind para obrigar o uso dos tokens */
+/* Menos movimento: pela opção do app ou pelo sistema */
+[data-reduzir-animacoes='true'] {
+  --duracao-rapida: 0ms;
+  --duracao-media: 0ms;
+  --duracao-lenta: 0ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duracao-rapida: 0ms;
+    --duracao-media: 0ms;
+    --duracao-lenta: 0ms;
+  }
+}
+
+/* ───────── Ligação com o Tailwind ───────── */
+
+/* Remove os padrões do Tailwind para obrigar o uso da escala do projeto */
 @theme {
   --color-*: initial;
+  --font-*: initial;
+  --text-*: initial;
+  --font-weight-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
 }
 
-/* "inline" faz as classes apontarem para as variáveis: trocar o tema em tempo real funciona */
+/* "inline" faz as classes apontarem para as variáveis: tema e cartão noite trocam em tempo real */
 @theme inline {
   --color-fundo: var(--cor-fundo);
   --color-superficie: var(--cor-superficie);
+  --color-afundada: var(--cor-superficie-afundada);
   --color-texto: var(--cor-texto);
   --color-texto-suave: var(--cor-texto-suave);
+  --color-borda: var(--cor-borda);
+  --color-borda-controle: var(--cor-borda-controle);
+  --color-divisor: var(--cor-divisor);
+  --color-ornamento: var(--cor-ornamento);
   --color-primaria: var(--cor-primaria);
   --color-primaria-hover: var(--cor-primaria-hover);
+  --color-primaria-pressionada: var(--cor-primaria-pressionada);
+  --color-primaria-suave: var(--cor-primaria-suave);
   --color-sobre-primaria: var(--cor-sobre-primaria);
   --color-destaque: var(--cor-destaque);
   --color-sobre-destaque: var(--cor-sobre-destaque);
+  --color-destaque-texto: var(--cor-destaque-texto);
   --color-sucesso: var(--cor-sucesso);
+  --color-sucesso-fundo: var(--cor-sucesso-fundo);
   --color-aviso: var(--cor-aviso);
+  --color-aviso-fundo: var(--cor-aviso-fundo);
   --color-perigo: var(--cor-perigo);
-  --color-borda: var(--cor-borda);
-  --color-divisor: var(--cor-divisor);
+  --color-perigo-fundo: var(--cor-perigo-fundo);
+  --color-info: var(--cor-info);
+  --color-info-fundo: var(--cor-info-fundo);
   --color-foco: var(--cor-foco);
+  --color-desabilitado: var(--cor-desabilitado);
+  --color-sobre-desabilitado: var(--cor-sobre-desabilitado);
   --color-sobreposicao: var(--cor-sobreposicao);
+  --color-esqueleto: var(--cor-esqueleto);
+
+  --font-classica: var(--fonte-classica);
+  --font-base: var(--fonte-base);
+
+  --text-rotulo: var(--texto-rotulo);
+  --text-rotulo--line-height: 1.35;
+  --text-base: var(--texto-base);
+  --text-base--line-height: var(--entrelinha-texto);
+  --text-corpo: var(--texto-corpo-grande);
+  --text-corpo--line-height: var(--entrelinha-texto);
+  --text-subtitulo: var(--texto-subtitulo);
+  --text-subtitulo--line-height: 1.3;
+  --text-secao: var(--texto-secao);
+  --text-secao--line-height: var(--entrelinha-titulo);
+  --text-titulo: var(--texto-titulo-tela);
+  --text-titulo--line-height: 1.15;
+  --text-numero: var(--texto-numero);
+  --text-numero--line-height: 1;
+
+  --font-weight-normal: var(--peso-normal);
+  --font-weight-bold: var(--peso-forte);
 
   --radius-pequeno: var(--raio-pequeno);
   --radius-medio: var(--raio-medio);
   --radius-grande: var(--raio-grande);
-  --radius-total: var(--raio-total);
 
   --shadow-cartao: var(--sombra-cartao);
+  --shadow-elevada: var(--sombra-elevada);
   --shadow-flutuante: var(--sombra-flutuante);
 
-  --font-base: var(--fonte-base);
-  --font-titulo: var(--fonte-titulo);
-
   --spacing-alvo: var(--alvo-toque);
+  --spacing-alvo-grande: var(--alvo-toque-grande);
   --container-coluna: var(--largura-coluna);
+
+  --ease-padrao: var(--curva-padrao);
+  --ease-entrada: var(--curva-entrada);
 }

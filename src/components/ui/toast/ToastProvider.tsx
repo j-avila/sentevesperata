@@ -4,11 +4,12 @@ import { ToastContext, type Aviso, type OpcoesAviso, type TipoAviso, type ToastC
 
 const MAXIMO_NA_TELA = 3
 
-const ESTILO: Record<TipoAviso, { icone: LucideIcon; rotuloLeitor: string; borda: string; corIcone: string }> = {
-  info: { icone: Info, rotuloLeitor: 'Aviso: ', borda: 'border-primaria', corIcone: 'text-primaria' },
-  sucesso: { icone: CircleCheck, rotuloLeitor: 'Pronto: ', borda: 'border-sucesso', corIcone: 'text-sucesso' },
-  aviso: { icone: TriangleAlert, rotuloLeitor: 'Atenção: ', borda: 'border-aviso', corIcone: 'text-aviso' },
-  erro: { icone: CircleAlert, rotuloLeitor: 'Erro: ', borda: 'border-perigo', corIcone: 'text-perigo' },
+// Cada tipo tem ícone próprio (forma) e um rótulo para o leitor de tela: nunca só cor
+const ESTILO: Record<TipoAviso, { icone: LucideIcon; rotuloLeitor: string; classes: string; corIcone: string }> = {
+  info: { icone: Info, rotuloLeitor: 'Aviso: ', classes: 'border-info bg-info-fundo', corIcone: 'text-info' },
+  sucesso: { icone: CircleCheck, rotuloLeitor: 'Pronto: ', classes: 'border-sucesso bg-sucesso-fundo', corIcone: 'text-sucesso' },
+  aviso: { icone: TriangleAlert, rotuloLeitor: 'Atenção: ', classes: 'border-aviso bg-aviso-fundo', corIcone: 'text-aviso' },
+  erro: { icone: CircleAlert, rotuloLeitor: 'Erro: ', classes: 'border-perigo bg-perigo-fundo', corIcone: 'text-perigo' },
 }
 
 function duracaoPadrao(tipo: TipoAviso): number {
@@ -68,7 +69,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
 function ItemAviso({ aviso, aoFechar }: { aviso: Aviso; aoFechar: (id: number) => void }) {
   const [pausado, setPausado] = useState(false)
   const caixaRef = useRef<HTMLDivElement>(null)
-  const { icone: Icone, rotuloLeitor, borda, corIcone } = ESTILO[aviso.tipo]
+  const { icone: Icone, rotuloLeitor, classes, corIcone } = ESTILO[aviso.tipo]
 
   // Pausa enquanto o foco (teclado/leitor de tela) estiver no botão de fechar do aviso
   useEffect(() => {
@@ -94,10 +95,10 @@ function ItemAviso({ aviso, aoFechar }: { aviso: Aviso; aoFechar: (id: number) =
   return (
     <div
       ref={caixaRef}
-      className={`pointer-events-auto flex items-start gap-3 rounded-medio border-2 bg-superficie py-1 pr-1 pl-3 text-texto shadow-flutuante ${borda}`}
+      className={`pointer-events-auto flex items-start gap-3 rounded-grande borda-controle py-1 pr-1 pl-3 text-texto shadow-flutuante ${classes}`}
     >
       <Icone aria-hidden="true" className={`mt-3 size-6 shrink-0 ${corIcone}`} />
-      <p className="flex-1 py-3 font-medium">
+      <p className="flex-1 py-3 font-bold">
         <span className="sr-only">{rotuloLeitor}</span>
         {aviso.mensagem}
       </p>
@@ -105,7 +106,7 @@ function ItemAviso({ aviso, aoFechar }: { aviso: Aviso; aoFechar: (id: number) =
         type="button"
         onClick={() => aoFechar(aviso.id)}
         aria-label="Fechar aviso"
-        className="inline-flex size-alvo shrink-0 items-center justify-center rounded-pequeno text-texto-suave hover:text-texto"
+        className="transicao inline-flex size-alvo shrink-0 items-center justify-center rounded-full text-texto hover:bg-superficie"
       >
         <X aria-hidden="true" className="size-6" />
       </button>

@@ -21,7 +21,7 @@ export function CampoSenha(props: CampoSenhaProps) {
           onClick={() => setVisivel((v) => !v)}
           aria-pressed={visivel}
           aria-label="Mostrar senha"
-          className="inline-flex size-alvo shrink-0 items-center justify-center rounded-medio text-texto-suave hover:text-texto"
+          className="transicao inline-flex size-alvo shrink-0 items-center justify-center rounded-medio text-texto-suave hover:text-texto"
         >
           {visivel ? <EyeOff aria-hidden="true" className="size-6" /> : <Eye aria-hidden="true" className="size-6" />}
         </button>

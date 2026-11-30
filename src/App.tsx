@@ -1,4 +1,6 @@
+import { Suspense } from 'react'
 import { BrowserRouter, Route, Routes } from 'react-router'
+import { Carregando } from '@/components/ui/Carregando'
 import { AuthProvider } from '@/contexts/auth/AuthProvider'
 import { AcessibilidadeProvider } from '@/contexts/acessibilidade/AcessibilidadeProvider'
 import { ToastProvider } from '@/components/ui/toast/ToastProvider'
@@ -26,6 +28,8 @@ const MapaPage = lazyComRecarga(() => import('@/features/mapa/MapaPage'))
 const RotaPage = lazyComRecarga(() => import('@/features/rota/RotaPage'))
 const SentirPage = lazyComRecarga(() => import('@/features/sentir/SentirPage'))
 const AdminPage = lazyComRecarga(() => import('@/features/admin/AdminPage'))
+// Galeria de componentes (desenvolvimento): pública, fora da navegação do app
+const UiPage = lazyComRecarga(() => import('@/features/dev/UiPage'))
 
 export function App() {
   return (
@@ -39,6 +43,15 @@ export function App() {
                   <Route path="/entrar" element={<EntrarPage />} />
                   <Route path="/cadastro" element={<CadastroPage />} />
                 </Route>
+
+                <Route
+                  path="/dev/ui"
+                  element={
+                    <Suspense fallback={<Carregando telaCheia texto="Abrindo a galeria…" />}>
+                      <UiPage />
+                    </Suspense>
+                  }
+                />
 
                 <Route element={<RequerLogin />}>
                   <Route element={<AppShell />}>

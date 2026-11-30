@@ -121,8 +121,8 @@ export function aplicarNoDocumento(p: PreferenciasAcessibilidade): void {
   html.dataset.escalaFonte = String(p.escalaFonte)
   html.style.setProperty('--escala-fonte', String(p.escalaFonte))
 
-  // Barra do navegador acompanha o cabeçalho (branco no tema normal, preto no alto contraste)
-  const corBarra = getComputedStyle(html).getPropertyValue('--cor-superficie').trim()
+  // Barra do navegador acompanha o cabeçalho (papel no tema normal, preto no alto contraste)
+  const corBarra = getComputedStyle(html).getPropertyValue('--cor-barra-navegador').trim()
   const meta = document.querySelector('meta[name="theme-color"]')
   if (meta && corBarra) meta.setAttribute('content', corBarra)
 }
