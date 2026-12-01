@@ -12,6 +12,7 @@ import { RequerPerfil } from '@/app/RequerPerfil'
 import { RequerAdmin } from '@/app/RequerAdmin'
 import { ContaRapidaProvider } from '@/features/auth/ContaRapidaProvider'
 import { ObstaculosProvider } from '@/features/obstaculos/ObstaculosProvider'
+import { AlertasProvider } from '@/features/alertas/AlertasProvider'
 import { lazyComRecarga } from '@/lib/lazy'
 
 import BoasVindasPage from '@/features/boas-vindas/BoasVindasPage'
@@ -63,12 +64,14 @@ export function App() {
                   />
 
                   <Route element={<RequerPerfil />}>
-                    {/* Estado da Vesperata (intérprete, músicas) e obstáculos em tempo real para todas as telas */}
+                    {/* Estado da Vesperata (intérprete, músicas), obstáculos e alertas em tempo real para todas as telas */}
                     <Route
                       element={
                         <EventoProvider>
                           <ObstaculosProvider>
-                            <AppShell />
+                            <AlertasProvider>
+                              <AppShell />
+                            </AlertasProvider>
                           </ObstaculosProvider>
                         </EventoProvider>
                       }

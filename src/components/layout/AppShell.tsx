@@ -9,6 +9,7 @@ import { Carregando } from '@/components/ui/Carregando'
 import { ErrorBoundary } from '@/components/ui/ErrorBoundary'
 import { Header } from '@/components/ui/Header'
 import { IconLink } from '@/components/ui/IconButton'
+import { AlertaGlobal } from '@/features/alertas/AlertaGlobal'
 import { AvisoRevezamentoGlobal } from '@/features/libras/AvisoRevezamentoGlobal'
 import { indiceNoHistorico } from '@/lib/historico'
 
@@ -87,6 +88,9 @@ export function AppShell() {
           </>
         }
       />
+
+      {/* Alertas gerais do evento: tela cheia ao chegar; depois, faixa fixa sob o cabeçalho */}
+      <AlertaGlobal />
 
       <main
         id="conteudo"

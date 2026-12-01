@@ -252,6 +252,25 @@ body:has(.barra-inferior) {
   }
 }
 
+/* Alerta geral em tela cheia: a moldura pulsa devagar (1 vez a cada 1,8 s, sem clarão) */
+.alerta-pulso {
+  animation: alerta-pulso 1.8s ease-in-out infinite;
+}
+
+@keyframes alerta-pulso {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+dialog.alerta-tela-cheia::backdrop {
+  background-color: var(--cor-superficie);
+}
+
 /* Diálogos nativos (Modal e BottomSheet) */
 dialog.dialogo::backdrop {
   background-color: var(--cor-sobreposicao);

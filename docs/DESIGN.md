@@ -205,6 +205,7 @@ de selo (texto `#16300A`); a primária azul **não** é usada dentro do cartão 
 | `MapaBase` (`features/mapa`) | Todo mapa: tiles do OSM com atribuição, limites no centro histórico, zoom de 48 px em português. `rotulo` obrigatório dizendo onde está a versão em texto | Mapa sem alternativa em texto (sempre ofereça lista/passo a passo) |
 | Marcadores do mapa (`iconeMarcador`) | Pontos clicáveis (48 px, `role="button"`, nome em `sr-only`); `pequeno` só para marcas não clicáveis (trechos evitados) | Informação só pela cor do marcador (o ícone muda por tipo) |
 | Obstáculos no mapa (`iconeObstaculo`) | Ícone da categoria + status pela forma: pendente = só contorno tracejado e selo "?"; confirmado = preenchido e selo "!"; removido não aparece | Status só pela cor |
+| Alerta geral (`AlertaGlobal`, `features/alertas`) | Tela cheia `role="alertdialog"` com faixa na cor do tipo, ícone grande e **"Alerta: {tipo}" escrito**; moldura que pulsa a cada 1,8 s (parada com "evitar flashes"/"reduzir animações"); depois do "Entendi", faixa fixa sob o cabeçalho | Avisos que a pessoa não precisa confirmar (use toast) |
 | `Header` / `BottomNav` | Já montados no `AppShell`; não use nas telas | — |
 | `Logo` | Cabeçalho da Início, topo de Entrar/Cadastro, cartão noite (`variante="escuro"`) | Fundo de textos |
 
@@ -275,6 +276,12 @@ desenho (script no `index.html`).
    `empilharSeEstreito` as abas ficam uma embaixo da outra abaixo de 22 rem (sem partir palavras).
 17. **Passo a passo do reporte**: "Passo X de 4" visível (com barra de progresso decorativa); o foco vai
    para o título de cada passo, que o leitor de tela lê como "Passo 2 de 4: O que é?".
+18. **Cores dos alertas**: a faixa usa a cor de status como fundo (`info`, `perigo`, `aviso`, `primaria`, `texto`)
+   com texto `superficie` (≥ 6:1 no tema claro; no alto contraste vira preto sobre a cor clara). O nome do
+   tipo sempre aparece escrito.
+19. **Painel do administrador**: é um painel de controle, então tem dois botões primários (o "Enviar para
+   todos" e, só na hora do revezamento, o "Fazer revezamento"). O cronômetro não é região viva (seria lido
+   a cada segundo); o aviso "Hora do revezamento!" é.
 
 ## 10. Checklist para cada tela nova
 
