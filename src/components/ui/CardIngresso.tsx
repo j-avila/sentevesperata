@@ -27,6 +27,7 @@ interface CardIngressoProps {
   tom?: 'normal' | 'atual' | 'discreto'
   /** Ação no fim do cartão (ex.: botão "Sentir esta música") */
   rodape?: ReactNode
+  id?: string
 }
 
 /**
@@ -47,6 +48,7 @@ export function CardIngresso({
   rotuloNumero,
   tom = 'normal',
   rodape,
+  id,
 }: CardIngressoProps) {
   const numeroFormatado = String(numero).padStart(2, '0')
   const discreto = tom === 'discreto'
@@ -55,12 +57,13 @@ export function CardIngresso({
   const estilo: CSSProperties = {
     boxShadow:
       tom === 'atual'
-        ? 'inset 0 0 0 3px var(--cor-primaria), var(--sombra-elevada)'
+        ? 'inset 0 0 0 3px var(--cor-primaria-texto)'
         : `inset 0 0 0 var(--espessura-borda) var(--cor-borda)${discreto ? '' : ', var(--sombra-cartao)'}`,
   }
 
   return (
     <Elemento
+      id={id}
       style={estilo}
       className={`relative flex flex-col overflow-hidden rounded-grande ${
         variante === 'noite' ? 'tema-noite' : discreto ? 'bg-afundada text-texto' : 'bg-superficie text-texto'
@@ -70,7 +73,7 @@ export function CardIngresso({
         <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-1">
           <span
             aria-hidden="true"
-            className={`font-classica text-numero font-normal [font-synthesis:none] ${discreto ? 'text-texto-suave' : 'text-texto'}`}
+            className={`font-classica text-numero font-normal [font-synthesis:none] ${discreto ? 'text-texto-suave' : 'text-primaria-texto'}`}
           >
             {numeroFormatado}
           </span>

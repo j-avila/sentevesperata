@@ -5,7 +5,6 @@ import { useAcessibilidade } from '@/contexts/acessibilidade/useAcessibilidade'
 import { Alerta } from '@/components/ui/Alerta'
 import { Button, LinkBotao } from '@/components/ui/Button'
 import { CampoAreaTexto } from '@/components/ui/CampoAreaTexto'
-import { Divisor } from '@/components/ui/Divisor'
 import { Etapa } from '@/components/ui/Etapa'
 import { TituloPagina } from '@/components/ui/TituloPagina'
 import { RequerConta } from '@/features/auth/RequerConta'
@@ -152,8 +151,7 @@ function Assistente({ aoRecomecar }: { aoRecomecar: () => void }) {
   if (enviado) return <Sucesso obstaculo={enviado} aoReportarOutro={aoRecomecar} />
 
   return (
-    <div className="flex flex-col gap-5 px-4 pt-5 pb-8">
-      <Divisor variante="ornamento" />
+    <div className="flex flex-col gap-5 px-4 pt-6 pb-10">
       <TituloPagina>Reportar obstáculo</TituloPagina>
 
       {/* Progresso: texto + barra (a barra é só visual) */}
@@ -298,7 +296,7 @@ function LinhaResumo({ icone: Icone, rotulo, valor, passo, aoAlterar }: {
 }) {
   return (
     <div className="flex items-start gap-3 py-3">
-      <Icone aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-primaria" />
+      <Icone aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-primaria-texto" />
       <div className="flex min-w-0 flex-1 flex-col">
         <dt className="font-bold">{rotulo}</dt>
         <dd>{valor}</dd>
@@ -348,8 +346,7 @@ function Sucesso({ obstaculo, aoReportarOutro }: { obstaculo: Obstaculo; aoRepor
   }, [])
 
   return (
-    <div className="flex flex-col gap-5 px-4 pt-5 pb-8">
-      <Divisor variante="ornamento" />
+    <div className="flex flex-col gap-5 px-4 pt-6 pb-10">
       <TituloPagina className="sr-only">Reportar obstáculo</TituloPagina>
       <div className="flex flex-col items-center gap-4 rounded-grande borda border-borda bg-superficie p-6 text-center shadow-cartao">
         <span

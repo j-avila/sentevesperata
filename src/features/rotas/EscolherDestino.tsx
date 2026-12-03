@@ -52,7 +52,7 @@ export function EscolherDestino() {
             <li key={p.id}>
               <Link
                 to={`/rota?destino=${p.id}`}
-                className="group transicao flex min-h-alvo items-center gap-3 rounded-grande borda border-borda bg-superficie p-3 text-texto no-underline shadow-cartao hover:border-primaria active:bg-afundada"
+                className="group transicao flex min-h-alvo items-center gap-3 rounded-grande borda border-borda bg-superficie p-3 text-texto no-underline shadow-cartao hover:border-primaria-texto active:bg-afundada"
               >
                 <span className="flex min-w-0 flex-1 flex-col">
                   <span className="font-bold">{p.nome}</span>
@@ -60,7 +60,7 @@ export function EscolherDestino() {
                     {ROTULO_TIPO[p.tipo].singular} · {textoDistancia(distanciaAte(p))}
                   </span>
                 </span>
-                <ArrowRight aria-hidden="true" className="transicao size-6 shrink-0 text-primaria group-hover:translate-x-1" />
+                <ArrowRight aria-hidden="true" className="transicao size-6 shrink-0 text-primaria-texto group-hover:translate-x-1" />
               </Link>
             </li>
           ))}

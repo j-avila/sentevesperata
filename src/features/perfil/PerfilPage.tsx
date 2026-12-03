@@ -1,16 +1,15 @@
 import { useEffect, useId, useRef, useState, type FormEvent } from 'react'
 import { flushSync } from 'react-dom'
-import { Accessibility, LogIn, LogOut, Repeat, Save, ShieldCheck, Star, UserPlus } from 'lucide-react'
+import { Accessibility, LogIn, LogOut, Save, ShieldCheck, Star, UserPlus } from 'lucide-react'
 import { useAuth } from '@/contexts/auth/useAuth'
 import { usePerfilEscolhido } from '@/contexts/perfil/usePerfilEscolhido'
 import { Badge } from '@/components/ui/Badge'
-import { Button, LinkBotao } from '@/components/ui/Button'
+import { Button } from '@/components/ui/Button'
 import { Card } from '@/components/ui/Card'
-import { CardAcao } from '@/components/ui/CardAcao'
 import { CampoTexto } from '@/components/ui/CampoTexto'
 import { Carregando } from '@/components/ui/Carregando'
-import { Divisor } from '@/components/ui/Divisor'
 import { ErrorState } from '@/components/ui/ErrorState'
+import { Grupo, LinhaBotao, LinhaLink } from '@/components/ui/Grupo'
 import { Modal } from '@/components/ui/Modal'
 import { TituloPagina } from '@/components/ui/TituloPagina'
 import { useToast } from '@/components/ui/toast/useToast'
@@ -98,7 +97,6 @@ export default function PerfilPage() {
   const focoPendente = useRef<'conta' | 'convite' | null>(null)
 
   const perfil = perfilEscolhido ?? 'turista'
-  const IconePerfil = ICONE_PERFIL[perfil]
 
   // Pontos atualizados ao abrir a tela
   useEffect(() => {
@@ -134,32 +132,29 @@ export default function PerfilPage() {
   }
 
   return (
-    <div className="flex flex-col gap-6 px-4 pt-5 pb-8">
-      <Divisor variante="ornamento" />
+    <div className="flex flex-col gap-6 px-4 pt-6 pb-10">
       <TituloPagina>Perfil</TituloPagina>
 
       <section aria-labelledby="titulo-seu-perfil" className="flex flex-col gap-3">
         <h2 id="titulo-seu-perfil" className="text-secao font-bold">
           Seu perfil
         </h2>
-        <Card className="flex flex-col gap-4">
-          <div className="flex items-center gap-4">
-            <span
-              aria-hidden="true"
-              className="arco flex h-16 w-13 shrink-0 items-end justify-center borda border-ornamento bg-afundada pb-3 text-primaria"
-            >
-              <IconePerfil className="size-7" />
-            </span>
-            <p className="flex min-w-0 flex-col gap-1">
-              <strong className="text-subtitulo leading-tight">{ROTULO_PERFIL[perfil]}</strong>
-              <span className="text-texto-suave">{DESCRICAO_PERFIL[perfil]}</span>
-            </p>
-          </div>
-          <p>{EXPLICACAO_PERFIL}</p>
-          <Button variante="secundaria" larguraTotal icone={Repeat} onClick={() => setTrocandoPerfil(true)}>
-            Trocar perfil
-          </Button>
-        </Card>
+        <Grupo>
+          <li>
+            <LinhaBotao
+              onClick={() => setTrocandoPerfil(true)}
+              icone={ICONE_PERFIL[perfil]}
+              titulo={ROTULO_PERFIL[perfil]}
+              descricao={DESCRICAO_PERFIL[perfil]}
+              direita={
+                <span className="shrink-0 font-bold text-primaria-texto underline decoration-2 underline-offset-3">
+                  <span className="sr-only">. </span>Trocar<span className="sr-only"> perfil</span>
+                </span>
+              }
+            />
+          </li>
+        </Grupo>
+        <p className="text-texto-suave">{EXPLICACAO_PERFIL}</p>
       </section>
 
       {!sessao ? (
@@ -229,24 +224,31 @@ export default function PerfilPage() {
         <h2 id="titulo-mais" className="text-secao font-bold">
           Mais opções
         </h2>
-        <CardAcao
-          para="/acessibilidade"
-          icone={Accessibility}
-          titulo="Acessibilidade"
-          descricao="Contraste, tamanho do texto, voz e vibração."
-          nivelTitulo="h3"
-          tamanho="compacto"
-        />
-        {isAdmin && (
-          <LinkBotao to="/admin" variante="secundaria" larguraTotal icone={ShieldCheck}>
-            Painel do administrador
-          </LinkBotao>
-        )}
-        {sessao && (
-          <Button variante="perigo" larguraTotal icone={LogOut} onClick={() => setConfirmandoSaida(true)}>
-            Sair da conta
-          </Button>
-        )}
+        <Grupo>
+          <li>
+            <LinhaLink
+              para="/acessibilidade"
+              icone={Accessibility}
+              titulo="Acessibilidade"
+              descricao="Contraste, tamanho do texto, voz e vibração."
+            />
+          </li>
+          {isAdmin && (
+            <li>
+              <LinhaLink
+                para="/admin"
+                icone={ShieldCheck}
+                titulo="Área da organização"
+                descricao="Revezamento, músicas e alertas."
+              />
+            </li>
+          )}
+          {sessao && (
+            <li>
+              <LinhaBotao onClick={() => setConfirmandoSaida(true)} icone={LogOut} titulo="Sair da conta" direita={<span />} />
+            </li>
+          )}
+        </Grupo>
       </section>
 
       <TrocarPerfil aberto={trocandoPerfil} aoFechar={() => setTrocandoPerfil(false)} />

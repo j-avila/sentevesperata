@@ -6,7 +6,7 @@ import type { EscalaFonte, IntensidadeVibracao, PreferenciasAcessibilidade } fro
 import { usePerfilEscolhido } from '@/contexts/perfil/usePerfilEscolhido'
 import { Badge } from '@/components/ui/Badge'
 import { Button } from '@/components/ui/Button'
-import { Divisor } from '@/components/ui/Divisor'
+import { Grupo } from '@/components/ui/Grupo'
 import { Modal } from '@/components/ui/Modal'
 import { SegmentedControl } from '@/components/ui/SegmentedControl'
 import { TituloPagina } from '@/components/ui/TituloPagina'
@@ -74,17 +74,18 @@ export default function AcessibilidadePage() {
   const perfilAtual = ROTULO_PERFIL[perfilEscolhido ?? 'turista']
 
   return (
-    <div className="flex flex-col gap-6 px-4 pt-5 pb-8">
-      <Divisor variante="ornamento" />
-      <TituloPagina>Acessibilidade</TituloPagina>
-      <p>
-        As mudanças valem na hora, no app inteiro, e ficam salvas sozinhas{' '}
-        {sessao ? 'neste aparelho e na sua conta.' : 'neste aparelho.'}
-      </p>
+    <div className="flex flex-col gap-6 px-4 pt-6 pb-10">
+      <div className="flex flex-col gap-2">
+        <TituloPagina>Acessibilidade</TituloPagina>
+        <p className="text-texto-suave">
+          As mudanças valem na hora, no app inteiro, e ficam salvas sozinhas{' '}
+          {sessao ? 'neste aparelho e na sua conta.' : 'neste aparelho.'}
+        </p>
+      </div>
 
       {/* Prévia: muda junto com as opções (contraste, tamanho do texto) */}
-      <figure className="m-0 flex flex-col gap-2 rounded-grande borda-controle border-primaria bg-superficie p-4">
-        <figcaption className="font-bold text-primaria">Assim fica o texto do app</figcaption>
+      <figure className="m-0 flex flex-col gap-2 rounded-grande borda-controle border-primaria-texto bg-superficie p-4">
+        <figcaption className="font-bold text-primaria-texto">Assim fica o texto do app</figcaption>
         <p className="text-subtitulo font-bold">Vesperata hoje às 20:00</p>
         <p>As bandas tocam nas sacadas da Rua da Quitanda.</p>
         <p>
@@ -94,62 +95,69 @@ export default function AcessibilidadePage() {
         </p>
       </figure>
 
-      <section aria-labelledby="titulo-tela" className="flex flex-col gap-4">
-        <h2 id="titulo-tela" className="text-secao font-bold">
-          Tela e texto
+      <section aria-labelledby="titulo-ver" className="flex flex-col gap-3">
+        <h2 id="titulo-ver" className="text-secao font-bold">
+          Ver melhor
         </h2>
-        <div className="rounded-grande borda border-borda bg-superficie p-1">
-          <Toggle
-            rotulo="Alto contraste"
-            descricao="Fundo preto, texto branco e botões amarelos."
-            ligado={preferencias.altoContraste}
-            aoMudar={(v) => alternar('altoContraste', v)}
-          />
-        </div>
         <SegmentedControl<ValorEscala>
           rotulo="Tamanho do texto"
           opcoes={OPCOES_ESCALA}
           valor={String(preferencias.escalaFonte) as ValorEscala}
           aoMudar={mudarEscala}
         />
-        <div className="flex flex-col gap-1 rounded-grande borda border-borda bg-superficie p-1">
-          <Toggle
-            rotulo="Reduzir animações"
-            descricao="Tira os movimentos e as transições da tela."
-            ligado={preferencias.reduzirAnimacoes}
-            aoMudar={(v) => alternar('reduzirAnimacoes', v)}
-          />
-          <Divisor className="mx-3" />
-          <Toggle
-            rotulo="Evitar flashes de tela"
-            descricao="Na tela Sentir, o ritmo aparece sem a tela piscar."
-            ligado={preferencias.semFlashes}
-            aoMudar={(v) => alternar('semFlashes', v)}
-          />
-        </div>
+        <Grupo>
+          <li>
+            <Toggle
+              rotulo="Alto contraste"
+              descricao="Fundo preto, texto branco e botões amarelos."
+              ligado={preferencias.altoContraste}
+              aoMudar={(v) => alternar('altoContraste', v)}
+            />
+          </li>
+        </Grupo>
       </section>
 
-      <section aria-labelledby="titulo-voz" className="flex flex-col gap-4">
+      <section aria-labelledby="titulo-movimento" className="flex flex-col gap-3">
+        <h2 id="titulo-movimento" className="text-secao font-bold">
+          Movimento
+        </h2>
+        <Grupo>
+          <li>
+            <Toggle
+              rotulo="Reduzir animações"
+              descricao="Para as notas do fundo e as transições."
+              ligado={preferencias.reduzirAnimacoes}
+              aoMudar={(v) => alternar('reduzirAnimacoes', v)}
+            />
+          </li>
+          <li>
+            <Toggle
+              rotulo="Evitar flashes de tela"
+              descricao="Na tela Sentir, o ritmo aparece sem a tela piscar."
+              ligado={preferencias.semFlashes}
+              aoMudar={(v) => alternar('semFlashes', v)}
+            />
+          </li>
+        </Grupo>
+      </section>
+
+      <section aria-labelledby="titulo-voz" className="flex flex-col gap-3">
         <h2 id="titulo-voz" className="text-secao font-bold">
-          Voz
+          Voz e vibração
         </h2>
-        <div className="rounded-grande borda border-borda bg-superficie p-1">
-          <Toggle
-            rotulo="Ler instruções em voz alta"
-            descricao="O app fala as instruções da rota acessível."
-            ligado={preferencias.vozAtiva}
-            aoMudar={(v) => alternar('vozAtiva', v)}
-          />
-        </div>
-      </section>
-
-      <section aria-labelledby="titulo-vibracao" className="flex flex-col gap-4">
-        <h2 id="titulo-vibracao" className="text-secao font-bold">
-          Vibração
-        </h2>
+        <Grupo>
+          <li>
+            <Toggle
+              rotulo="Ler instruções em voz alta"
+              descricao="O app fala as instruções da rota acessível."
+              ligado={preferencias.vozAtiva}
+              aoMudar={(v) => alternar('vozAtiva', v)}
+            />
+          </li>
+        </Grupo>
         <SegmentedControl<IntensidadeVibracao>
           rotulo="Intensidade da vibração"
-          descricao="Duração de cada pulso na tela Sentir Vesperata."
+          descricao="Duração de cada pulso na tela Sentir a música."
           opcoes={OPCOES_INTENSIDADE}
           valor={preferencias.intensidadeVibracao}
           aoMudar={mudarIntensidade}
@@ -157,15 +165,12 @@ export default function AcessibilidadePage() {
         <TestarVibracao intensidade={preferencias.intensidadeVibracao} />
       </section>
 
-      <section aria-labelledby="titulo-restaurar" className="flex flex-col gap-3 borda-topo border-divisor pt-5">
-        <h2 id="titulo-restaurar" className="text-secao font-bold">
-          Padrões
-        </h2>
-        <p className="text-texto-suave">Volta às opções recomendadas para o perfil {perfilAtual}.</p>
-        <Button variante="secundaria" larguraTotal icone={RotateCcw} onClick={() => setConfirmandoRestaurar(true)}>
-          Restaurar padrões
+      <div className="flex flex-col items-center gap-1 text-center">
+        <Button variante="fantasma" larguraTotal icone={RotateCcw} onClick={() => setConfirmandoRestaurar(true)}>
+          Restaurar padrões do perfil
         </Button>
-      </section>
+        <p className="text-texto-suave">Volta às opções recomendadas para {perfilAtual}.</p>
+      </div>
 
       {/* Anúncio de cada mudança para o leitor de tela */}
       <p role="status" aria-live="polite" className="sr-only">

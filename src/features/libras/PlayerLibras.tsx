@@ -77,7 +77,7 @@ function VideoMp4({ url, nome, aoPronto, aoFalhar }: { url: string; nome: string
 function VideoNaoConfigurado() {
   return (
     <div className="flex size-full flex-col items-center justify-center gap-2 overflow-y-auto p-4 text-center">
-      <VideoOff aria-hidden="true" className="size-10 shrink-0 text-primaria" />
+      <VideoOff aria-hidden="true" className="size-10 shrink-0 text-primaria-texto" />
       <p className="font-bold">Vídeo ainda não configurado</p>
     </div>
   )

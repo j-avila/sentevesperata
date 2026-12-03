@@ -1,4 +1,3 @@
-import { Divisor } from '@/components/ui/Divisor'
 import { ErrorState } from '@/components/ui/ErrorState'
 import { ListaEsqueleto } from '@/components/ui/Skeleton'
 import { TituloPagina } from '@/components/ui/TituloPagina'
@@ -14,8 +13,7 @@ export default function AdminPage() {
   const { status, erro, recarregar, recarregando } = useEvento()
 
   return (
-    <div className="flex flex-col gap-5 px-4 pt-5 pb-8">
-      <Divisor variante="ornamento" />
+    <div className="flex flex-col gap-5 px-4 pt-6 pb-10">
       <TituloPagina>Administração</TituloPagina>
       <p>Tudo o que você muda aqui aparece na hora no celular de todos.</p>
 

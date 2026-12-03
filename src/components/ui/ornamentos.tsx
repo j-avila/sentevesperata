@@ -1,8 +1,17 @@
 /**
  * Ornamentos clássicos em SVG inline (leves, sem imagens externas).
- * São SEMPRE decorativos: aria-hidden, nunca atrás de texto, e somem no alto contraste
- * (classe "ornamento"). A cor vem de currentColor (use text-ornamento = dourado).
+ * São SEMPRE decorativos: aria-hidden e somem no alto contraste (classe "ornamento").
+ * A cor vem de currentColor (use text-ornamento = dourado).
  */
+
+/** Losango pequeno ao lado de rótulos ("◆ Vesperata de Diamantina ◆") */
+export function Losango({ className = '' }: { className?: string }) {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 10 10" className={className}>
+      <path d="M5 0 10 5 5 10 0 5Z" fill="currentColor" />
+    </svg>
+  )
+}
 
 /** Florão central de divisor: losango com volutas dos dois lados. */
 export function Florao({ className = '' }: { className?: string }) {

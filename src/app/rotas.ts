@@ -6,30 +6,34 @@ import { matchPath } from 'react-router'
  * o cabeçalho funcionar mesmo enquanto uma tela "preguiçosa" ainda está carregando.
  */
 
-export type SecaoNavegacao = 'inicio' | 'mapa' | 'libras' | 'sentir' | 'perfil'
+export type SecaoNavegacao = 'inicio' | 'mapa' | 'obstaculos' | 'perfil'
 
 export interface MetaRota {
   padrao: string
   titulo: string
-  /** Para onde o Voltar leva se não houver histórico dentro do app. Sem valor = tela principal (sem Voltar). */
+  /**
+   * Para onde o Voltar leva se não houver histórico dentro do app.
+   * Sem valor = tela principal da barra inferior: o cabeçalho mostra o logo, sem Voltar.
+   */
   voltarPara?: string
   secao?: SecaoNavegacao
-  /** Mostra o logo no cabeçalho em vez do título */
-  logo?: boolean
 }
 
+/* Barra inferior com 4 seções. Libras, Sentir e Programação abrem pela Início;
+   reportar e confirmar obstáculos têm a própria aba. */
 export const META_ROTAS: readonly MetaRota[] = [
-  { padrao: '/', titulo: 'Início', secao: 'inicio', logo: true },
+  { padrao: '/', titulo: 'Início', secao: 'inicio' },
+  { padrao: '/libras', titulo: 'Libras ao vivo', voltarPara: '/', secao: 'inicio' },
+  { padrao: '/sentir', titulo: 'Sentir a música', voltarPara: '/', secao: 'inicio' },
   { padrao: '/programacao', titulo: 'Programação', voltarPara: '/', secao: 'inicio' },
   { padrao: '/mapa', titulo: 'Mapa', secao: 'mapa' },
   { padrao: '/rota', titulo: 'Rota acessível', voltarPara: '/mapa', secao: 'mapa' },
-  { padrao: '/reportar', titulo: 'Reportar obstáculo', voltarPara: '/mapa', secao: 'mapa' },
-  { padrao: '/obstaculos', titulo: 'Obstáculos', voltarPara: '/mapa', secao: 'mapa' },
-  { padrao: '/obstaculo/:id', titulo: 'Obstáculo', voltarPara: '/obstaculos', secao: 'mapa' },
-  { padrao: '/libras', titulo: 'Libras ao vivo', secao: 'libras' },
-  { padrao: '/sentir', titulo: 'Sentir Vesperata', secao: 'sentir' },
+  { padrao: '/obstaculos', titulo: 'Obstáculos', secao: 'obstaculos' },
+  { padrao: '/reportar', titulo: 'Reportar obstáculo', voltarPara: '/obstaculos', secao: 'obstaculos' },
+  { padrao: '/obstaculo/:id', titulo: 'Obstáculo', voltarPara: '/obstaculos', secao: 'obstaculos' },
   { padrao: '/perfil', titulo: 'Perfil', secao: 'perfil' },
-  { padrao: '/acessibilidade', titulo: 'Acessibilidade', voltarPara: '/perfil', secao: 'perfil' },
+  // Acessibilidade não pertence a uma seção: abre pelo botão do cabeçalho, em qualquer tela
+  { padrao: '/acessibilidade', titulo: 'Acessibilidade', voltarPara: '/' },
   { padrao: '/admin', titulo: 'Administração', voltarPara: '/perfil', secao: 'perfil' },
 ]
 

@@ -6,7 +6,6 @@ import { usePerfilEscolhido } from '@/contexts/perfil/usePerfilEscolhido'
 import { Alerta } from '@/components/ui/Alerta'
 import { Button, LinkBotao } from '@/components/ui/Button'
 import { Carregando } from '@/components/ui/Carregando'
-import { Divisor } from '@/components/ui/Divisor'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { ErrorState } from '@/components/ui/ErrorState'
 import { TituloPagina } from '@/components/ui/TituloPagina'
@@ -16,7 +15,7 @@ import { useOrigem } from '@/features/mapa/origem'
 import type { TipoValidacao } from '@/lib/database.types'
 import { buscarObstaculo, validar } from './api'
 import { rotuloCategoria } from './categorias'
-import { FotoObstaculo, SeloStatus } from './componentes'
+import { FotoObstaculo, StatusObstaculo } from './componentes'
 import { ruaDoObstaculo } from './local'
 import { linkRotaAfetada } from './rotaAfetada'
 import {
@@ -25,7 +24,6 @@ import {
   situacaoDoUsuario,
   tempoDesde,
   TEXTO_SITUACAO,
-  textoContador,
   type Obstaculo,
 } from './textos'
 import { useAgora } from './useAgora'
@@ -99,10 +97,7 @@ export default function ObstaculoPage() {
   }
 
   return (
-    <div className="flex flex-col gap-5 px-4 pt-5 pb-8">
-      <Divisor variante="ornamento" />
-      {conteudo}
-    </div>
+    <div className="flex flex-col gap-5 px-4 pt-6 pb-10">{conteudo}</div>
   )
 }
 
@@ -116,6 +111,7 @@ function Detalhe({ obstaculo: o }: { obstaculo: Obstaculo }) {
   const agora = useAgora()
 
   const [enviando, setEnviando] = useState<TipoValidacao | null>(null)
+  const situacaoRef = useRef<HTMLHeadingElement>(null)
   const [erro, setErro] = useState<string | null>(null)
 
   // "Obstáculo confirmado!" aparece quando o status muda enquanto a pessoa está nesta tela
@@ -148,6 +144,8 @@ function Detalhe({ obstaculo: o }: { obstaculo: Obstaculo }) {
     const atualizado = await buscarObstaculo(o.id)
     if (atualizado.ok && atualizado.dados) aplicar(atualizado.dados)
     setEnviando(null)
+    // O resultado aparece na Situação: o foco vai para lá (o leitor de tela lê o novo status)
+    situacaoRef.current?.focus()
     void recarregarPerfil()
     avisar({
       tipo: 'sucesso',
@@ -168,7 +166,7 @@ function Detalhe({ obstaculo: o }: { obstaculo: Obstaculo }) {
       <div className="flex flex-col gap-2">
         <TituloPagina>{categoria}</TituloPagina>
         <p className="flex items-start gap-2 text-corpo font-bold">
-          <MapPin aria-hidden="true" className="mt-1 size-5 shrink-0 text-primaria" />
+          <MapPin aria-hidden="true" className="mt-1 size-5 shrink-0 text-primaria-texto" />
           <span>Obstáculo {ondeFica}</span>
         </p>
         <p className="flex items-start gap-2 text-texto-suave">
@@ -186,35 +184,6 @@ function Detalhe({ obstaculo: o }: { obstaculo: Obstaculo }) {
       )}
       {o.semente && <p className="text-texto-suave">Dados de demonstração.</p>}
 
-      {/* Status: muda em tempo real e é anunciado sem interromper */}
-      <section aria-labelledby="titulo-status" className="flex flex-col gap-3 rounded-grande borda border-borda bg-superficie p-4 shadow-cartao">
-        <h2 id="titulo-status" className="text-secao font-bold">
-          Situação
-        </h2>
-        <div aria-live="polite" className="flex flex-col gap-3">
-          <p className="flex flex-wrap items-center gap-2">
-            <SeloStatus status={o.status} />
-            <span className="font-bold">{textoContador(o)}</span>
-          </p>
-          <p>{explicacaoStatus(o)}</p>
-          {o.remocoes > 0 && o.status !== 'removido' && (
-            <p className="text-texto-suave">
-              {o.remocoes === 1 ? '1 pessoa avisou' : `${o.remocoes} pessoas avisaram`} que ele não está mais lá.
-            </p>
-          )}
-          {viuConfirmar && o.status === 'confirmado' && (
-            <Alerta tipo="sucesso" titulo="Obstáculo confirmado!">
-              As rotas de cadeirantes e pessoas cegas agora desviam deste trecho.
-            </Alerta>
-          )}
-        </div>
-        {o.status === 'confirmado' && (
-          <LinkBotao to={linkRota} variante={viuConfirmar ? 'primaria' : 'secundaria'} larguraTotal icone={Route}>
-            Ver rota atualizada
-          </LinkBotao>
-        )}
-      </section>
-
       {o.status !== 'removido' && (
         <section aria-labelledby="titulo-validar" className="flex flex-col gap-3">
           <h2 id="titulo-validar" className="text-secao font-bold">
@@ -223,7 +192,7 @@ function Detalhe({ obstaculo: o }: { obstaculo: Obstaculo }) {
           {motivo ? (
             <p id="motivo-validar" className="flex items-start gap-2 font-bold">
               {situacao === 'dono' ? (
-                <UserRound aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-primaria" />
+                <UserRound aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-primaria-texto" />
               ) : (
                 <CircleCheck aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-sucesso" />
               )}
@@ -251,7 +220,8 @@ function Detalhe({ obstaculo: o }: { obstaculo: Obstaculo }) {
               onClick={() => aoValidar('confirma')}
               variante={viuConfirmar ? 'secundaria' : 'primaria'}
             >
-              Confirmar: ainda está lá (+5 pontos)
+              Sim, ainda está lá
+              <span className="block text-rotulo font-normal">+5 pontos</span>
             </Button>
             <Button
               larguraTotal
@@ -267,6 +237,32 @@ function Detalhe({ obstaculo: o }: { obstaculo: Obstaculo }) {
           </div>
         </section>
       )}
+
+      {/* Status: muda em tempo real e é anunciado sem interromper */}
+      <section aria-labelledby="titulo-status" className="flex flex-col gap-3 rounded-grande borda border-borda bg-superficie p-4">
+        <h2 id="titulo-status" ref={situacaoRef} tabIndex={-1} className="text-secao font-bold">
+          Situação
+        </h2>
+        <div aria-live="polite" className="flex flex-col gap-3">
+          <StatusObstaculo obstaculo={o} />
+          <p>{explicacaoStatus(o)}</p>
+          {o.remocoes > 0 && o.status !== 'removido' && (
+            <p className="text-texto-suave">
+              {o.remocoes === 1 ? '1 pessoa avisou' : `${o.remocoes} pessoas avisaram`} que ele não está mais lá.
+            </p>
+          )}
+          {viuConfirmar && o.status === 'confirmado' && (
+            <Alerta tipo="sucesso" titulo="Obstáculo confirmado!">
+              As rotas de cadeirantes e pessoas cegas agora desviam deste trecho.
+            </Alerta>
+          )}
+        </div>
+        {o.status === 'confirmado' && (
+          <LinkBotao to={linkRota} variante={viuConfirmar ? 'primaria' : 'secundaria'} larguraTotal icone={Route}>
+            Ver rota atualizada
+          </LinkBotao>
+        )}
+      </section>
 
       <LinkBotao to={`/mapa?obstaculo=${o.id}`} variante="fantasma" icone={MapPinned}>
         Ver no mapa

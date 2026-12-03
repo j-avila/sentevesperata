@@ -4,7 +4,6 @@ import { useEvento } from '@/contexts/evento/useEvento'
 import { Alerta } from '@/components/ui/Alerta'
 import { Button } from '@/components/ui/Button'
 import { Carregando } from '@/components/ui/Carregando'
-import { Divisor } from '@/components/ui/Divisor'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { ErrorState } from '@/components/ui/ErrorState'
 import { TituloPagina } from '@/components/ui/TituloPagina'
@@ -24,8 +23,8 @@ function AvisoRevezamento({ nome }: { nome: string | null }) {
     <div role="status" aria-live="polite" aria-atomic="true">
       {nome && (
         // Tokens que o cartão noite (tela cheia) e o alto contraste redefinem: legível nos três
-        <p className="flex items-start gap-3 rounded-medio borda-controle border-primaria bg-primaria-suave p-3 font-bold text-texto">
-          <Repeat aria-hidden="true" className="mt-0.5 size-6 shrink-0 text-primaria" />
+        <p className="flex items-start gap-3 rounded-medio borda-controle border-primaria-texto bg-primaria-suave p-3 font-bold text-texto">
+          <Repeat aria-hidden="true" className="mt-0.5 size-6 shrink-0 text-primaria-texto" />
           <span>Revezamento: agora com {nome}</span>
         </p>
       )}
@@ -134,8 +133,7 @@ export default function LibrasPage() {
   }
 
   return (
-    <div className="flex flex-col gap-5 px-4 pt-5 pb-8">
-      <Divisor variante="ornamento" />
+    <div className="flex flex-col gap-5 px-4 pt-6 pb-10">
       <TituloPagina>Libras ao vivo</TituloPagina>
       {conteudo}
       {status === 'pronto' && evento.interpretes.length > 0 && (

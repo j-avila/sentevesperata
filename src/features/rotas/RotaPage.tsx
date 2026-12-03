@@ -6,7 +6,6 @@ import { usePerfilEscolhido } from '@/contexts/perfil/usePerfilEscolhido'
 import { Alerta } from '@/components/ui/Alerta'
 import { BottomSheet } from '@/components/ui/BottomSheet'
 import { Button, LinkBotao } from '@/components/ui/Button'
-import { Divisor } from '@/components/ui/Divisor'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { SegmentedControl } from '@/components/ui/SegmentedControl'
 import { TituloPagina } from '@/components/ui/TituloPagina'
@@ -53,12 +52,12 @@ function ChipPerfilRota({ perfil, aoTrocar }: { perfil: PerfilUsuario; aoTrocar:
       onClick={aoTrocar}
       className="transicao inline-flex min-h-alvo items-center gap-2 self-start rounded-grande borda-controle border-borda-controle bg-superficie px-3 py-1.5 text-left hover:bg-afundada"
     >
-      <Icone aria-hidden="true" className="size-5 shrink-0 text-primaria" />
+      <Icone aria-hidden="true" className="size-5 shrink-0 text-primaria-texto" />
       <span>
         Rota para: <strong>{ROTULO_PERFIL[perfil]}</strong>
         <span aria-hidden="true"> · </span>
         <span className="sr-only">. </span>
-        <span className="font-bold whitespace-nowrap text-primaria underline decoration-2 underline-offset-4">
+        <span className="font-bold whitespace-nowrap text-primaria-texto underline decoration-2 underline-offset-4">
           Trocar<span className="sr-only"> o perfil desta rota</span>
         </span>
       </span>
@@ -299,7 +298,7 @@ function RotaAte({ destino, perfilInicial }: { destino: PontoMapa; perfilInicial
   return (
     <>
       <p className="flex items-start gap-2">
-        <Flag aria-hidden="true" className="mt-1 size-5 shrink-0 text-primaria" />
+        <Flag aria-hidden="true" className="mt-1 size-5 shrink-0 text-primaria-texto" />
         <span>
           Até: <strong>{destino.nome}</strong>
         </span>
@@ -397,8 +396,7 @@ export default function RotaPage() {
   const perfilInicial = PERFIS.find((p) => p === perfilParam) ?? null
 
   return (
-    <div className="flex flex-col gap-5 px-4 pt-5 pb-8 text-corpo">
-      <Divisor variante="ornamento" />
+    <div className="flex flex-col gap-5 px-4 pt-6 pb-10 text-corpo">
       <TituloPagina>Rota acessível</TituloPagina>
       {destino ? (
         <RotaAte key={`${destino.id}-${perfilInicial ?? ''}`} destino={destino} perfilInicial={perfilInicial} />

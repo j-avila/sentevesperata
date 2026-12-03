@@ -15,7 +15,7 @@ export function Carregando({ texto = 'Carregando…', telaCheia = false }: Carre
         telaCheia ? 'min-altura-tela bg-fundo' : 'min-h-48'
       }`}
     >
-      <LoaderCircle aria-hidden="true" className="size-10 animate-spin text-primaria pouco-movimento:animate-none" />
+      <LoaderCircle aria-hidden="true" className="size-10 animate-spin text-primaria-texto pouco-movimento:animate-none" />
       <p className="font-bold">{texto}</p>
     </div>
   )

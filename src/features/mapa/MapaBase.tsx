@@ -30,13 +30,22 @@ interface MapaBaseProps {
   className?: string
   centro?: Coordenada
   zoom?: number
+  /** Canto dos botões de zoom. Embaixo, eles ficam logo acima dos créditos do OpenStreetMap */
+  posicaoZoom?: 'topright' | 'bottomright'
 }
 
 /**
  * Mapa do centro histórico de Diamantina: tiles do OpenStreetMap com atribuição, zoom 15 a 19
  * e limites travados. Botões de zoom de 48 px com nomes em português.
  */
-export function MapaBase({ rotulo, children, className = '', centro = CENTRO_MAPA, zoom = 17 }: MapaBaseProps) {
+export function MapaBase({
+  rotulo,
+  children,
+  className = '',
+  centro = CENTRO_MAPA,
+  zoom = 17,
+  posicaoZoom = 'topright',
+}: MapaBaseProps) {
   return (
     <MapContainer
       center={centro}
@@ -54,8 +63,9 @@ export function MapaBase({ rotulo, children, className = '', centro = CENTRO_MAP
         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">colaboradores do OpenStreetMap</a>'
         maxZoom={19}
       />
-      <ZoomControl position="topright" zoomInTitle="Aproximar" zoomOutTitle="Afastar" />
+      {/* Créditos antes do zoom: no mesmo canto de baixo, o Leaflet empilha o último acima */}
       <AttributionControl position="bottomright" prefix={false} />
+      <ZoomControl position={posicaoZoom} zoomInTitle="Aproximar" zoomOutTitle="Afastar" />
       <NomeAcessivel rotulo={rotulo} />
       {children}
     </MapContainer>

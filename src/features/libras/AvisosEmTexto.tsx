@@ -66,7 +66,7 @@ export function AvisosEmTexto({ titulo }: AvisosEmTextoProps) {
         return (
           <Card key={aviso.id} como="article" className="flex flex-col gap-2">
             <h3 className="flex items-start gap-2 text-subtitulo font-bold">
-              <Icone aria-hidden="true" className="mt-0.5 size-6 shrink-0 text-primaria" />
+              <Icone aria-hidden="true" className="mt-0.5 size-6 shrink-0 text-primaria-texto" />
               <span>{aviso.titulo}</span>
             </h3>
             <p>{aviso.texto}</p>
@@ -83,7 +83,7 @@ export function AvisosEmTexto({ titulo }: AvisosEmTextoProps) {
 
       <Card como="article" className="flex flex-col gap-2">
         <h3 className="flex items-start gap-2 text-subtitulo font-bold">
-          <CalendarDays aria-hidden="true" className="mt-0.5 size-6 shrink-0 text-primaria" />
+          <CalendarDays aria-hidden="true" className="mt-0.5 size-6 shrink-0 text-primaria-texto" />
           <span>Programação</span>
         </h3>
         <ol className="flex flex-col">

@@ -14,7 +14,6 @@ import {
   Star,
   Trash2,
   TriangleAlert,
-  AudioWaveform,
   House,
   UserRound,
   Accessibility,
@@ -39,6 +38,7 @@ import { Divisor } from '@/components/ui/Divisor'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { ErrorState } from '@/components/ui/ErrorState'
 import { Etapa } from '@/components/ui/Etapa'
+import { BotaoAcessibilidade } from '@/components/ui/BotaoAcessibilidade'
 import { Header } from '@/components/ui/Header'
 import { IconButton, IconLink } from '@/components/ui/IconButton'
 import { ImagemArco } from '@/components/ui/ImagemArco'
@@ -102,8 +102,7 @@ const MUSICAS = [
 const ITENS_NAV = [
   { para: '/', rotulo: 'Início', icone: House },
   { para: '/mapa', rotulo: 'Mapa', icone: IconeMapa },
-  { para: '/libras', rotulo: 'Libras', icone: Hand },
-  { para: '/sentir', rotulo: 'Sentir', icone: AudioWaveform },
+  { para: '/obstaculos', rotulo: 'Obstáculos', icone: TriangleAlert, contador: 3, descricaoContador: '3 precisam de confirmação' },
   { para: '/perfil', rotulo: 'Perfil', icone: UserRound },
 ]
 
@@ -259,20 +258,20 @@ export default function UiPage() {
           </ul>
           <Card variante="noite" className="flex flex-col gap-1">
             <p className="font-bold">Cartão noite (#1F1E1A)</p>
-            <p className="text-texto-suave">Texto #F3EDE0. Primária vira #6CB4E6 aqui dentro.</p>
+            <p className="text-texto-suave">Texto #F3EDE0. Primária vira #E8988D aqui dentro.</p>
           </Card>
         </Secao>
 
-        <Secao id="tipografia" titulo="Tipografia" descricao="Luxurious Roman só no h1 de tela (36 px) e em números decorativos. O resto em Atkinson Hyperlegible.">
+        <Secao id="tipografia" titulo="Tipografia" descricao="Luxurious Roman só no h1 de tela (40 px) e em números decorativos. O resto em Space Mono.">
           <div className="flex flex-col gap-3">
             <p className="font-classica text-titulo [font-synthesis:none]">Título de tela (h1)</p>
-            <p className="text-secao font-bold">Seção (h2) — 24 px</p>
-            <p className="text-subtitulo font-bold">Subtítulo (h3) — 20 px</p>
+            <p className="text-secao font-bold">Seção (h2) — 20 px</p>
+            <p className="text-subtitulo font-bold">Subtítulo (h3) — 18 px</p>
             <p className="text-corpo">Corpo grande — 18 px, usado na Programação e na Rota.</p>
-            <p>Texto base — 16 px. Atkinson Hyperlegible diferencia I, l, 1 e 0, O.</p>
+            <p>Texto base — 16 px. Space Mono diferencia I, l, 1 e 0, O.</p>
             <p className="text-texto-suave">Texto suave — nunca mais claro que #4F473A.</p>
             <p className="text-rotulo font-bold">Rótulo — 14 px, sempre em negrito e curto</p>
-            <p aria-hidden="true" className="font-classica text-numero text-primaria [font-synthesis:none]">
+            <p aria-hidden="true" className="font-classica text-numero text-primaria-texto [font-synthesis:none]">
               01 02 03
             </p>
           </div>
@@ -426,7 +425,7 @@ export default function UiPage() {
         <Secao id="imagens" titulo="Moldura e arco" descricao="Moldura clássica para o player de Libras e imagens de destaque; arco para imagens.">
           <Moldura legenda="Intérprete Ana · dados de demonstração">
             <div className="tema-noite flex aspect-video flex-col items-center justify-center gap-2 p-4 text-center">
-              <Hand aria-hidden="true" className="size-10 text-primaria" />
+              <Hand aria-hidden="true" className="size-10 text-primaria-texto" />
               <p className="font-bold">Player de Libras</p>
             </div>
           </Moldura>
@@ -640,16 +639,12 @@ export default function UiPage() {
           </BottomSheet>
         </Secao>
 
-        <Secao id="navegacao" titulo="Navegação" descricao="Cabeçalho com filete dourado e barra inferior com ícone + texto.">
+        <Secao id="navegacao" titulo="Navegação" descricao="Cabeçalho com Voltar ou logo e o botão Acessibilidade escrito; barra inferior com 4 itens, ícone + texto.">
           <div className="overflow-hidden rounded-grande borda border-borda">
-            <Header
-              titulo="Programação"
-              aoVoltar={() => undefined}
-              acoes={<IconButton icone={Accessibility} rotulo="Opções de acessibilidade (exemplo)" />}
-            />
+            <Header aoVoltar={() => undefined} acoes={<BotaoAcessibilidade />} />
           </div>
           <div className="overflow-hidden rounded-grande borda border-borda">
-            <Header titulo="Início" mostrarLogo acoes={<Badge variante="destaque" icone={Star}>120</Badge>} />
+            <Header acoes={<BotaoAcessibilidade />} />
           </div>
           <div className="overflow-hidden rounded-grande borda border-borda">
             <BottomNav itens={ITENS_NAV} ativo="/mapa" rotulo="Exemplo de barra inferior" />

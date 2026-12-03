@@ -19,12 +19,15 @@
   --marca-tinta-suave: #4f473a;
   --marca-noite: #1f1e1a;
   --marca-texto-noite: #f3ede0;
-  --marca-azul: #0065a2; /* azul UFVJM */
-  --marca-azul-noite: #6cb4e6;
-  --marca-sobre-azul-noite: #0b1f2e;
-  --marca-verde: #a3d869; /* verde UFVJM: só fundo de selos e ondas */
-  --marca-sobre-verde: #16300a;
-  --marca-verde-escuro: #39731c; /* ajustado de #3D7A1E para passar 4,5:1 na superfície afundada */
+  --marca-noite-topo: #241c1a; /* topo do degradê do cartão noite (terracota bem escuro) */
+  --marca-terracota: #b15047; /* cor principal: preenchimentos (texto branco 5,11:1) */
+  --marca-terracota-texto: #9c4239; /* terracota para texto, ícone e borda sobre o creme (>= 5,1:1) */
+  --marca-terracota-clara: #f6e4e0; /* fundo suave (texto #9C4239 em cima: 5,26:1) */
+  --marca-terracota-noite: #e8988d; /* terracota sobre a noite (7,39:1) */
+  --marca-sobre-terracota-noite: #2b0f0b;
+  --marca-ouro: #8c6a2e; /* dourado: fundo de selos e ondas (texto branco 4,98:1) */
+  --marca-ouro-texto: #755826; /* dourado em texto/ícone sobre o creme (>= 5,2:1) */
+  --marca-ouro-noite: #c9a25c; /* dourado em texto sobre a noite (7:1) */
   --marca-dourado: #b8955a; /* só decorativo: molduras, linhas, ornamentos */
 
   /* ───────── Cores semânticas ───────── */
@@ -38,18 +41,21 @@
   --cor-divisor: var(--marca-linha-papel);
   --cor-ornamento: var(--marca-dourado);
 
-  --cor-primaria: var(--marca-azul);
-  --cor-primaria-hover: #00578c;
-  --cor-primaria-pressionada: #004670;
-  --cor-primaria-suave: #dceaf3; /* fundo de hover em botões claros */
+  /* Terracota: --cor-primaria só em PREENCHIMENTOS (botão, pílula ativa, trilho ligado).
+     Texto, ícone e borda fina sobre o creme usam --cor-primaria-texto (text-primaria-texto). */
+  --cor-primaria: var(--marca-terracota);
+  --cor-primaria-texto: var(--marca-terracota-texto);
+  --cor-primaria-hover: #9a463e;
+  --cor-primaria-pressionada: #843b34;
+  --cor-primaria-suave: var(--marca-terracota-clara); /* fundo de hover, ícones em arco, botão Acessibilidade */
   --cor-sobre-primaria: #ffffff;
 
-  --cor-destaque: var(--marca-verde); /* fundo de selos ("Tocando agora", pontos) */
-  --cor-sobre-destaque: var(--marca-sobre-verde);
-  --cor-destaque-texto: var(--marca-verde-escuro); /* verde em texto/ícone sobre claro */
+  --cor-destaque: var(--marca-ouro); /* fundo de selos ("Tocando agora", pontos) */
+  --cor-sobre-destaque: #ffffff;
+  --cor-destaque-texto: var(--marca-ouro-texto); /* dourado em texto/ícone sobre claro */
 
-  --cor-sucesso: #2e6b22;
-  --cor-sucesso-fundo: #e1edd3;
+  --cor-sucesso: var(--marca-ouro-texto);
+  --cor-sucesso-fundo: #f3eadb;
   --cor-aviso: #8a5200;
   --cor-aviso-fundo: #f7e6c4;
   --cor-perigo: #a3301c;
@@ -57,7 +63,7 @@
   --cor-info: #005a8f;
   --cor-info-fundo: #dceaf3;
 
-  --cor-foco: var(--marca-azul);
+  --cor-foco: var(--marca-terracota-texto);
   --cor-desabilitado: #e4dccb;
   --cor-sobre-desabilitado: #6e6556;
   --cor-sobreposicao: rgb(31 27 20 / 0.55);
@@ -67,16 +73,18 @@
 
   /* ───────── Tipografia ───────── */
   --fonte-classica: 'Luxurious Roman', Georgia, 'Times New Roman', serif; /* SÓ h1 >= 32 px e números decorativos */
-  --fonte-base: 'Atkinson Hyperlegible', system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;
+  /* Space Mono: monoespaçada de desenho aberto; também desenha o casario em ASCII */
+  --fonte-base: 'Space Mono', ui-monospace, Menlo, Consolas, 'Liberation Mono', monospace;
 
   --texto-rotulo: 0.875rem; /* 14 px: só rótulos curtos em negrito (pílulas, barra inferior) */
   --texto-base: 1rem; /* 16 px */
   --texto-corpo-grande: 1.125rem; /* 18 px: corpo da Programação e da Rota */
-  --texto-subtitulo: 1.25rem; /* h3 */
-  --texto-secao: 1.5rem; /* h2 */
-  /* h1 em Luxurious Roman: 36 px; com fonte grande cresce até caber na largura do
-     celular (12vw), mas nunca abaixo de 2rem (>= 32 px). "Administração" cabe a 150%. */
-  --texto-titulo-tela: min(2.25rem, max(2rem, 12vw));
+  --texto-subtitulo: 1.125rem; /* h3 (Space Mono é larga: 18 px já marca bem) */
+  --texto-secao: 1.25rem; /* h2 */
+  /* h1 em Luxurious Roman: 40 px; com fonte grande cresce até caber na largura do
+     celular (11vw), mas nunca abaixo de 1,75rem (>= 28 px). "Acessibilidade" cabe a 150% em 360 px. */
+  --texto-titulo-tela: min(2.5rem, max(1.75rem, 11vw));
+  --texto-titulo-compacto: min(2.125rem, max(1.625rem, 10vw)); /* telas com mapa */
   --texto-numero: 3.5rem; /* números decorativos "01" */
 
   --entrelinha-texto: 1.5;
@@ -107,7 +115,7 @@
   --raio-grande: 1rem; /* cartões, ingressos */
   --raio-total: 9999px;
 
-  --sombra-cartao: 0 1px 2px rgb(31 27 20 / 0.06);
+  --sombra-cartao: 0 0 #0000; /* redesenho: cartões planos, só a borda fina */
   --sombra-elevada: 0 2px 8px rgb(31 27 20 / 0.08);
   --sombra-flutuante: 0 12px 32px rgb(31 27 20 / 0.16);
 
@@ -130,7 +138,7 @@
 /*
  * Cartão de destaque escuro "noite" (no máximo 1 por tela).
  * Redefine os tokens localmente: qualquer componente dentro dele se adapta sozinho.
- * A primária vira o azul claro (#6CB4E6), porque o azul UFVJM tem só 2,69:1 sobre a noite.
+ * A primária vira a terracota clara (#E8988D, 7,39:1), porque #B15047 tem só 3,2:1 sobre a noite.
  */
 .tema-noite {
   color-scheme: dark;
@@ -142,16 +150,18 @@
   --cor-borda: #3a372f;
   --cor-borda-controle: #8a8373;
   --cor-divisor: #3a372f;
-  --cor-primaria: var(--marca-azul-noite);
-  --cor-primaria-hover: #8cc5ec;
-  --cor-primaria-pressionada: #a9d3f0;
-  --cor-primaria-suave: #2b2924;
-  --cor-sobre-primaria: var(--marca-sobre-azul-noite);
-  --cor-destaque-texto: var(--marca-verde);
-  --cor-foco: var(--marca-azul-noite);
+  --cor-primaria: var(--marca-terracota-noite);
+  --cor-primaria-texto: var(--marca-terracota-noite);
+  --cor-primaria-hover: #eba399;
+  --cor-primaria-pressionada: #f0b5ac;
+  --cor-primaria-suave: #3a2622;
+  --cor-sobre-primaria: var(--marca-sobre-terracota-noite);
+  --cor-destaque-texto: var(--marca-ouro-noite);
+  --cor-foco: var(--marca-terracota-noite);
   --cor-esqueleto: #2b2924;
   --cor-esqueleto-brilho: #36332c;
   background-color: var(--cor-superficie);
+  background-image: linear-gradient(180deg, var(--marca-noite-topo), var(--marca-noite) 70%);
   color: var(--cor-texto);
 }
 
@@ -173,16 +183,17 @@
   --cor-ornamento: #ffffff;
 
   --cor-primaria: #ffd60a;
+  --cor-primaria-texto: #ffd60a;
   --cor-primaria-hover: #ffe45c;
   --cor-primaria-pressionada: #ffeb85;
   --cor-primaria-suave: #262200;
   --cor-sobre-primaria: #000000;
 
-  --cor-destaque: #b8f27a;
+  --cor-destaque: #e6c27a;
   --cor-sobre-destaque: #000000;
-  --cor-destaque-texto: #b8f27a;
+  --cor-destaque-texto: #e6c27a;
 
-  --cor-sucesso: #5cff8f;
+  --cor-sucesso: #e6c27a;
   --cor-sucesso-fundo: #000000;
   --cor-aviso: #ffb020;
   --cor-aviso-fundo: #000000;
@@ -206,6 +217,7 @@
   --sombra-elevada: 0 0 #0000;
   --sombra-flutuante: 0 0 #0000;
   --opacidade-ornamento: 0;
+  background-image: none;
 }
 
 /* Menos movimento: pela opção do app ou pelo sistema */
@@ -247,6 +259,7 @@
   --color-divisor: var(--cor-divisor);
   --color-ornamento: var(--cor-ornamento);
   --color-primaria: var(--cor-primaria);
+  --color-primaria-texto: var(--cor-primaria-texto);
   --color-primaria-hover: var(--cor-primaria-hover);
   --color-primaria-pressionada: var(--cor-primaria-pressionada);
   --color-primaria-suave: var(--cor-primaria-suave);
@@ -282,7 +295,9 @@
   --text-secao: var(--texto-secao);
   --text-secao--line-height: var(--entrelinha-titulo);
   --text-titulo: var(--texto-titulo-tela);
-  --text-titulo--line-height: 1.15;
+  --text-titulo--line-height: 1.1;
+  --text-titulo-compacto: var(--texto-titulo-compacto);
+  --text-titulo-compacto--line-height: 1.1;
   --text-numero: var(--texto-numero);
   --text-numero--line-height: 1;
 

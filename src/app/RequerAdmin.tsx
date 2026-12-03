@@ -4,7 +4,6 @@ import { House, LogIn, ShieldAlert } from 'lucide-react'
 import { useAuth } from '@/contexts/auth/useAuth'
 import { LinkBotao } from '@/components/ui/Button'
 import { Carregando } from '@/components/ui/Carregando'
-import { Divisor } from '@/components/ui/Divisor'
 import { TituloPagina } from '@/components/ui/TituloPagina'
 import { lembrarOrigem } from '@/features/auth/destino'
 
@@ -17,8 +16,7 @@ export function RequerAdmin({ children }: { children: ReactNode }) {
   if (isAdmin) return children
 
   return (
-    <div className="flex flex-col items-start gap-5 px-4 pt-5 pb-8">
-      <Divisor variante="ornamento" className="w-full" />
+    <div className="flex flex-col items-start gap-5 px-4 pt-6 pb-10">
       <ShieldAlert aria-hidden="true" className="size-10 text-aviso" />
       <TituloPagina>Acesso restrito</TituloPagina>
       {sessao ? (

@@ -32,11 +32,15 @@ renderizar "$tmp/icone-sangrado.svg" 512 "$pub/maskable-512x512.png"
 renderizar "$tmp/icone-sangrado.svg" 180 "$pub/apple-touch-icon-180x180.png"
 cp "$ref/icone.svg" "$pub/favicon.svg"
 
-# Logos. O "branco" vem com um retângulo branco de fundo: tiramos para ficar
-# transparente sobre o papel creme (#F5EFE3).
+# Logos do cabeçalho: só o desenho com o texto, sem o quadrado do ícone e sem fundo.
+# "claro" (barras e "Sente" em terracota, "Vesperata" em tinta) no tema normal;
+# "escuro" (barras e letras claras) no alto contraste. O viewBox é recortado rente ao
+# desenho (a arte original tem 1266 x 300 com margem) para o logo caber ao lado do
+# botão Acessibilidade em celulares de 360 px.
 mkdir -p "$pub/imagens"
-sed '/<rect width="1150" height="300" fill="#FFFFFF"\/>/d' "$ref/logo-horizontal-branco.svg" > "$pub/imagens/logo-horizontal-branco.svg"
-cp "$ref/logo-horizontal-escuro.svg" "$pub/imagens/logo-horizontal-escuro.svg"
-cp "$ref/logo-horizontal-azul.svg" "$pub/imagens/logo-horizontal-azul.svg"
+rm -f "$pub"/imagens/logo-horizontal-*.svg
+for v in claro escuro; do
+  sed 's/viewBox="0 0 1266 300"/viewBox="28 39 1195 223"/' "$ref/logo-horizontal-$v.svg" > "$pub/imagens/logo-horizontal-$v.svg"
+done
 
 echo "Ícones e logos gerados em $pub/"

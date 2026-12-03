@@ -1,42 +1,37 @@
 import type { ReactNode } from 'react'
 import { ArrowLeft } from 'lucide-react'
 import { IconButton } from './IconButton'
-import { Divisor } from './Divisor'
 import { Logo } from './Logo'
 
 interface HeaderProps {
-  /** Nome da tela atual (o <h1> fica no conteúdo; aqui é só referência visual) */
-  titulo: string
-  /** Mostra o logo no lugar do título (tela Início) */
-  mostrarLogo?: boolean
-  /** Sem esta função não há botão Voltar (telas principais da barra inferior) */
+  /** Sem esta função não há botão Voltar: tela principal da barra inferior (mostra o logo) */
   aoVoltar?: () => void
-  /** À direita: selo de pontos e botão de acessibilidade */
+  /** Esconde o logo (ex.: Boas-vindas, onde o logo grande já está no conteúdo) */
+  semLogo?: boolean
+  /** À direita: o botão Acessibilidade */
   acoes?: ReactNode
 }
 
-/** Cabeçalho fixo cor de papel com filete duplo dourado embaixo. */
-export function Header({ titulo, mostrarLogo = false, aoVoltar, acoes }: HeaderProps) {
+/**
+ * Cabeçalho fixo e enxuto: à esquerda o Voltar (subtelas) ou o logo (telas principais);
+ * à direita só o botão Acessibilidade, escrito por extenso. O nome da tela fica no <h1>.
+ */
+export function Header({ aoVoltar, semLogo = false, acoes }: HeaderProps) {
   return (
-    <header className="relative z-10 shrink-0 bg-fundo pt-[env(safe-area-inset-top)]">
-      <div className="flex min-h-16 items-center gap-1 px-2">
+    <header className="relative z-10 shrink-0 borda-base border-borda bg-fundo pt-[env(safe-area-inset-top)]">
+      <div className="flex min-h-16 items-center justify-between gap-2 px-[min(0.75rem,12px)] py-2">
         {aoVoltar ? (
-          <IconButton icone={ArrowLeft} rotulo="Voltar" onClick={aoVoltar} />
+          <IconButton icone={ArrowLeft} rotulo="Voltar" onClick={aoVoltar} className="-ml-1" />
+        ) : semLogo ? (
+          <span aria-hidden="true" />
         ) : (
-          <span aria-hidden="true" className="w-2 shrink-0" />
+          // O logo encolhe (sem distorcer) para o botão Acessibilidade sempre caber ao lado
+          <span className="flex min-w-0 flex-1 items-center">
+            <Logo className="block w-full max-w-[9.5rem] min-w-0" />
+          </span>
         )}
-
-        {mostrarLogo ? (
-          <div className="flex min-w-0 flex-1 items-center py-2">
-            <Logo className="w-auto max-w-full max-h-11" />
-          </div>
-        ) : (
-          <p className="min-w-0 flex-1 py-2 text-corpo leading-tight font-bold hyphens-auto">{titulo}</p>
-        )}
-
-        {acoes && <div className="flex shrink-0 items-center gap-1">{acoes}</div>}
+        {acoes && <div className="flex shrink-0 items-center gap-2">{acoes}</div>}
       </div>
-      <Divisor variante="dupla" className="mx-4" />
     </header>
   )
 }

@@ -15,7 +15,7 @@ interface CardAcaoProps {
   acao?: string
   nivelTitulo?: 'h2' | 'h3'
   /**
-   * "destaque": maior, com borda azul (as 2 ações principais da Início).
+   * "destaque": maior, com borda terracota.
    * "compacto": uma linha só, com seta à direita (ações secundárias).
    */
   tamanho?: TamanhoCardAcao
@@ -25,7 +25,7 @@ interface CardAcaoProps {
 
 // @container: o layout se adapta à largura do cartão medida em rem, ou seja, ao tamanho da fonte
 const CLASSES_LINK =
-  '@container group transicao flex h-full rounded-grande bg-superficie text-texto no-underline shadow-cartao hover:border-primaria hover:shadow-elevada active:bg-afundada'
+  '@container group transicao flex h-full rounded-grande bg-superficie text-texto no-underline shadow-cartao hover:border-primaria-texto hover:shadow-elevada active:bg-afundada'
 
 /**
  * Cartão grande e clicável da tela Início: ícone numa "janela" em arco, título,
@@ -54,7 +54,7 @@ export function CardAcao({
       <Link {...atributos} className={`${CLASSES_LINK} borda border-borda items-center gap-3 p-3`}>
         <span
           aria-hidden="true"
-          className="arco flex h-12 w-10 shrink-0 items-end justify-center borda border-ornamento bg-afundada pb-2 text-primaria @max-[17rem]:hidden"
+          className="arco flex h-12 w-10 shrink-0 items-end justify-center borda border-ornamento bg-afundada pb-2 text-primaria-texto @max-[17rem]:hidden"
         >
           <Icone className="size-5" />
         </span>
@@ -66,7 +66,7 @@ export function CardAcao({
             {descricao}
           </span>
         </span>
-        <ArrowRight aria-hidden="true" className="transicao size-6 shrink-0 text-primaria group-hover:translate-x-1" />
+        <ArrowRight aria-hidden="true" className="transicao size-6 shrink-0 text-primaria-texto group-hover:translate-x-1" />
       </Link>
     )
   }
@@ -76,13 +76,13 @@ export function CardAcao({
   return (
     <Link
       {...atributos}
-      className={`${CLASSES_LINK} flex-col gap-3 ${destaque ? 'borda-controle border-primaria p-5' : 'borda border-borda p-4'}`}
+      className={`${CLASSES_LINK} flex-col gap-3 ${destaque ? 'borda-controle border-primaria-texto p-5' : 'borda border-borda p-4'}`}
     >
       {/* Fonte grande (cartão estreito em rem): o ícone vai para cima do título */}
       <span className="flex flex-col gap-3 @min-[16rem]:flex-row @min-[16rem]:items-start @min-[16rem]:gap-4">
         <span
           aria-hidden="true"
-          className={`arco flex shrink-0 items-end justify-center borda border-ornamento bg-afundada text-primaria ${
+          className={`arco flex shrink-0 items-end justify-center borda border-ornamento bg-afundada text-primaria-texto ${
             destaque ? 'h-20 w-16 pb-4' : 'h-16 w-13 pb-3'
           }`}
         >

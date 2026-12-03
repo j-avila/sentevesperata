@@ -46,7 +46,7 @@ export const TIPOS_ALERTA: Record<TipoAlerta, ConfigTipo> = {
     rotulo: 'Encerramento',
     icone: Flag,
     faixa: 'bg-primaria text-sobre-primaria',
-    borda: 'border-primaria',
+    borda: 'border-primaria-texto',
     modelo: {
       titulo: 'Vesperata encerrada',
       mensagem: 'Obrigado pela presença! Siga a rota acessível do app para sair.',

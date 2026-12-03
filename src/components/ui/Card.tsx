@@ -5,11 +5,11 @@ export type VarianteCard = 'claro' | 'afundado' | 'noite'
 
 const VARIANTES: Record<VarianteCard, string> = {
   // Cor de papel com borda fina (padrão)
-  claro: 'borda border-borda bg-superficie text-texto shadow-cartao',
+  claro: 'borda border-borda bg-superficie text-texto',
   // Área rebaixada, para agrupar conteúdo sem chamar atenção
   afundado: 'bg-afundada text-texto alto-contraste:borda alto-contraste:border-borda',
   // Destaque escuro "noite": NO MÁXIMO UM POR TELA (ex.: "Vesperata hoje", player de Libras)
-  noite: 'tema-noite borda border-borda shadow-elevada',
+  noite: 'tema-noite borda border-borda',
 }
 
 interface CardProps extends HTMLAttributes<HTMLElement> {
@@ -33,7 +33,7 @@ export function Card({ variante = 'claro', como: Elemento = 'div', comEspaco = t
 /** Rodapé de cartão: linha fina + ação com seta ("Começar →"). Visual; o link é o cartão inteiro. */
 export function CardRodape({ children, className = '' }: { children: ReactNode; className?: string }) {
   return (
-    <span className={`mt-auto flex items-center justify-between gap-3 borda-topo border-borda pt-3 font-bold text-primaria ${className}`}>
+    <span className={`mt-auto flex items-center justify-between gap-3 borda-topo border-borda pt-3 font-bold text-primaria-texto ${className}`}>
       <span>{children}</span>
       <ArrowRight aria-hidden="true" className="transicao size-5 shrink-0 group-hover:translate-x-1" />
     </span>

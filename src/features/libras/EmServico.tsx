@@ -7,7 +7,7 @@ function Avatar({ nome }: { nome: string }) {
   return (
     <span
       aria-hidden="true"
-      className="flex size-14 shrink-0 items-center justify-center rounded-full borda-controle border-primaria bg-primaria-suave text-subtitulo font-bold text-primaria"
+      className="flex size-14 shrink-0 items-center justify-center rounded-full borda-controle border-primaria-texto bg-primaria-suave text-subtitulo font-bold text-primaria-texto"
     >
       {iniciais(nome)}
     </span>
@@ -53,7 +53,7 @@ export function EmServico({ interprete }: { interprete: Interprete }) {
           />
         </div>
         <p className="flex items-start gap-2 font-bold">
-          <Repeat aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-primaria" />
+          <Repeat aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-primaria-texto" />
           <span>
             {turnoEsgotado
               ? 'Revezamento a qualquer momento'

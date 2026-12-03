@@ -1,30 +1,44 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="SenteVesperata">
   <title>SenteVesperata</title>
-  <rect width="512" height="512" rx="112" fill="#0065A2"/>
-    <g fill="none" stroke="#A3D869" stroke-width="16" stroke-linecap="round">
-      <path d="M 173.1 210.1 A 100 100 0 0 0 173.1 321.9"/>
-      <path d="M 338.9 210.1 A 100 100 0 0 1 338.9 321.9"/>
-      <path d="M 143.3 190 A 136 136 0 0 0 143.3 342" opacity="0.65"/>
-      <path d="M 368.7 190 A 136 136 0 0 1 368.7 342" opacity="0.65"/>
-      <path d="M 113.4 169.8 A 172 172 0 0 0 113.4 362.2" opacity="0.35"/>
-      <path d="M 398.6 169.8 A 172 172 0 0 1 398.6 362.2" opacity="0.35"/>
-    </g>
-    <path d="M 214 332 V 226 A 42 42 0 0 1 298 226 V 332 Z" fill="#A3D869" fill-opacity="0.22" stroke="none"/>
-    <path d="M 214 332 V 226 A 42 42 0 0 1 298 226 V 332" fill="none" stroke="#FFFFFF" stroke-width="14" stroke-linejoin="round"/>
-    <g stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="0.9">
-      <line x1="256" y1="192" x2="256" y2="286"/>
-      <line x1="222" y1="226" x2="290" y2="226"/>
-    </g>
-    <g fill="#FFFFFF">
-      <rect x="190" y="286" width="132" height="12" rx="6"/>
-      <rect x="190" y="332" width="132" height="14" rx="7"/>
-      <rect x="207" y="298" width="6" height="34" rx="3"/>
-      <rect x="230" y="298" width="6" height="34" rx="3"/>
-      <rect x="253" y="298" width="6" height="34" rx="3"/>
-      <rect x="276" y="298" width="6" height="34" rx="3"/>
-      <rect x="299" y="298" width="6" height="34" rx="3"/>
-    </g>
-    <path d="M 392 108 Q 395 125 412 128 Q 395 131 392 148 Q 389 131 372 128 Q 389 125 392 108 Z" fill="#A3D869"/>
-    <circle cx="124" cy="132" r="5" fill="#FFFFFF" opacity="0.8"/>
-    <circle cx="420" cy="176" r="3.5" fill="#FFFFFF" opacity="0.6"/>
+  <rect width="512" height="512" rx="112" fill="#B15047"/>
+  <rect x="78.5" y="266" width="13" height="34" rx="6.5" fill="#FFFFFF"/>
+  <rect x="78.5" y="308" width="13" height="14.3" rx="6.5" fill="#F6E4E0" fill-opacity="0.55"/>
+  <rect x="97.5" y="248" width="13" height="52" rx="6.5" fill="#FFFFFF"/>
+  <rect x="97.5" y="308" width="13" height="21.8" rx="6.5" fill="#F6E4E0" fill-opacity="0.55"/>
+  <rect x="116.5" y="230" width="13" height="70" rx="6.5" fill="#FFFFFF"/>
+  <rect x="116.5" y="308" width="13" height="29.4" rx="6.5" fill="#F6E4E0" fill-opacity="0.55"/>
+  <rect x="135.5" y="248" width="13" height="52" rx="6.5" fill="#FFFFFF"/>
+  <rect x="135.5" y="308" width="13" height="21.8" rx="6.5" fill="#F6E4E0" fill-opacity="0.55"/>
+  <rect x="154.5" y="266" width="13" height="34" rx="6.5" fill="#FFFFFF"/>
+  <rect x="154.5" y="308" width="13" height="14.3" rx="6.5" fill="#F6E4E0" fill-opacity="0.55"/>
+  <rect x="173.5" y="240" width="13" height="60" rx="6.5" fill="#FFFFFF"/>
+  <rect x="173.5" y="308" width="13" height="25.2" rx="6.5" fill="#F6E4E0" fill-opacity="0.55"/>
+  <rect x="192.5" y="150" width="13" height="150" rx="6.5" fill="#FFFFFF"/>
+  <rect x="192.5" y="308" width="13" height="63.0" rx="6.5" fill="#F6E4E0" fill-opacity="0.55"/>
+  <rect x="211.5" y="128" width="13" height="172" rx="6.5" fill="#FFFFFF"/>
+  <rect x="211.5" y="308" width="13" height="72.2" rx="6.5" fill="#F6E4E0" fill-opacity="0.55"/>
+  <rect x="230.5" y="196" width="13" height="104" rx="6.5" fill="#FFFFFF"/>
+  <rect x="230.5" y="308" width="13" height="43.7" rx="6.5" fill="#F6E4E0" fill-opacity="0.55"/>
+  <rect x="249.5" y="178" width="13" height="122" rx="6.5" fill="#FFFFFF"/>
+  <rect x="249.5" y="308" width="13" height="51.2" rx="6.5" fill="#F6E4E0" fill-opacity="0.55"/>
+  <rect x="268.5" y="196" width="13" height="104" rx="6.5" fill="#FFFFFF"/>
+  <rect x="268.5" y="308" width="13" height="43.7" rx="6.5" fill="#F6E4E0" fill-opacity="0.55"/>
+  <rect x="287.5" y="128" width="13" height="172" rx="6.5" fill="#FFFFFF"/>
+  <rect x="287.5" y="308" width="13" height="72.2" rx="6.5" fill="#F6E4E0" fill-opacity="0.55"/>
+  <rect x="306.5" y="150" width="13" height="150" rx="6.5" fill="#FFFFFF"/>
+  <rect x="306.5" y="308" width="13" height="63.0" rx="6.5" fill="#F6E4E0" fill-opacity="0.55"/>
+  <rect x="325.5" y="240" width="13" height="60" rx="6.5" fill="#FFFFFF"/>
+  <rect x="325.5" y="308" width="13" height="25.2" rx="6.5" fill="#F6E4E0" fill-opacity="0.55"/>
+  <rect x="344.5" y="266" width="13" height="34" rx="6.5" fill="#FFFFFF"/>
+  <rect x="344.5" y="308" width="13" height="14.3" rx="6.5" fill="#F6E4E0" fill-opacity="0.55"/>
+  <rect x="363.5" y="248" width="13" height="52" rx="6.5" fill="#FFFFFF"/>
+  <rect x="363.5" y="308" width="13" height="21.8" rx="6.5" fill="#F6E4E0" fill-opacity="0.55"/>
+  <rect x="382.5" y="230" width="13" height="70" rx="6.5" fill="#FFFFFF"/>
+  <rect x="382.5" y="308" width="13" height="29.4" rx="6.5" fill="#F6E4E0" fill-opacity="0.55"/>
+  <rect x="401.5" y="248" width="13" height="52" rx="6.5" fill="#FFFFFF"/>
+  <rect x="401.5" y="308" width="13" height="21.8" rx="6.5" fill="#F6E4E0" fill-opacity="0.55"/>
+  <rect x="420.5" y="266" width="13" height="34" rx="6.5" fill="#FFFFFF"/>
+  <rect x="420.5" y="308" width="13" height="14.3" rx="6.5" fill="#F6E4E0" fill-opacity="0.55"/>
+  <g stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"><line x1="218.0" y1="116" x2="218.0" y2="94"/><line x1="210.0" y1="102" x2="226.0" y2="102"/></g>
+  <g stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"><line x1="294.0" y1="116" x2="294.0" y2="94"/><line x1="286.0" y1="102" x2="302.0" y2="102"/></g>
 </svg>

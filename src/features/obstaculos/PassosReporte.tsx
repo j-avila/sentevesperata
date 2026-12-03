@@ -112,7 +112,7 @@ export function PassoCategoria({ valor, aoMudar, erro, idTitulo }: PassoCategori
             <label
               key={categoria}
               className={`transicao relative flex min-h-24 cursor-pointer flex-col items-start gap-2 rounded-grande borda-controle p-3 has-[input:focus-visible]:outline-3 has-[input:focus-visible]:outline-offset-2 has-[input:focus-visible]:outline-foco ${
-                marcada ? 'border-primaria bg-primaria-suave' : 'border-borda-controle bg-superficie hover:bg-afundada'
+                marcada ? 'border-primaria-texto bg-primaria-suave' : 'border-borda-controle bg-superficie hover:bg-afundada'
               }`}
             >
               <input
@@ -124,7 +124,7 @@ export function PassoCategoria({ valor, aoMudar, erro, idTitulo }: PassoCategori
                 className="sr-only"
               />
               <span className="flex w-full items-start justify-between gap-2">
-                <Icone aria-hidden="true" className="size-8 shrink-0 text-primaria" />
+                <Icone aria-hidden="true" className="size-8 shrink-0 text-primaria-texto" />
                 {marcada && (
                   <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-primaria text-sobre-primaria">
                     <Check aria-hidden="true" className="size-5" strokeWidth={3} />
@@ -191,7 +191,7 @@ export function PassoLocal({ inicio, posicaoPessoa, origemSimulada, aoMover, pro
       </div>
 
       <p aria-live="polite" className="flex items-start gap-2 text-corpo">
-        <MapPin aria-hidden="true" className="mt-1 size-5 shrink-0 text-primaria" />
+        <MapPin aria-hidden="true" className="mt-1 size-5 shrink-0 text-primaria-texto" />
         <span>
           {proxima ? (
             <>

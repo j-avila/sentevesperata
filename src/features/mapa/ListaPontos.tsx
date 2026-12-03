@@ -41,13 +41,13 @@ export function ListaPontos({ distanciaAte, minutosAte, origemSimulada, aoVerNoM
                 </div>
                 <p>{ponto.descricao}</p>
                 <p className="flex items-start gap-2 font-bold">
-                  <Footprints aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-primaria" />
+                  <Footprints aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-primaria-texto" />
                   <span>
                     {textoDistancia(distanciaAte(ponto))} · cerca de {minutosAte(ponto)} min a pé
                   </span>
                 </p>
                 <div className="flex flex-wrap gap-2">
-                  <LinkBotao to={`/rota?destino=${ponto.id}`} variante="secundaria" icone={Route} className="flex-1">
+                  <LinkBotao to={`/rota?destino=${ponto.id}`} variante="secundaria" icone={Route} className="grow">
                     Traçar rota até aqui<span className="sr-only">: {ponto.nome}</span>
                   </LinkBotao>
                   <Button variante="fantasma" icone={MapPinned} onClick={() => aoVerNoMapa(ponto)}>

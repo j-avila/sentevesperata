@@ -92,7 +92,7 @@ export function Ranking({ conta }: { conta: Perfil }) {
               key={`${indice}-${linha.nome}`}
               aria-current={voce ? 'true' : undefined}
               className={`flex items-center gap-3 rounded-medio px-3 py-2 ${
-                voce ? 'borda-controle border-primaria bg-primaria-suave' : 'borda border-borda bg-superficie'
+                voce ? 'borda-controle border-primaria-texto bg-primaria-suave' : 'borda border-borda bg-superficie'
               }`}
             >
               <span className="w-8 shrink-0 text-center text-subtitulo font-bold">

@@ -4,7 +4,7 @@ import { CircleAlert, CircleCheck, Info, TriangleAlert, type LucideIcon } from '
 export type VarianteBadge = 'destaque' | 'sucesso' | 'aviso' | 'perigo' | 'info' | 'neutro'
 
 const ESTILO: Record<VarianteBadge, { classes: string; icone?: LucideIcon }> = {
-  // Verde UFVJM como FUNDO, texto verde-escuro (8,6:1): "Tocando agora", pontos
+  // Dourado #8C6A2E como FUNDO, texto branco (4,98:1): "Tocando agora", pontos
   destaque: { classes: 'border-destaque bg-destaque text-sobre-destaque' },
   sucesso: { classes: 'border-sucesso bg-sucesso-fundo text-sucesso', icone: CircleCheck },
   aviso: { classes: 'border-aviso bg-aviso-fundo text-aviso', icone: TriangleAlert },

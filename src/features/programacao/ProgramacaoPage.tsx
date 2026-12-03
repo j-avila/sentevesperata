@@ -1,11 +1,10 @@
-import type { ReactNode } from 'react'
+import { useEffect, useRef, type ReactNode } from 'react'
 import { AudioWaveform, CalendarDays, Check, SkipForward } from 'lucide-react'
 import { useEvento } from '@/contexts/evento/useEvento'
 import { formatarHorario, situacaoMusica, type Musica, type SituacaoMusica } from '@/contexts/evento/calculos'
 import { Badge } from '@/components/ui/Badge'
 import { LinkBotao } from '@/components/ui/Button'
 import { CardIngresso } from '@/components/ui/CardIngresso'
-import { Divisor } from '@/components/ui/Divisor'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { ErrorState } from '@/components/ui/ErrorState'
 import { Pilula } from '@/components/ui/Pilula'
@@ -65,6 +64,7 @@ const SELO: Record<SituacaoMusica, ReactNode> = {
 function ItemMusica({ musica, situacao }: { musica: Musica; situacao: SituacaoMusica }) {
   return (
     <CardIngresso
+      id={situacao === 'tocando' ? 'musica-atual' : undefined}
       como="li"
       numero={musica.ordem}
       horario={formatarHorario(musica.horario)}
@@ -87,6 +87,18 @@ function ItemMusica({ musica, situacao }: { musica: Musica; situacao: SituacaoMu
 /** Programação (US05): as músicas da noite, com a atual e a próxima em destaque, em tempo real. */
 export default function ProgramacaoPage() {
   const { status, erro, recarregar, recarregando, musicas, musicaAtual, proximaMusica } = useEvento()
+
+  // Ao abrir, a lista já mostra a música que está tocando (uma vez; depois a pessoa rola à vontade)
+  const rolou = useRef(false)
+  useEffect(() => {
+    if (status !== 'pronto' || !musicaAtual || rolou.current) return
+    // Depois do quadro em que a moldura volta a tela para o topo
+    const quadro = requestAnimationFrame(() => {
+      rolou.current = true
+      document.getElementById('musica-atual')?.scrollIntoView({ block: 'center', behavior: 'auto' })
+    })
+    return () => cancelAnimationFrame(quadro)
+  }, [status, musicaAtual])
 
   let conteudo
   if (status === 'carregando') {
@@ -130,8 +142,7 @@ export default function ProgramacaoPage() {
   }
 
   return (
-    <div className="flex flex-col gap-5 px-4 pt-5 pb-8 text-corpo">
-      <Divisor variante="ornamento" />
+    <div className="flex flex-col gap-5 px-4 pt-6 pb-10 text-corpo">
       <TituloPagina>Programação</TituloPagina>
       {conteudo}
       <p className="text-center text-texto-suave">Programação de demonstração</p>

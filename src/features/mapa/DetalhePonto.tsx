@@ -38,7 +38,7 @@ export function DetalhePonto({ ponto, aberto, aoFechar, distancia, minutos }: De
         <div className="flex flex-col gap-3">
           <p>{mostrado.descricao}</p>
           <p className="flex items-start gap-2 font-bold">
-            <Footprints aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-primaria" />
+            <Footprints aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-primaria-texto" />
             <span>
               {textoDistancia(distancia)} de você · cerca de {minutos} min a pé
             </span>

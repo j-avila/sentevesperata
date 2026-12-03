@@ -4,7 +4,6 @@ import { useAuth } from '@/contexts/auth/useAuth'
 import { Button, LinkBotao } from '@/components/ui/Button'
 import { Card } from '@/components/ui/Card'
 import { Carregando } from '@/components/ui/Carregando'
-import { Divisor } from '@/components/ui/Divisor'
 import { TituloPagina } from '@/components/ui/TituloPagina'
 import { POR_QUE_CONTA } from './textos'
 import { useContaRapida } from './useContaRapida'
@@ -33,12 +32,11 @@ export function RequerConta({ titulo, children }: RequerContaProps) {
   if (carregando) return <Carregando texto="Verificando sua conta…" />
 
   return (
-    <div className="flex flex-col gap-5 px-4 pt-5 pb-8">
-      <Divisor variante="ornamento" />
+    <div className="flex flex-col gap-5 px-4 pt-6 pb-10">
       <TituloPagina>{titulo}</TituloPagina>
       <Card className="flex flex-col gap-4">
         <p className="flex items-center gap-3 text-subtitulo font-bold">
-          <UserRound aria-hidden="true" className="size-6 shrink-0 text-primaria" />
+          <UserRound aria-hidden="true" className="size-6 shrink-0 text-primaria-texto" />
           Esta ação precisa de uma conta
         </p>
         <p>{POR_QUE_CONTA}</p>

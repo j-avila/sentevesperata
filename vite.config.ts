@@ -41,8 +41,6 @@ export default defineConfig({
       workbox: {
         // Pré-cache apenas dos arquivos do próprio app.
         globPatterns: ['**/*.{js,css,html,svg,png,webmanifest,woff2}'],
-        // Logo azul é só para os slides: não precisa ir para o cache do celular
-        globIgnores: ['**/imagens/logo-horizontal-azul.svg'],
         navigateFallback: '/index.html',
         cleanupOutdatedCaches: true,
         // Sem runtimeCaching de propósito: chamadas ao Supabase (REST, Auth, Storage,

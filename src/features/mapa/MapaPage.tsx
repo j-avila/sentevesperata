@@ -1,12 +1,13 @@
 import { useState, type ReactNode } from 'react'
-import { useNavigate, useSearchParams } from 'react-router'
-import { Armchair, Check, Info, LocateFixed, MapPinPlus, Spline, Toilet, TriangleAlert, Users, type LucideIcon } from 'lucide-react'
+import { useSearchParams } from 'react-router'
+import { Armchair, Check, Info, LocateFixed, Route, Spline, Toilet, TriangleAlert, Users, type LucideIcon } from 'lucide-react'
+import { useAuth } from '@/contexts/auth/useAuth'
 import { usePerfilEscolhido } from '@/contexts/perfil/usePerfilEscolhido'
 import { Abas } from '@/components/ui/Abas'
-import { Button } from '@/components/ui/Button'
-import { CardAcao } from '@/components/ui/CardAcao'
+import { Button, LinkBotao } from '@/components/ui/Button'
+import { Grupo, LinhaLink } from '@/components/ui/Grupo'
 import { TituloPagina } from '@/components/ui/TituloPagina'
-import { useContaRapida } from '@/features/auth/useContaRapida'
+import { situacaoDoUsuario } from '@/features/obstaculos/textos'
 import { ResumoObstaculo } from '@/features/obstaculos/ResumoObstaculo'
 import type { Obstaculo } from '@/features/obstaculos/textos'
 import { useObstaculos } from '@/features/obstaculos/useObstaculos'
@@ -39,7 +40,7 @@ function ChipFiltro({ ativo, icone: Icone, aoMudar, children }: { ativo: boolean
       aria-pressed={ativo}
       onClick={aoMudar}
       className={`transicao inline-flex min-h-alvo shrink-0 items-center gap-1.5 rounded-full borda-controle px-3 py-1.5 font-bold whitespace-nowrap ${
-        ativo ? 'border-primaria bg-primaria text-sobre-primaria' : 'border-borda-controle bg-superficie text-texto hover:bg-afundada'
+        ativo ? 'border-primaria-texto bg-primaria text-sobre-primaria' : 'border-borda-controle bg-superficie text-texto hover:bg-afundada'
       }`}
     >
       {ativo ? <Check aria-hidden="true" className="size-4 shrink-0" strokeWidth={3} /> : <Icone aria-hidden="true" className="size-4 shrink-0" />}
@@ -51,11 +52,13 @@ function ChipFiltro({ ativo, icone: Icone, aoMudar, children }: { ativo: boolean
 /**
  * Mapa do centro histórico (US03, US14): zonas de conforto, descanso, banheiro, tipo de piso e
  * obstáculos reportados (em tempo real). A aba Lista traz a mesma informação em texto, por
- * distância (a versão para leitor de tela); os obstáculos têm a lista própria em /obstaculos.
+ * distância (a versão para leitor de tela); os obstáculos têm a aba própria em /obstaculos.
+ * A vista fica na URL (`?vista=lista`): o Voltar de um lugar reabre a mesma aba.
  * `?obstaculo=12` abre o mapa já no obstáculo (ex.: "Ver no mapa" depois de reportar).
  */
 export default function MapaPage() {
-  const [vista, setVista] = useState<Vista>('mapa')
+  const [params, setParams] = useSearchParams()
+  const vista: Vista = params.get('vista') === 'lista' ? 'lista' : 'mapa'
   const [filtros, setFiltros] = useState<Record<Filtro, boolean>>({
     zonas: true,
     descanso: true,
@@ -71,10 +74,8 @@ export default function MapaPage() {
   const { buscando, usarMinhaLocalizacao } = useLocalizacao()
   // Distância a pé pelo caminho do perfil (o mesmo número da tela Rota)
   const { origem, distanciaAte, minutosAte } = useDistancias(perfilEscolhido ?? 'turista')
-  const { obstaculos } = useObstaculos()
-  const { exigirConta } = useContaRapida()
-  const navigate = useNavigate()
-  const [params] = useSearchParams()
+  const { obstaculos, minhasValidacoes } = useObstaculos()
+  const { usuario } = useAuth()
   const [obstaculoAberto, setObstaculoAberto] = useState<Obstaculo | null>(null)
   const [resumoAberto, setResumoAberto] = useState(false)
   const visiveisObstaculos = obstaculos.filter((o) => o.status !== 'removido')
@@ -87,7 +88,6 @@ export default function MapaPage() {
   const [pedidoAtendido, setPedidoAtendido] = useState<number | null>(null)
   if (pedido && pedidoAtendido !== pedido.id) {
     setPedidoAtendido(pedido.id)
-    setVista('mapa')
     setFoco([pedido.lat, pedido.lng])
     setFiltros((f) => ({ ...f, obstaculos: true }))
     setObstaculoAberto(pedido)
@@ -99,9 +99,22 @@ export default function MapaPage() {
     setResumoAberto(true)
   }
 
-  function reportar() {
-    exigirConta(() => navigate('/reportar'))
+  function setVista(nova: Vista) {
+    setParams(
+      (atuais) => {
+        const novos = new URLSearchParams(atuais)
+        if (nova === 'lista') novos.set('vista', 'lista')
+        else novos.delete('vista')
+        return novos
+      },
+      { replace: true },
+    )
   }
+
+  const paraConfirmar = visiveisObstaculos.filter(
+    (o) => o.status === 'pendente' && situacaoDoUsuario(o, usuario?.id ?? null, minhasValidacoes) === null,
+  ).length
+  const confirmados = visiveisObstaculos.filter((o) => o.status === 'confirmado').length
 
   const visiveis = PONTOS.filter(
     (p) =>
@@ -123,8 +136,11 @@ export default function MapaPage() {
   }
 
   return (
-    <div className="absolute inset-0 flex flex-col">
-      <TituloPagina className="sr-only">Mapa e zonas de conforto</TituloPagina>
+    // Na vista Mapa a tela rola se a fonte grande não deixar espaço: o mapa nunca fica menor que 16rem
+    <div className={`absolute inset-0 flex flex-col ${vista === 'mapa' ? 'overflow-y-auto' : ''}`}>
+      <div className="flex shrink-0 flex-col gap-3 px-4 pt-4">
+        <TituloPagina className="text-titulo-compacto!">Mapa</TituloPagina>
+      </div>
 
       <Abas
         rotulo="Como ver os lugares"
@@ -134,37 +150,28 @@ export default function MapaPage() {
         ]}
         valor={vista}
         aoMudar={setVista}
-        className="min-h-0 flex-1 gap-2 pt-3 [&>[role=tablist]]:mx-4"
-        classePainel="flex min-h-0 flex-1 flex-col"
+        className={`flex-1 gap-2 pt-3 [&>[role=tablist]]:mx-4 ${vista === 'mapa' ? '' : 'min-h-0'}`}
+        classePainel={`flex flex-1 flex-col ${vista === 'mapa' ? '' : 'min-h-0'}`}
       >
         {vista === 'mapa' ? (
           <>
-            <div className="flex shrink-0 flex-col gap-2 px-4 pb-2">
-              <div className="flex flex-wrap gap-2">
-                <Button variante="secundaria" icone={LocateFixed} carregando={buscando} onClick={usarMinhaLocalizacao} className="flex-1">
-                  Usar minha localização
-                </Button>
-                <Button variante="secundaria" icone={Info} onClick={() => setLegendaAberta(true)} className="flex-1">
-                  Legenda
-                </Button>
-              </div>
-              <div role="group" aria-label="Mostrar no mapa" className="-mx-4 flex gap-2 overflow-x-auto px-4 pt-1 pb-1">
-                {FILTROS.map((f) => (
-                  <ChipFiltro
-                    key={f.valor}
-                    ativo={filtros[f.valor]}
-                    icone={f.icone}
-                    aoMudar={() => setFiltros((atual) => ({ ...atual, [f.valor]: !atual[f.valor] }))}
-                  >
-                    {f.rotulo}
-                  </ChipFiltro>
-                ))}
-              </div>
+            <div role="group" aria-label="Mostrar no mapa" className="flex shrink-0 gap-2 overflow-x-auto px-4 pt-1 pb-2">
+              {FILTROS.map((f) => (
+                <ChipFiltro
+                  key={f.valor}
+                  ativo={filtros[f.valor]}
+                  icone={f.icone}
+                  aoMudar={() => setFiltros((atual) => ({ ...atual, [f.valor]: !atual[f.valor] }))}
+                >
+                  {f.rotulo}
+                </ChipFiltro>
+              ))}
             </div>
-            <div className="relative min-h-0 flex-1">
+            <div className="relative mx-4 min-h-64 flex-1 overflow-hidden rounded-grande borda border-borda">
               <MapaBase
                 rotulo="Mapa do centro histórico. A mesma informação está em texto na aba Lista."
                 className="absolute inset-0"
+                posicaoZoom="bottomright"
               >
                 {filtros.piso && <CamadaPiso />}
                 <CamadaPontos pontos={visiveis} aoEscolher={abrir} />
@@ -172,31 +179,62 @@ export default function MapaPage() {
                 <MarcadorVoce posicao={origem.posicao} rotulo={origem.tipo === 'gps' ? 'Você está aqui' : 'Você está aqui (simulado)'} />
                 <CentralizarEm alvo={foco} />
               </MapaBase>
-              {/* Fica sobre o mapa, no canto de baixo à esquerda (os botões de zoom estão em cima à direita) */}
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[1000] flex justify-start p-3 pb-8">
-                {/* Texto curto: com fonte grande o mapa fica pequeno e o botão não pode cobri-lo */}
-                <Button icone={MapPinPlus} onClick={reportar} className="pointer-events-auto px-4 shadow-flutuante">
-                  Reportar<span className="sr-only"> obstáculo</span>
+              {/* Sobre o mapa, em cima à esquerda: localização e legenda, uma embaixo da outra (cabem
+                  com a fonte em 150%). O zoom fica embaixo à direita, acima dos créditos do OpenStreetMap */}
+              <div className="pointer-events-none absolute top-0 left-0 z-[1000] flex flex-col items-start gap-2 p-2">
+                <Button
+                  variante="secundaria"
+                  icone={LocateFixed}
+                  carregando={buscando}
+                  onClick={usarMinhaLocalizacao}
+                  className="pointer-events-auto px-3 whitespace-nowrap shadow-elevada"
+                >
+                  Me localizar
+                </Button>
+                <Button
+                  variante="secundaria"
+                  icone={Info}
+                  onClick={() => setLegendaAberta(true)}
+                  className="pointer-events-auto px-3 whitespace-nowrap shadow-elevada"
+                >
+                  Legenda
                 </Button>
               </div>
             </div>
+            <div className="shrink-0 px-4 pt-3 pb-3">
+              <LinkBotao to="/rota" tamanho="grande" larguraTotal icone={Route}>
+                Traçar rota acessível
+              </LinkBotao>
+            </div>
           </>
         ) : (
-          <div className="flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto px-4 pt-2 pb-8">
-            <CardAcao
-              para="/obstaculos"
-              icone={TriangleAlert}
-              titulo={`Obstáculos reportados (${visiveisObstaculos.length})`}
-              descricao="Lista por distância, para confirmar ou ver detalhes."
-              tamanho="compacto"
-              nivelTitulo="h2"
-            />
+          <div className="flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto px-4 pt-2 pb-10">
             <ListaPontos
               distanciaAte={distanciaAte}
               minutosAte={minutosAte}
               origemSimulada={origem.tipo === 'simulada'}
               aoVerNoMapa={verNoMapa}
             />
+            <section aria-labelledby="titulo-obstaculos-mapa" className="flex flex-col gap-3">
+              <h2 id="titulo-obstaculos-mapa" className="text-secao font-bold">
+                Obstáculos
+              </h2>
+              <Grupo>
+                <li>
+                  <LinhaLink
+                    para="/obstaculos"
+                    icone={TriangleAlert}
+                    titulo="Ver obstáculos"
+                    descricao={`${paraConfirmar === 1 ? '1 precisa' : `${paraConfirmar} precisam`} de confirmação · ${
+                      confirmados === 1 ? '1 confirmado' : `${confirmados} confirmados`
+                    }`}
+                  />
+                </li>
+              </Grupo>
+            </section>
+            <LinkBotao to="/rota" tamanho="grande" larguraTotal icone={Route}>
+              Traçar rota acessível
+            </LinkBotao>
           </div>
         )}
       </Abas>

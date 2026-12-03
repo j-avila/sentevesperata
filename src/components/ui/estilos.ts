@@ -20,10 +20,10 @@ const VARIANTES_BOTAO: Record<VarianteBotao, string> = {
   primaria:
     'border-primaria bg-primaria text-sobre-primaria hover:border-primaria-hover hover:bg-primaria-hover ' +
     'active:border-primaria-pressionada active:bg-primaria-pressionada',
-  secundaria: 'border-primaria bg-superficie text-primaria hover:bg-primaria-suave active:bg-primaria-suave',
+  secundaria: 'border-primaria-texto bg-superficie text-primaria-texto hover:bg-primaria-suave active:bg-primaria-suave',
   perigo: 'border-perigo bg-superficie text-perigo hover:bg-perigo-fundo active:bg-perigo-fundo',
   fantasma:
-    'border-transparent bg-transparent text-primaria underline decoration-2 underline-offset-4 ' +
+    'border-transparent bg-transparent text-primaria-texto underline decoration-2 underline-offset-4 ' +
     'hover:bg-primaria-suave active:bg-primaria-suave',
 }
 
@@ -57,10 +57,10 @@ export function classesCaixaCampo(comErro: boolean): string {
 
 /** Link dentro de texto corrido (evite: prefira botões de 48 px). */
 export const CLASSES_LINK =
-  'font-bold text-primaria underline decoration-2 underline-offset-4 hover:text-primaria-hover'
+  'font-bold text-primaria-texto underline decoration-2 underline-offset-4 hover:text-primaria-hover'
 
-/** h1 de tela em Luxurious Roman (36 px). Use <TituloPagina>; esta constante é para telas sem roteador. */
+/** h1 de tela em Luxurious Roman (40 px). Use <TituloPagina>; esta constante é para telas sem roteador. */
 export const CLASSES_TITULO_TELA = 'font-classica text-titulo font-normal text-texto hyphens-auto [font-synthesis:none]'
 
 /** Cartão claro padrão (cor de papel, borda fina) */
-export const CLASSES_CARTAO = 'rounded-grande borda border-borda bg-superficie text-texto shadow-cartao'
+export const CLASSES_CARTAO = 'rounded-grande borda border-borda bg-superficie text-texto'

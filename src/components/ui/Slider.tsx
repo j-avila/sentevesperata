@@ -36,7 +36,7 @@ export function Slider({
         <label htmlFor={id} className="font-bold">
           {rotulo}
         </label>
-        <output htmlFor={id} aria-hidden="true" className="font-bold text-primaria">
+        <output htmlFor={id} aria-hidden="true" className="font-bold text-primaria-texto">
           {texto}
         </output>
       </div>

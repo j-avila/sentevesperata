@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router'
 import { ChevronRight, CircleHelp, CircleOff, Info, OctagonAlert, type LucideIcon } from 'lucide-react'
 import { Badge, type VarianteBadge } from '@/components/ui/Badge'
+import { IconeArco } from '@/components/ui/Grupo'
 import { urlFotoObstaculo } from '@/lib/supabase'
 import { CATEGORIAS, rotuloCategoria } from './categorias'
 import { ROTULO_STATUS, textoContador, tempoDesde, type Obstaculo } from './textos'
@@ -26,12 +27,7 @@ export function SeloStatus({ status }: { status: Obstaculo['status'] }) {
 export function IconeCategoria({ categoria, tamanho = 'normal' }: { categoria: Obstaculo['categoria']; tamanho?: 'normal' | 'grande' }) {
   const Icone = CATEGORIAS[categoria]?.icone ?? OctagonAlert
   return (
-    <span
-      aria-hidden="true"
-      className={`arco flex shrink-0 items-end justify-center borda border-ornamento bg-afundada text-primaria ${
-        tamanho === 'grande' ? 'h-20 w-16 pb-4' : 'h-14 w-11 pb-2.5'
-      }`}
-    >
+    <span aria-hidden="true" className={`icone-arco ${tamanho === 'grande' ? 'h-18! w-16!' : ''}`}>
       <Icone className={tamanho === 'grande' ? 'size-8' : 'size-6'} />
     </span>
   )
@@ -55,7 +51,7 @@ export function FotoObstaculo({ obstaculo, ondeFica }: FotoObstaculoProps) {
         src={urlFotoObstaculo(caminho)}
         alt={`Foto do obstáculo: ${categoria} ${ondeFica}`}
         onError={() => setFalhou(caminho)}
-        className="max-h-80 w-full rounded-grande borda-controle border-borda-controle bg-afundada object-contain"
+        className="max-h-56 w-full rounded-grande borda border-borda bg-afundada object-contain"
       />
     )
   }
@@ -65,17 +61,38 @@ export function FotoObstaculo({ obstaculo, ondeFica }: FotoObstaculoProps) {
     <div
       role="img"
       aria-label={`${caminho ? 'A foto não carregou' : 'Sem foto'}. Ilustração: ${categoria}.`}
-      className="flex flex-col items-center justify-center gap-2 rounded-grande borda border-borda bg-afundada px-4 py-6 text-texto-suave"
+      className="flex flex-col items-center justify-center gap-2 rounded-grande borda border-borda bg-afundada px-4 py-4 text-texto-suave"
     >
-      <span className="arco flex h-24 w-20 items-end justify-center borda border-ornamento bg-superficie pb-5 text-primaria">
-        <Icone className="size-10" />
+      <span className="icone-arco h-16! w-14!">
+        <Icone className="size-8" />
       </span>
       <span className="font-bold">{caminho ? 'A foto não carregou' : 'Sem foto'}</span>
     </div>
   )
 }
 
-interface CartaoObstaculoProps {
+/**
+ * Status em uma linha, com forma + texto (nunca só cor):
+ * pendente = círculo tracejado com "?" e "1 de 2 confirmações"; confirmado = círculo cheio com "!".
+ */
+export function StatusObstaculo({ obstaculo: o }: { obstaculo: Pick<Obstaculo, 'status' | 'confirmacoes'> }) {
+  const estilos: Record<Obstaculo['status'], { forma: string; texto: string; cor: string; marca: string }> = {
+    pendente: { forma: '?', texto: textoContador(o), cor: 'text-aviso', marca: 'border-2 border-dashed border-aviso' },
+    confirmado: { forma: '!', texto: 'Confirmado', cor: 'text-perigo', marca: 'bg-perigo text-superficie' },
+    removido: { forma: '', texto: ROTULO_STATUS.removido, cor: 'text-texto-suave', marca: 'border-2 border-texto-suave' },
+  }
+  const { forma, texto, cor, marca } = estilos[o.status]
+  return (
+    <span className={`mt-1 inline-flex items-center gap-1.5 text-[0.9375rem] font-bold ${cor}`}>
+      <span aria-hidden="true" className={`grid size-5 shrink-0 place-items-center rounded-full text-xs leading-none ${marca}`}>
+        {forma}
+      </span>
+      {texto}
+    </span>
+  )
+}
+
+interface LinhaObstaculoProps {
   obstaculo: Obstaculo
   rua: string
   /** "a 120 m" */
@@ -85,36 +102,30 @@ interface CartaoObstaculoProps {
   observacao?: string | null
 }
 
-/** Item das listas de obstáculos: o cartão inteiro é o link para o detalhe */
-export function CartaoObstaculo({ obstaculo: o, rua, distancia, agora, observacao }: CartaoObstaculoProps) {
-  const categoria = rotuloCategoria(o.categoria)
+/** Linha das listas de obstáculos (dentro de um <Grupo>): a linha inteira é o link para o detalhe */
+export function LinhaObstaculo({ obstaculo: o, rua, distancia, agora, observacao }: LinhaObstaculoProps) {
+  const Icone = CATEGORIAS[o.categoria]?.icone ?? OctagonAlert
   return (
     <Link
       to={`/obstaculo/${o.id}`}
-      className="@container group transicao flex items-start gap-3 rounded-grande borda border-borda bg-superficie p-4 text-texto no-underline shadow-cartao hover:border-primaria active:bg-afundada"
+      className="transicao flex min-h-16 w-full items-center gap-3.5 px-4 py-3 text-texto no-underline hover:bg-afundada active:bg-afundada focus-visible:-outline-offset-3"
     >
-      <span className="@max-[15rem]:hidden">
-        <IconeCategoria categoria={o.categoria} />
-      </span>
-      <span className="flex min-w-0 flex-1 flex-col gap-1.5">
-        <span className="text-subtitulo font-bold">{categoria}</span>
-        <span>
-          {rua ? rua : 'Viela sem nome'} · {distancia}
+      <IconeArco icone={Icone} />
+      <span className="flex min-w-0 flex-1 flex-col">
+        <span className="leading-snug font-bold">{rotuloCategoria(o.categoria)}</span>
+        <span className="leading-snug text-texto-suave">
+          {rua || 'Viela sem nome'} · {distancia} · {tempoDesde(o.criado_em, agora)}
         </span>
-        <span className="text-texto-suave">Reportado {tempoDesde(o.criado_em, agora)}</span>
-        <span className="flex flex-wrap items-center gap-2">
-          <SeloStatus status={o.status} />
-          <span className="font-bold">{textoContador(o)}</span>
-        </span>
+        <StatusObstaculo obstaculo={o} />
         {observacao && (
-          <span className="flex items-start gap-1.5 text-texto-suave">
-            <Info aria-hidden="true" className="mt-0.5 size-5 shrink-0" />
+          <span className="mt-0.5 flex items-start gap-1.5 leading-snug text-texto-suave">
+            <Info aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
             {observacao}
           </span>
         )}
-        {o.semente && <span className="text-texto-suave">Dados de demonstração.</span>}
+        {o.semente && <span className="leading-snug text-texto-suave">Dados de demonstração.</span>}
       </span>
-      <ChevronRight aria-hidden="true" className="transicao mt-1 size-6 shrink-0 text-primaria group-hover:translate-x-1" />
+      <ChevronRight aria-hidden="true" className="size-6 shrink-0 text-texto-suave" />
     </Link>
   )
 }

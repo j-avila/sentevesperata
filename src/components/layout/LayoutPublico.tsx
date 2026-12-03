@@ -1,9 +1,8 @@
 import { useEffect } from 'react'
 import { Outlet, useLocation } from 'react-router'
-import { Accessibility } from 'lucide-react'
-import { Logo } from '@/components/ui/Logo'
-import { Divisor } from '@/components/ui/Divisor'
-import { IconLink } from '@/components/ui/IconButton'
+import { BotaoAcessibilidade } from '@/components/ui/BotaoAcessibilidade'
+import { FundoDecorativo } from '@/components/ui/Casario'
+import { Header } from '@/components/ui/Header'
 
 const TITULOS: Record<string, string> = {
   '/boas-vindas': 'Boas-vindas',
@@ -11,8 +10,9 @@ const TITULOS: Record<string, string> = {
 }
 
 /**
- * Layout das telas de passagem (Boas-vindas e Entrar): logo no topo, botão de
- * acessibilidade (presente em todas as telas) e coluna central, sem barra inferior.
+ * Layout das telas de passagem (Boas-vindas e Entrar): o mesmo cabeçalho do app, com o
+ * botão Acessibilidade já na primeira tela, e coluna central sem barra inferior.
+ * Nas Boas-vindas o logo grande fica no conteúdo, então o cabeçalho não repete o logo.
  */
 export function LayoutPublico() {
   const { pathname } = useLocation()
@@ -23,18 +23,18 @@ export function LayoutPublico() {
   }, [pathname])
 
   return (
-    <div className="min-altura-tela bg-fundo pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]">
-      <header className="mx-auto flex w-full max-w-coluna flex-col gap-3 px-4 pt-3">
-        <div className="grid grid-cols-[3rem_minmax(0,1fr)_3rem] items-center gap-2">
-          <span aria-hidden="true" />
-          <Logo alt="SenteVesperata" className="mx-auto w-full max-w-64" />
-          <IconLink to="/acessibilidade" icone={Accessibility} rotulo="Opções de acessibilidade" />
-        </div>
-        <Divisor variante="ornamento" className="w-full" />
-      </header>
-      <main id="conteudo" className="mx-auto flex w-full max-w-coluna flex-col gap-6 px-4 pt-4 pb-10">
-        <Outlet />
-      </main>
+    <div className="altura-tela mx-auto flex w-full max-w-coluna flex-col bg-fundo sm:border-x sm:border-borda">
+      <Header semLogo={pathname === '/boas-vindas'} acoes={<BotaoAcessibilidade />} />
+      <div className="relative flex min-h-0 flex-1 flex-col">
+        <FundoDecorativo />
+        <main
+          id="conteudo"
+          tabIndex={-1}
+          className="relative z-[1] flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto overscroll-contain px-4 pt-6 pb-[calc(env(safe-area-inset-bottom)+2.5rem)] *:shrink-0"
+        >
+          <Outlet />
+        </main>
+      </div>
     </div>
   )
 }

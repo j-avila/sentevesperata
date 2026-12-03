@@ -1,15 +1,13 @@
 import { useLocation } from 'react-router'
 import { House, MapPinOff } from 'lucide-react'
 import { LinkBotao } from '@/components/ui/Button'
-import { Divisor } from '@/components/ui/Divisor'
 import { TituloPagina } from '@/components/ui/TituloPagina'
 
 export default function NaoEncontradaPage() {
   const { pathname } = useLocation()
 
   return (
-    <div className="flex flex-col items-start gap-5 px-4 pt-5 pb-8">
-      <Divisor variante="ornamento" className="w-full" />
+    <div className="flex flex-col items-start gap-5 px-4 pt-6 pb-10">
       <MapPinOff aria-hidden="true" className="size-10 text-texto-suave" />
       <TituloPagina>Página não encontrada</TituloPagina>
       <p>

@@ -4,7 +4,7 @@ import type { LucideIcon } from 'lucide-react'
 interface PilulaProps {
   children: ReactNode
   icone?: LucideIcon
-  /** "neutra" (tinta) ou "primaria" (azul) */
+  /** "neutra" (tinta) ou "primaria" (terracota) */
   tom?: 'neutra' | 'primaria'
   className?: string
 }
@@ -17,7 +17,7 @@ export function Pilula({ children, icone: Icone, tom = 'neutra', className = '' 
   return (
     <span
       className={`inline-flex max-w-full items-center gap-1 rounded-full borda border-current px-3 py-0.5 text-rotulo font-bold ${
-        tom === 'primaria' ? 'text-primaria' : 'text-texto'
+        tom === 'primaria' ? 'text-primaria-texto' : 'text-texto'
       } ${className}`}
     >
       {Icone && <Icone aria-hidden="true" className="size-4 shrink-0" />}

@@ -1,6 +1,6 @@
 // Fontes da identidade (só o subconjunto latino, que cobre o português)
-import '@fontsource/atkinson-hyperlegible/latin-400.css'
-import '@fontsource/atkinson-hyperlegible/latin-700.css'
+import '@fontsource/space-mono/latin-400.css'
+import '@fontsource/space-mono/latin-700.css'
 import '@fontsource/luxurious-roman/latin-400.css'
 import './index.css'
 import { StrictMode } from 'react'

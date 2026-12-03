@@ -11,7 +11,7 @@ interface OndasVibracaoProps {
 /**
  * Ondas de vibração do logo, reaproveitadas na tela Sentir Vesperata.
  * Decorativas: o estado da vibração sempre precisa estar escrito em texto ao lado.
- * Cor: verde UFVJM no cartão noite; verde-escuro sobre o papel (via text-destaque-texto).
+ * Cor: dourado (text-destaque-texto): #755826 sobre o papel e #C9A25C no cartão noite.
  */
 export function OndasVibracao({ ativo = false, children, className = '' }: OndasVibracaoProps) {
   const onda = ativo ? 'onda-vibracao pouco-movimento:animate-none' : ''

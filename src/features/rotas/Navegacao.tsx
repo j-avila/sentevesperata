@@ -1,6 +1,7 @@
 import { useEffect, useRef, type ReactNode } from 'react'
 import { CircleCheck, Map as IconeMapa, Pause, Play, RotateCcw, Route, Square } from 'lucide-react'
 import { Button, LinkBotao } from '@/components/ui/Button'
+import { Grupo } from '@/components/ui/Grupo'
 import { Toggle } from '@/components/ui/Toggle'
 import { metros } from './textos'
 import type { Instrucao } from './tipos'
@@ -85,10 +86,10 @@ export function Navegacao(props: NavegacaoProps) {
         role="status"
         aria-live="polite"
         aria-atomic="true"
-        className="flex flex-col gap-1 rounded-grande borda-controle border-primaria bg-primaria-suave p-4"
+        className="flex flex-col gap-1 rounded-grande borda-controle border-primaria-texto bg-primaria-suave p-4"
       >
         {aviso && <p className="font-bold">{aviso}</p>}
-        <p className="text-rotulo font-bold text-primaria uppercase">Agora</p>
+        <p className="text-rotulo font-bold text-primaria-texto uppercase">Agora</p>
         <p key={repeticao} className="text-secao font-bold">
           {atual?.texto}
         </p>
@@ -124,12 +125,14 @@ export function Navegacao(props: NavegacaoProps) {
       {props.mapa}
 
       {props.vozDisponivel ? (
-        <Toggle
-          rotulo="Instruções por voz"
-          descricao="Fala cada instrução ao chegar no ponto de virada."
-          ligado={props.vozLigada}
-          aoMudar={props.aoMudarVoz}
-        />
+        <Grupo como="div">
+          <Toggle
+            rotulo="Instruções por voz"
+            descricao="Fala cada instrução ao chegar no ponto de virada."
+            ligado={props.vozLigada}
+            aoMudar={props.aoMudarVoz}
+          />
+        </Grupo>
       ) : (
         <p className="text-texto-suave">Este navegador não fala as instruções; elas aparecem aqui em texto.</p>
       )}

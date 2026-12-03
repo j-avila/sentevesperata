@@ -18,7 +18,7 @@ export function Secao({ id, titulo, icone: Icone, descricao, children, className
     <section aria-labelledby={id} className={`flex flex-col gap-4 rounded-grande p-4 shadow-cartao ${className}`}>
       <div className="flex flex-col gap-1">
         <h2 id={id} className="flex items-center gap-2 text-secao font-bold">
-          <Icone aria-hidden="true" className="size-6 shrink-0 text-primaria" />
+          <Icone aria-hidden="true" className="size-6 shrink-0 text-primaria-texto" />
           {titulo}
         </h2>
         {descricao && <p className="text-texto-suave">{descricao}</p>}
